@@ -41,7 +41,19 @@
       [/mountain|valley|cliff|canyon|cave/, "mountain"]
     ], "night");
     const colors = palette.filter(([k]) => has(new RegExp("\\b(?:"+k+")\\b"))).map(x=>x[1]);
-    const count = /\b(two|2|couple|pair)\b/.test(p) ? 2 : /\b(three|3|several|multiple|many|group|crowd)\b/.test(p) ? 3 : /\b(people|characters|objects|ships|cars|orbs)\b/.test(p) ? 2 : 1;
+    const requestedCount = /\b(two|2|couple|pair)\b/.test(p) ? 2 : /\b(three|3|several|multiple|many|group|crowd)\b/.test(p) ? 3 : /\b(people|characters|objects|ships|cars|orbs)\b/.test(p) ? 2 : 1;
+    // Distinct detected subjects should become distinct visible actors, not be collapsed into one object.
+    const count = Math.min(4, Math.max(requestedCount, shapes.length));
+    const motions = shapes.map(shape => {
+      if (shape === "person" && /walk|walking|stroll|march|run|running|sprint/.test(p)) return "walk";
+      if (shape === "person" && /stand|standing|wait|waiting|look|looking/.test(p)) return "float";
+      if (shape === "rocket" && /fly|flying|soar|glide|aircraft|plane|spaceship/.test(p)) return "fly";
+      if (shape === "car" && /drive|driving|race|racing|chase|rush/.test(p)) return "rush";
+      if (/fall|falling|drop|plunge/.test(p)) return "fall";
+      if (/spin|rotate|twirl/.test(p)) return "spin";
+      if (/jump|leap|bounce/.test(p)) return "bounce";
+      return "float";
+    });
     const camera = pick(p, [
       [/handheld|shaky camera|camera shake/, "shake"],
       [/pan left|move left|camera left|tracking left/, "left"],
@@ -52,7 +64,7 @@
     const weather = pick(p, [[/rain|rainy|storm|thunder|downpour/, "rain"],[/snow|snowy|blizzard/, "snow"],[/fog|mist|smoke|haze/, "fog"]], "clear");
     const lighting = pick(p, [[/neon|cyberpunk|glowing lights/, "neon"],[/dramatic|moody|cinematic|dark lighting/, "dramatic"],[/bright|sunlit|daylight/, "bright"],[/moonlight|moonlit/, "moonlight"]], "natural");
     const atmosphere = pick(p, [[/scary|horror|eerie|haunting|sinister/, "eerie"],[/peaceful|calm|serene|dreamy/, "calm"],[/epic|heroic|grand/, "epic"]], "neutral");
-    return { color, colors, shape, shapes, motion, scene, count, camera, weather, lighting, atmosphere, title: "" };
+    return { color, colors, shape, shapes, motion, motions, scene, count, camera, weather, lighting, atmosphere, title: "" };
   }
   function gradient(top,bottom){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,top);g.addColorStop(1,bottom);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}
   function hill(points, fill){ctx.fillStyle=fill;ctx.beginPath();ctx.moveTo(0,H);points.forEach(([x,y])=>ctx.lineTo(x,y));ctx.lineTo(W,H);ctx.closePath();ctx.fill();}
@@ -102,15 +114,16 @@
     const n=spec.count, spread=n===1?0:(index-(n-1)/2)*112;
     let x=W*.5+spread+Math.sin(t*1.25+index*.8)*W*.12;
     let y=H*.52+Math.sin(t*2+index)*H*.10;
-    if(spec.motion==="fall")y=H*.12+((t*110+index*80)%(H*.7));
-    if(spec.motion==="bounce")y=H*.56-Math.abs(Math.sin(t*2.8+index*.7))*H*.27;
-    if(spec.motion==="walk")y=H*.62+Math.sin(t*8+index)*8;
-    if(spec.motion==="fly"||spec.shape==="rocket")y=H*.34+Math.sin(t*2+index)*H*.12;
-    if(spec.motion==="rush")x=((t*180+index*210)%(W+180))-90;
     const shape=spec.shapes[index%Math.max(1,spec.shapes.length)]||spec.shape;
+    const motion=spec.motions?.[index%Math.max(1,spec.motions.length)]||spec.motion;
+    if(motion==="fall")y=H*.12+((t*110+index*80)%(H*.7));
+    if(motion==="bounce")y=H*.56-Math.abs(Math.sin(t*2.8+index*.7))*H*.27;
+    if(motion==="walk")y=H*.62+Math.sin(t*8+index)*8;
+    if(motion==="fly"||shape==="rocket")y=H*.34+Math.sin(t*2+index)*H*.12;
+    if(motion==="rush")x=((t*180+index*210)%(W+180))-90;
     const color=spec.colors[index%Math.max(1,spec.colors.length)]||spec.color;
     const size=(shape==="car"?34:62)*(1+Math.sin(t*3+index)*.035);
-    ctx.save();ctx.translate(x,y);if(spec.motion==="spin")ctx.rotate(t*2+index);if(spec.motion==="walk")ctx.rotate(Math.sin(t*8+index)*.08);
+    ctx.save();ctx.translate(x,y);if(motion==="spin")ctx.rotate(t*2+index);if(motion==="walk")ctx.rotate(Math.sin(t*8+index)*.08);
     ctx.shadowColor=color;ctx.shadowBlur=26;ctx.fillStyle=color;drawShape(shape,size);
     ctx.restore();
   }
