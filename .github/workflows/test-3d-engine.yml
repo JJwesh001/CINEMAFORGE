@@ -8,6 +8,7 @@ on:
       - "three-engine.js"
       - "knowledge-base.js"
       - "production-core.js"
+      - "provider-adapters.js"
       - "audio-engine.js"
       - "local-ai-studio.js"
       - "local-ai-workflow.js"
@@ -33,6 +34,7 @@ jobs:
           node --check engine.js
           node --check knowledge-base.js
           node --check production-core.js
+          node --check provider-adapters.js
           node --check audio-engine.js
           node --check local-ai-studio.js
           node --check local-ai-workflow.js
