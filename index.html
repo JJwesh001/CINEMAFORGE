@@ -90,7 +90,7 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
 <script src="production-core.js" defer></script>
 <script src="audio-engine.js" defer></script>
 <script src="local-ai-workflow.js" defer></script>
-<script src="local-ai-studio.js" defer></script>
+<script src="local-ai-studio.js" defer></script>\n<script src="wan-zero-gpu.js" defer></script>
 <script src="engine.js" defer></script>
 <script type="module" src="three-engine.js"></script>
 
@@ -110,6 +110,17 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
   </div>
   <p id="cfWorkflowStatus" class="note">No workflow loaded. Export an API-format workflow from your local ComfyUI and load its JSON here.</p>
   <p class="note">CINEMAFORGE automatically inserts your prompt into positive text-encoder nodes. The workflow must include a compatible locally installed image/video model and a video output node. No model weights are downloaded automatically.</p>
+</section>
+
+<section class="panel" style="margin-top:18px" id="wanZeroGpuPanel">
+  <div class="scene-top"><h2 style="margin:0">Wan 2.2 cloud experiment</h2><span class="pill">720p CLASS • 24 FPS • ZERO GPU</span></div>
+  <p class="note">Optional experimental video generator using the Wan 2.2 TI2V-5B model on your own public Hugging Face ZeroGPU Space. The free tier has a small daily GPU allowance; generation may queue, time out or be unavailable. This does not replace the 3D engine or local AI mode.</p>
+  <label for="cfWanSpaceUrl">Your public Hugging Face Space URL</label>
+  <input id="cfWanSpaceUrl" placeholder="https://your-name-cinemaforge-wan.hf.space" spellcheck="false">
+  <div class="actions"><button id="cfWanConnect">Connect Space</button><button class="primary" id="cfWanGenerate">Generate short 720p video</button><a id="cfWanDownload" href="#" style="display:inline-block;text-decoration:none;padding:11px 15px;border-radius:10px;background:#20293a;color:#f4f5f8;opacity:.55;pointer-events:none" aria-disabled="true">Download Wan video</a></div>
+  <p id="cfWanStatus" class="note" role="status" aria-live="polite">First create your free public Space using the files in the CINEMAFORGE repository folder hf-zero-gpu-space. Follow hf-zero-gpu-space/DEPLOY.md.</p>
+  <video id="cfWanPreview" controls playsinline hidden style="width:100%;max-height:520px;background:#050914;border-radius:12px;margin-top:12px"></video>
+  <p class="note">Initial test output is deliberately short (2 seconds) to fit the free compute experiment. Model weights are Wan-AI's separately licensed release, not CINEMAFORGE-owned weights. Never paste an access token here.</p>
 </section>
 
 <section class="panel" style="margin-top:18px">
