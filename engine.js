@@ -141,11 +141,12 @@
     if(motion==="fall")y=H*.12+((t*110+index*80)%(H*.7));
     if(motion==="bounce")y=H*.56-Math.abs(Math.sin(t*2.8+index*.7))*H*.27;
     if(motion==="walk")y=H*.62+Math.sin(t*8+index)*8;
-    if(motion==="sit")y=H*.59;
+    // Seated characters stay planted instead of drifting like a floating sticker.
+    if(motion==="sit"){x=W*.5+spread;y=H*.61;}
     if(motion==="fly"||shape==="rocket")y=H*.34+Math.sin(t*2+index)*H*.12;
     if(motion==="rush")x=((t*180+index*210)%(W+180))-90;
     const color=spec.colors[index%Math.max(1,spec.colors.length)]||spec.color;
-    const size=(shape==="car"?34:62)*(1+Math.sin(t*3+index)*.035);
+    const size=shape==="person"&&motion==="sit"?88:shape==="person"?72:shape==="car"?34:62;
     ctx.save();ctx.translate(x,y);if(motion==="spin")ctx.rotate(t*2+index);if(motion==="walk")ctx.rotate(Math.sin(t*8+index)*.08);
     // Draw a distinctive original caped-hero archetype without logos or copied insignia.
     const style=spec.styles?.[index]||"normal";
@@ -162,7 +163,17 @@
       ctx.fillStyle="#b9d8ed";ctx.fillRect(-size*.105,-size*.49,size*.075,3);ctx.fillRect(size*.03,-size*.49,size*.075,3);
     }
     if(shape==="person"&&props.includes("dress")){ctx.save();ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(-size*.14,-size*.23);ctx.lineTo(size*.14,-size*.23);ctx.lineTo(size*.32,size*.34);ctx.lineTo(-size*.32,size*.34);ctx.closePath();ctx.fill();ctx.restore();}
-    if(shape==="person"&&actions.includes("read")){ctx.strokeStyle="#d8a47e";ctx.lineWidth=5;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(-size*.10,-size*.12);ctx.lineTo(-size*.24,size*.02);ctx.moveTo(size*.10,-size*.12);ctx.lineTo(size*.24,size*.02);ctx.stroke();}
+    if(shape==="person"&&actions.includes("read")){
+      // Bring both forearms inward to a book held in the lap, rather than dangling beside the body.
+      ctx.strokeStyle="#8b5b43";ctx.lineWidth=size*.075;ctx.lineCap="round";ctx.beginPath();
+      ctx.moveTo(-size*.12,-size*.12);ctx.quadraticCurveTo(-size*.10,size*.02,-size*.13,size*.17);
+      ctx.moveTo(size*.12,-size*.12);ctx.quadraticCurveTo(size*.10,size*.02,size*.13,size*.17);ctx.stroke();
+      ctx.save();ctx.translate(0,size*.18);ctx.rotate(-.04);
+      ctx.fillStyle="#75412f";ctx.beginPath();ctx.moveTo(-size*.20,-size*.09);ctx.lineTo(0,-size*.12);ctx.lineTo(size*.20,-size*.09);ctx.lineTo(size*.20,size*.08);ctx.lineTo(0,size*.11);ctx.lineTo(-size*.20,size*.08);ctx.closePath();ctx.fill();
+      ctx.fillStyle="#f4e8cc";ctx.beginPath();ctx.moveTo(-size*.18,-size*.075);ctx.lineTo(-size*.01,-size*.10);ctx.lineTo(-size*.01,size*.08);ctx.lineTo(-size*.18,size*.055);ctx.closePath();ctx.fill();
+      ctx.beginPath();ctx.moveTo(size*.01,-size*.10);ctx.lineTo(size*.18,-size*.075);ctx.lineTo(size*.18,size*.055);ctx.lineTo(size*.01,size*.08);ctx.closePath();ctx.fill();
+      ctx.strokeStyle="#b9a98b";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,-size*.09);ctx.lineTo(0,size*.09);ctx.stroke();ctx.restore();
+    }
     if(shape==="person"&&(actions.includes("eat")||props.includes("sandwich"))){
       const bob=Math.sin(t*8)*2, sx=size*.37, sy=-size*.19+bob;
       ctx.strokeStyle=color;ctx.lineWidth=5;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(size*.02,-size*.12);ctx.lineTo(sx,sy);ctx.stroke();
@@ -171,7 +182,7 @@
       ctx.fillStyle="#a84b38";ctx.fillRect(sx-size*.085,sy+size*.012,size*.17,size*.018);
       ctx.strokeStyle="#f2d9a6";ctx.lineWidth=2;ctx.strokeRect(sx-size*.11,sy-size*.055,size*.22,size*.1);
     }
-    for(const prop of props) drawProp(prop,t,size,color);
+    for(const prop of props) if(!(prop==="book"&&actions.includes("read"))) drawProp(prop,t,size,color);
     ctx.restore();
   }
   function drawProp(prop,t,size,color){
