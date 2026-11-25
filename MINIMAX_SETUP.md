@@ -6,6 +6,8 @@ This integration is deployed only from `feature/minimax-api-integration` to the 
 
 Every push to `feature/minimax-api-integration` runs JavaScript syntax checks and verifies that paid generation remains disabled. Only after those checks pass does GitHub Actions deploy the repository with Wrangler to the `minimax-preview` branch.
 
+After adding or changing Cloudflare Preview runtime secrets, redeploy this preview branch so the new deployment receives the updated environment. A deployment made outside this GitHub Actions workflow may omit the Pages Functions; use the automated Wrangler deployment for this integration.
+
 ## One-time GitHub deployment credentials
 
 The repository owner must add these GitHub Actions repository secrets:
