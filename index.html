@@ -44,7 +44,7 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
 </div>
 <label for="direction">Extra direction</label><input id="direction" placeholder="Voiceover, visual style, character consistency, sound...">
 <div class="actions"><button class="primary" id="saveBtn">Save project</button><button id="copyBtn">Copy prompt</button><button id="clearBtn">Clear</button></div>
-<div class="status"><strong>Video generation is not connected yet.</strong><br>This online studio currently builds and saves your production brief. We will only mark video generation as ready after a real video engine has been connected and tested.</div>
+<div class="status"><strong>The original procedural motion renderer is available below.</strong><br>Use the motion engine below to render short stylized clips locally in your browser. This is an early procedural renderer, not a photorealistic AI model.</div>
 </section>
 <aside class="panel">
 <h2>My projects</h2><p class="note">Projects are saved in this browser on this device. Use Export to keep a backup or move a project to another device.</p>
@@ -52,6 +52,17 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
 <div class="actions"><button id="exportAll">Export all projects</button><button id="importBtn">Import project</button><input id="importFile" type="file" accept="application/json" hidden></div>
 </aside>
 </div>
+
+<section class="panel" style="margin-top:18px">
+  <h2>Original motion engine <span class="pill">LOCAL BROWSER RENDERER</span></h2>
+  <p class="note">CINEMAFORGE's first original rendering engine. It interprets basic scene, object, colour and motion words, then draws and records an animated clip on this device. No external video generator or pretrained model. Output is stylized procedural animation, not photorealistic AI video.</p>
+  <div class="grid2"><div><label for="cfEngineDuration">Clip duration</label><select id="cfEngineDuration"><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option></select></div><div><label>Preview</label><div class="note">16:9 • 640 × 360 • 24 fps</div></div></div>
+  <canvas id="cfRenderCanvas" width="640" height="360" style="display:block;width:100%;height:auto;max-height:420px;object-fit:contain;background:#050914;border:1px solid var(--line);border-radius:12px;margin-top:12px"></canvas>
+  <div class="actions"><button class="primary" id="cfGenerateBtn">Generate video</button><a id="cfDownloadBtn" href="#" style="display:inline-block;text-decoration:none;padding:11px 15px;border-radius:10px;background:#20293a;color:#f4f5f8;opacity:.55;pointer-events:none" aria-disabled="true">Download video</a></div>
+  <p id="cfEngineStatus" class="note" role="status" aria-live="polite">Ready. Describe a scene above, then generate a short clip.</p>
+</section>
+<script src="engine.js" defer></script>
+
 <section class="panel" style="margin-top:18px">
 <div class="scene-top"><h2 style="margin:0">Scene planner</h2><button class="primary" id="addScene">+ Add scene</button></div>
 <p class="note">Break your idea into shots. These are planning notes, not generated video clips.</p>
