@@ -56,6 +56,7 @@ def test_manifest_requires_verified_rights_and_safe_paths(tmp_path):
         "source_record": "internal test footage permission record",
         "rights_basis": "owned",
         "rights_verified": True,
+        "license": "CINEMAFORGE-owned test footage",
         "split": "train",
     }
     manifest.write_text(json.dumps(row) + "\n", encoding="utf-8")
