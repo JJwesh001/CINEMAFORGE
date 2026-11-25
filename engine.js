@@ -128,7 +128,26 @@
     const color=spec.colors[index%Math.max(1,spec.colors.length)]||spec.color;
     const size=(shape==="car"?34:62)*(1+Math.sin(t*3+index)*.035);
     ctx.save();ctx.translate(x,y);if(motion==="spin")ctx.rotate(t*2+index);if(motion==="walk")ctx.rotate(Math.sin(t*8+index)*.08);
+    // Draw a distinctive original caped-hero archetype without logos or copied insignia.
+    const style=spec.styles?.[index]||"normal";
+    const actions=spec.actions?.[index]||[];
+    const props=spec.props?.[index]||[];
+    if(shape==="person"&&style==="caped_masked_hero"){
+      ctx.save();ctx.fillStyle="#101522";ctx.beginPath();ctx.moveTo(-size*.16,-size*.22);ctx.lineTo(-size*.52,size*.58);ctx.lineTo(size*.02,size*.39);ctx.lineTo(size*.52,size*.58);ctx.lineTo(size*.16,-size*.22);ctx.closePath();ctx.fill();ctx.restore();
+    }
     ctx.shadowColor=color;ctx.shadowBlur=26;ctx.fillStyle=color;drawShape(shape,size);
+    if(shape==="person"&&style==="caped_masked_hero"){
+      ctx.fillStyle="#0b101b";ctx.beginPath();ctx.arc(0,-size*.48,size*.18,Math.PI,TAU);ctx.lineTo(size*.18,-size*.43);ctx.lineTo(size*.10,-size*.29);ctx.lineTo(-size*.10,-size*.29);ctx.lineTo(-size*.18,-size*.43);ctx.closePath();ctx.fill();
+      ctx.fillStyle="#b9d8ed";ctx.fillRect(-size*.105,-size*.49,size*.075,3);ctx.fillRect(size*.03,-size*.49,size*.075,3);
+    }
+    if(shape==="person"&&(actions.includes("eat")||props.includes("sandwich"))){
+      const bob=Math.sin(t*8)*2, sx=size*.37, sy=-size*.19+bob;
+      ctx.strokeStyle=color;ctx.lineWidth=5;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(size*.02,-size*.12);ctx.lineTo(sx,sy);ctx.stroke();
+      ctx.fillStyle="#e7bd75";ctx.beginPath();ctx.moveTo(sx-size*.11,sy-size*.055);ctx.lineTo(sx+size*.11,sy-size*.055);ctx.lineTo(sx+size*.08,sy+size*.045);ctx.lineTo(sx-size*.08,sy+size*.045);ctx.closePath();ctx.fill();
+      ctx.fillStyle="#5eaa62";ctx.fillRect(sx-size*.09,sy-size*.012,size*.18,size*.025);
+      ctx.fillStyle="#a84b38";ctx.fillRect(sx-size*.085,sy+size*.012,size*.17,size*.018);
+      ctx.strokeStyle="#f2d9a6";ctx.lineWidth=2;ctx.strokeRect(sx-size*.11,sy-size*.055,size*.22,size*.1);
+    }
     ctx.restore();
   }
   function particles(t, weather){
