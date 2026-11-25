@@ -22,14 +22,14 @@ This is a deterministic rule-based knowledge library, not a trained world model 
 The optional local language model is separate and is used for prompt interpretation only. The video renderer remains procedural and does not produce photorealistic learned text-to-video.
 
 
-## 3D scene renderer (preview)
+## 3D production renderer (preview)
 
-`three-engine.js` introduces the first Three.js-based 3D rendering path. The Generate Video action routes to this renderer when its module loads. It creates a real perspective scene with depth, physically based materials, directional lighting, shadows, fog, a park environment, and a seated human-form character assembled from 3D geometry. The rendered WebGL canvas is recorded locally to WebM with MediaRecorder.
+`three-engine.js` is an original procedural Three.js renderer. It consumes the structured production specification from `production-core.js`, builds supported 3D environments and multiple supported subject types, animates basic actions and simple props, applies camera movement and lighting, and records WebM video locally. It supports landscape, portrait, square and cinematic-wide output. `audio-engine.js` can add a generated ambient audio bed using the Web Audio API.
 
-The current 3D character is still a procedural prototype, not a production-quality scanned or artist-authored humanoid. Its first supported visual target is the seated park-reading test. It does not yet understand and render every arbitrary prompt, and the current pose animation is deliberately limited. The next engineering milestone is loading licensed rigged GLB characters and animation clips, then mapping the knowledge plan to character rigs, props, environments and shot timelines.
+This is a functioning procedural production path, not a trained photorealistic text-to-video model. Some prompts, anatomy, interactions, physics and camera instructions are still approximated; production-quality rigged characters, detailed lip sync, rich asset coverage and learned video synthesis remain future milestones. The optional local language model improves prompt interpretation only.
 
-Three.js is loaded from jsDelivr at a pinned version (0.180.0); this is a graphics library, not a third-party video-generation service. The renderer currently uses WebGL for broader browser compatibility rather than depending on experimental WebGPU features.
-
+Three.js is loaded from jsDelivr at a pinned version (0.180.0); it is a graphics library, not a third-party video-generation service. The renderer uses WebGL for broad browser compatibility.
+ 
 ## ForgeVideo model research
 
 CINEMAFORGE is developing its own video-generation technology. The initial original, randomly initialized spatiotemporal diffusion-transformer research core is in `research/forge_video_model.py`. It is an architecture prototype, not a trained video generator. The research plan, data-rights policy, system design and compute constraints are documented in [`research/README.md`](research/README.md). The model is not yet connected to the browser renderer; it requires a lawful training dataset, a video encoder/decoder, text conditioning, GPU training and a separate inference service.
