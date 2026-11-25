@@ -52,7 +52,7 @@ Training a competitive photorealistic foundation model from random initializatio
 
 - `forge_components.py`: original 3D convolutional video autoencoder and UTF-8 byte-level Transformer text encoder, both randomly initialized.
 - `forge_dataset.py`: JSONL manifest validation and local video frame sampling. Every record must identify its creator, source/rights record, rights basis and verified permission; paths are constrained to the selected data root.
-- `train.py`: staged training. First train the autoencoder, then freeze it and train the text encoder and video denoiser. Includes gradient clipping, deterministic seeds and optional smoke-test step caps.
+- `train.py`: staged training with automatic mixed precision, gradient accumulation, clipping, EMA denoiser weights, activation checkpointing, optional `torch.compile`, atomic checkpoints and resume support.
 - `sample.py`: DDIM-style latent sampling and MP4 export from a trained CINEMAFORGE checkpoint.
 - `tests/test_forge.py`: model shape/gradient tests, tokenizer tests and manifest-rights/path validation tests.
 - `.github/workflows/test-forgevideo.yml`: CPU CI syntax and unit-test workflow on research changes.
@@ -71,13 +71,13 @@ Create `data/manifest.jsonl` using the schema in `manifest.example.jsonl`, and p
 Train the autoencoder:
 
 ```bash
-python -m research.train --manifest data/manifest.jsonl --data-root data --stage autoencoder --epochs 1 --frames 8 --height 64 --width 64 --output checkpoints/forge-ae.pt
+python -m research.train --manifest data/manifest.jsonl --data-root data --stage autoencoder --epochs 10 --batch-size 2 --grad-accum 4 --frames 8 --height 128 --width 128 --precision auto --output checkpoints/forge-ae.pt
 ```
 
 Train the diffusion model:
 
 ```bash
-python -m research.train --manifest data/manifest.jsonl --data-root data --stage diffusion --ae-checkpoint checkpoints/forge-ae.pt --epochs 1 --frames 8 --height 64 --width 64 --output checkpoints/forge-video.pt
+python -m research.train --manifest data/manifest.jsonl --data-root data --stage diffusion --ae-checkpoint checkpoints/forge-ae.pt --epochs 10 --batch-size 1 --grad-accum 8 --frames 8 --height 128 --width 128 --precision auto --activation-checkpointing --output checkpoints/forge-video.pt
 ```
 
 Generate a research sample:
@@ -86,8 +86,19 @@ Generate a research sample:
 python -m research.sample --checkpoint checkpoints/forge-video.pt --prompt "A girl in a yellow dress reads a book in a sunny park" --output outputs/forge-sample.mp4
 ```
 
-For a code-path smoke test only, add `--max-steps 1` to either training command. A one-step run validates plumbing; it does not train a useful generator.
+For a short code-path smoke test, use a tiny rights-cleared dataset and `--epochs 1 --batch-size 1 --frames 2 --height 32 --width 32 --save-every 1`. A smoke test validates plumbing; it does not train a useful generator. To resume, pass `--resume checkpoints/forge-video.pt` (or the autoencoder checkpoint for that stage). Use the same architecture arguments as the saved checkpoint.
 
 ## Known boundaries
 
-The current video autoencoder and byte-level text encoder are deliberately small research components. The byte tokenizer has no pretrained semantic knowledge; it must learn language-to-visual alignment from paired training. The model is randomly initialized. The sample command is not expected to yield realistic or prompt-faithful results until trained on a sufficiently large and diverse, rights-cleared dataset. The current training loop is a baseline, not a distributed or mixed-precision production trainer. GPU compute and substantial video data are still required.
+The current video autoencoder and byte-level text encoder are deliberately small research components. The byte tokenizer has no pretrained semantic knowledge; it must learn language-to-visual alignment from paired training. The model is randomly initialized. The sample command is not expected to yield realistic or prompt-faithful results until trained on a sufficiently large and diverse, rights-cleared dataset. The trainer includes mixed precision, accumulation, EMA, activation checkpointing, optional compilation and resumable checkpoints, but it is still a single-process research trainer rather than a distributed production training platform. GPU compute and substantial video data are still required.
+
+
+## Product differentiation: Director Core
+
+The browser studio now includes `director-engine.js`, an original prompt-to-production compiler. It creates an editable continuity brief and shot sequence from the permanent knowledge library, then saves that plan with the project. The goal is to make CINEMAFORGE a director-led production system: continuity, action/prop relationships, shot ordering and repeatable revisions are first-class data, not just hidden prompt text.
+
+The current renderer remains procedural. The detailed Three.js character rig is routed only for the specific park-reading visual it was authored for; other prompts are routed to the broader procedural renderer instead of silently receiving the wrong park scene. The production plan is not proof that every planned visual is currently renderable.
+
+## Training checkpoint compatibility
+
+The trainer writes a versioned resumable checkpoint containing model state, optimizer state, precision-scaler state, RNG state, training arguments and optional EMA weights. `sample.py` can load this format and prefers EMA denoiser weights when present. For diffusion training, the autoencoder checkpoint must have been produced with the same `--ae-channels` setting.
