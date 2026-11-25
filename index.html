@@ -39,6 +39,19 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
 .cf-director-ok{color:var(--green);font-size:12px}
 @media(max-width:800px){.cf-director-grid{grid-template-columns:1fr}}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}header{align-items:flex-start}}
+
+#motionStudio{background:linear-gradient(145deg,#121b2b,#0b101b);border-color:#46516a}
+#motionStudio .motion-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.7fr);gap:16px}
+#motionStudio .motion-preview{background:#050914;border:1px solid #3b465d;border-radius:13px;overflow:hidden}
+#motionStudio canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
+#motionStudio .motion-tools{background:#101827;border:1px solid #303b50;border-radius:13px;padding:14px}
+#motionStudio .motion-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+#motionStudio .motion-controls button{min-width:78px}
+#motionStudio .motion-timeline{width:100%;accent-color:#e6bd78}
+#motionStudio .motion-kicker{font-size:11px;letter-spacing:.16em;color:#e6bd78;font-weight:800}
+#motionStudio .motion-note{font-size:12px;color:#aab4c5;margin-top:10px}
+@media(max-width:800px){#motionStudio .motion-layout{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -73,6 +86,32 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
   <div id="cfDirectorOutput"><div class="empty">Your continuity bible and shot list will appear here.</div></div>
 </section>
 
+
+<section class="panel" style="margin-top:18px" id="motionStudio">
+ <div class="scene-top"><div><div class="motion-kicker">CINEMAFORGE / CREATIVE WORKSPACE</div><h2 style="margin:4px 0 0">Motion Studio</h2></div><span class="pill">ANIMATED VIDEO EDITOR</span></div>
+ <p class="note">Create animated promo videos, explainers, title sequences and cinematic image presentations. This editor renders actual moving graphics in your browser; it does not pretend to be a photorealistic AI video model.</p>
+ <div class="motion-layout">
+  <div>
+   <div class="motion-preview"><canvas id="cfMotionCanvas" width="1280" height="720" aria-label="Animated video preview"></canvas></div>
+   <div class="motion-controls"><button id="cfMotionPlay" class="primary">Pause preview</button><button id="cfMotionPrev">Previous</button><button id="cfMotionNext">Next scene</button><span class="note" id="cfMotionSceneCount">SCENE 1 / 1</span><spacer></spacer><span class="note" id="cfMotionTime">0.0s / 5.0s</span></div>
+   <input id="cfMotionScrub" class="motion-timeline" type="range" min="0" max="5" value="0" step=".1" aria-label="Preview timeline">
+   <div class="motion-controls"><button id="cfMotionAdd" class="primary">+ Add scene</button><button id="cfMotionRemove" class="danger">Remove scene</button><button id="cfMotionExport" class="primary">Export video</button></div>
+   <p class="motion-note" id="cfMotionStatus" role="status" aria-live="polite">Starting motion studio…</p>
+  </div>
+  <div class="motion-tools">
+   <h3>Scene design</h3>
+   <label for="cfMotionTemplate">Start from a template</label>
+   <select id="cfMotionTemplate"><option value="cinematic">Cinematic opener</option><option value="travel">Travel film</option><option value="promo">Product promotion</option><option value="explainer">Animated explainer</option><option value="logo">Logo reveal</option></select>
+   <label for="cfMotionTitle">Headline</label><input id="cfMotionTitle" value="A story worth telling" maxlength="90">
+   <label for="cfMotionBody">Supporting text</label><textarea id="cfMotionBody" rows="3" maxlength="180">Bring your idea to life.</textarea>
+   <label for="cfMotionStyle">Visual style</label><select id="cfMotionStyle"><option value="cinematic">Cinematic</option><option value="travel">Travel</option><option value="promo">Product promo</option><option value="explainer">Explainer</option><option value="logo">Logo reveal</option></select>
+   <label for="cfMotionDuration">Scene duration</label><select id="cfMotionDuration"><option value="3">3 seconds</option><option value="5" selected>5 seconds</option><option value="8">8 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option></select>
+   <label for="cfMotionImage">Add your own image to this scene</label><input id="cfMotionImage" type="file" accept="image/*">
+   <p class="motion-note">Uploaded images receive animated camera movement, lighting overlays and animated titles. Add multiple scenes to create a complete sequence. Project text is saved in this browser; uploaded images remain in the current session.</p>
+  </div>
+ </div>
+</section>
+
 <section class="panel" style="margin-top:18px">
   <h2>CINEMAFORGE native studio <span class="pill">NO API KEY • LOCAL 3D RENDERING</span></h2>
   <p class="note">Create a clip directly in CINEMAFORGE without Agnes, Vaideo, an API key, paid credits or a cloud generation queue. The current native renderer creates original procedural 3D scenes and motion; photorealistic learned video generation remains a separate model-training milestone.</p>
@@ -92,6 +131,7 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
 <script src="audio-engine.js" defer></script>
 <script src="local-ai-workflow.js" defer></script>
 <script src="local-ai-studio.js" defer></script><script src="engine.js" defer></script>
+<script src="motion-studio.js" defer></script>
 <script type="module" src="three-engine.js"></script>
 
 
