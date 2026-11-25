@@ -33,6 +33,6 @@ jobs:
           node --check director-engine.js
           node --check engine.js
           node --check knowledge-base.js
-          node --check three-engine.js
+          node --input-type=module --check < three-engine.js
       - name: Run unit tests
         run: python -m pytest -q research/tests
