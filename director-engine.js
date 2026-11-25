@@ -132,7 +132,7 @@
         "Props: "+(plan.continuity.props.join(", ")||"Only those specified in the brief"),"",
         "SHOT SEQUENCE:",...plan.shots.map(s=>"Shot "+s.number+" ("+s.duration+" sec): "+s.beat+" Camera: "+s.camera+". Continuity: "+s.continuity),
         "","Preserve the exact original event order. Do not invent additional characters, props, dialogue, locations or events."
-      ].join("\\n");
+      ].join("\n");
       try{await navigator.clipboard.writeText(promptText);add("p","AI-ready prompt copied to clipboard.","cf-director-ok");}
       catch{add("p",promptText,"note");}
     });
