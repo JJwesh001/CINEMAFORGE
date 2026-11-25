@@ -44,7 +44,7 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
 </div>
 <label for="direction">Extra direction</label><input id="direction" placeholder="Voiceover, visual style, character consistency, sound...">
 <div class="actions"><button class="primary" id="saveBtn">Save project</button><button id="copyBtn">Copy prompt</button><button id="clearBtn">Clear</button></div>
-<div class="status"><strong>The original procedural motion renderer is available below.</strong><br>Use the motion engine below to render short stylized clips locally in your browser. This is an early procedural renderer, not a photorealistic AI model.</div>
+<div class="status"><strong>The new 3D scene renderer is available below.</strong><br>Use the 3D scene engine below to render locally in your browser. This is an early 3D prototype; licensed rigged characters and broader scene support are still being developed.</div>
 </section>
 <aside class="panel">
 <h2>My projects</h2><p class="note">Projects are saved in this browser on this device. Use Export to keep a backup or move a project to another device.</p>
@@ -54,8 +54,8 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
 </div>
 
 <section class="panel" style="margin-top:18px">
-  <h2>Original motion engine <span class="pill">LOCAL BROWSER RENDERER</span></h2>
-  <p class="note">CINEMAFORGE's first original rendering engine. It interprets basic scene, object, colour and motion words, then draws and records an animated clip on this device. No external video generator or pretrained model. Output is stylized procedural animation, not photorealistic AI video.</p>
+  <h2>3D scene engine <span class="pill">THREE.JS • LOCAL RENDERER</span></h2>
+  <p class="note">CINEMAFORGE's first 3D rendering path. It builds a perspective scene with depth, materials, lighting and shadows, then records the scene locally. It is not a trained text-to-video model.</p>
   <div class="grid2"><div><label for="cfEngineDuration">Clip duration</label><select id="cfEngineDuration"><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option></select></div><div><label>Preview</label><div class="note">16:9 • 640 × 360 • 24 fps</div></div></div>
   <div class="actions"><button id="cfLoadBrainBtn">Load free local AI prompt brain</button><span class="note">Optional first download: approximately 1 GB. Runs on your device; requires WebGPU.</span></div>
   <p id="cfBrainStatus" class="note" role="status" aria-live="polite">Basic prompt interpretation works without downloading anything. Load the optional local AI model for deeper prompt analysis.</p>
