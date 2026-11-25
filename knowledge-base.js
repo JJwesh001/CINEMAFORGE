@@ -127,7 +127,7 @@
       return {type:s.type,term:s.term,motion:localMotions[0]||(!i?globalMotions[0]:null)||base.motions?.[i]||base.motion||"float",
         actions:associatedActions,props:associatedProps,propLinks,style,descriptor:local.slice(0,120)};
     });
-    const shapeMap={person:"person",car:"car",rocket:"rocket",robot:"cube",orb:"orb",star:"star",triangle:"triangle"};
+    const shapeMap={person:"person",car:"car",rocket:"rocket",robot:"cube",animal:"animal",orb:"orb",star:"star",triangle:"triangle"};
     const renderable=subjectPlans.filter(s=>shapeMap[s.type]);
     const scenes=find(p,vocab.scenes), cameras=find(p,vocab.cameras), styles=find(p,vocab.styles), lights=find(p,vocab.lighting), weather=find(p,vocab.weather), colors=find(p,vocab.colors);
     const relations=[];
