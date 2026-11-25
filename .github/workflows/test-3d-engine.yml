@@ -1,0 +1,28 @@
+name: Validate CINEMAFORGE 3D browser engine
+
+on:
+  push:
+    branches: [engine-preview]
+    paths:
+      - "engine.js"
+      - "three-engine.js"
+      - "knowledge-base.js"
+      - ".github/workflows/test-3d-engine.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate browser JavaScript syntax
+        run: |
+          node --check engine.js
+          node --check knowledge-base.js
+          node --input-type=module --check < three-engine.js
