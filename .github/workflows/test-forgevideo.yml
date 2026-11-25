@@ -2,7 +2,12 @@ name: Test CINEMAFORGE ForgeVideo research core
 
 on:
   push:
-    branches: [engine-preview]
+    branches: [engine-preview, forge-training-operations]
+    paths:
+      - "research/**"
+      - ".github/workflows/test-forgevideo.yml"
+  pull_request:
+    branches: [main]
     paths:
       - "research/**"
       - ".github/workflows/test-forgevideo.yml"
