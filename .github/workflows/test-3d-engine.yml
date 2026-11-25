@@ -6,6 +6,7 @@ on:
     paths:
       - "engine.js"
       - "three-engine.js"
+      - "motion-studio.js"
       - "knowledge-base.js"
       - "production-core.js"
       - "provider-adapters.js"
@@ -33,6 +34,7 @@ jobs:
       - name: Validate browser JavaScript syntax
         run: |
           node --check engine.js
+          node --check motion-studio.js
           node --check knowledge-base.js
           node --check production-core.js
           node --check provider-adapters.js
