@@ -1,142 +1,53 @@
-/* CINEMAFORGE 3D Scene Engine
- * Original procedural 3D renderer using Three.js. Uses WebGL2-compatible rendering,
- * physically based materials, perspective camera, real depth, shadows and articulated
- * character parts. It is a scene renderer, not a trained text-to-video model.
- */
+/* CINEMAFORGE general procedural 3D scene engine. Not a trained video model. */
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
-
-(() => {
-  const canvas = document.getElementById("cf3dCanvas");
-  const status = document.getElementById("cfEngineStatus");
-  const button = document.getElementById("cfGenerateBtn");
-  if (!canvas || !button) return;
-  let renderer, scene, camera, actor, clock, stream, recorder, chunks = [], url = null;
-  const say = s => { if (status) status.textContent = s; };
-  const mat = (color, roughness=.78, metalness=0) => new THREE.MeshStandardMaterial({color,roughness,metalness});
-  const sphere = (parent, name, scale, material, position) => {
-    const m = new THREE.Mesh(new THREE.SphereGeometry(1,24,18), material);
-    m.name=name; m.scale.set(...scale); m.position.set(...position); m.castShadow=true; m.receiveShadow=true; parent.add(m); return m;
-  };
-  function segment(parent, a, b, radius, material, radial=12) {
-    const d = new THREE.Vector3().subVectors(b,a), mesh = new THREE.Mesh(new THREE.CapsuleGeometry(radius,Math.max(.001,d.length()-radius*2),4,radial),material);
-    mesh.position.copy(a).add(b).multiplyScalar(.5); mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
-    mesh.castShadow=true; mesh.receiveShadow=true; parent.add(mesh); return mesh;
-  }
-  function makePark() {
-    scene.background = new THREE.Color("#a8c9dc");
-    scene.fog = new THREE.Fog("#a8c9dc",18,48);
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(100,100),mat("#6f9958"));
-    ground.rotation.x=-Math.PI/2; ground.position.y=-.04; ground.receiveShadow=true; scene.add(ground);
-    const path = new THREE.Mesh(new THREE.PlaneGeometry(5,40),mat("#c7b99b"));
-    path.rotation.x=-Math.PI/2; path.position.set(0,.005,-7); scene.add(path);
-    for(let i=0;i<9;i++){
-      const x=(i%3-1)*8-5, z=-5-Math.floor(i/3)*7;
-      const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.25,2.1,10),mat("#624632"));
-      trunk.position.set(x,1,z); trunk.castShadow=true; scene.add(trunk);
-      const crown=sphere(scene,"tree crown",[1.25,1.45,1.2],mat(i%2?"#39764a":"#4b8952"),[x,2.65,z]); crown.castShadow=true;
-    }
-    // Bench placed behind and to the side of the seated character.
-    const wood=mat("#805b3d"), metal=mat("#343e43");
-    for(let i=0;i<3;i++){const plank=new THREE.Mesh(new THREE.BoxGeometry(2.25,.12,.22),wood);plank.position.set(1.7,.78+i*.13,-1.9);plank.castShadow=true;scene.add(plank);}
-    for(const x of [.85,2.55]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.12,.72,.16),metal);leg.position.set(x,.36,-1.9);leg.castShadow=true;scene.add(leg);}
-    for(let i=0;i<12;i++){const flower=sphere(scene,"flower",[.055,.055,.055],mat(["#e9c95c","#e5a6b2","#eee6d3"][i%3]),[-5+(i%4)*.7,.08,-2-Math.floor(i/4)*1.2]);flower.castShadow=false;}
-  }
-  function makeActor(prompt) {
-    const group=new THREE.Group(); scene.add(group);
-    const skin=mat("#986b52"), dark=mat("#292329"), hair=mat("#201b1b"), dress=mat("#e6bd28"), shoe=mat("#332d2b"), white=mat("#f5eee0"), iris=mat("#34251e");
-    // Pelvis and fitted upper body.
-    sphere(group,"pelvis",[.36,.25,.24],dress,[0,1.05,0]);
-    const torso=sphere(group,"torso",[.34,.53,.23],dress,[0,1.55,0]); torso.rotation.z=-.10;
-    sphere(group,"neck",[.105,.16,.11],skin,[0,2.02,0]);
-    const head=sphere(group,"head",[.27,.34,.25],skin,[0,2.32,0]);
-    sphere(group,"hair cap",[.275,.17,.26],hair,[0,2.52,-.015]);
-    sphere(group,"hair back",[.27,.34,.10],hair,[0,2.28,-.17]);
-    for(const side of [-1,1]){
-      sphere(group,"eye white",[.045,.035,.025],white,[side*.105,2.36,.224]);
-      sphere(group,"iris",[.018,.022,.012],iris,[side*.105,2.355,.247]);
-      const brow=sphere(group,"eyebrow",[.06,.014,.018],hair,[side*.105,2.415,.23]); brow.rotation.z=side*.08;
-    }
-    sphere(group,"nose",[.035,.07,.045],skin,[0,2.29,.25]);
-    const smile=new THREE.Mesh(new THREE.TorusGeometry(.055,.009,6,16,Math.PI),dark);smile.position.set(0,2.20,.235);smile.rotation.z=Math.PI;group.add(smile);
-    // Seated thighs and lower legs, with separate joints for an articulated silhouette.
-    for(const side of [-1,1]){
-      segment(group,new THREE.Vector3(side*.14,1.02,0),new THREE.Vector3(side*.43,.76,.48),.105,skin);
-      sphere(group,"knee",[.12,.12,.12],skin,[side*.43,.76,.48]);
-      segment(group,new THREE.Vector3(side*.43,.76,.48),new THREE.Vector3(side*.43,.18,.48),.075,skin);
-      const foot=sphere(group,"shoe",[.12,.075,.23],shoe,[side*.43,.11,.63]);
-      // Arms reach forward and inward to hold the open book.
-      segment(group,new THREE.Vector3(side*.29,1.82,0),new THREE.Vector3(side*.43,1.48,.22),.075,skin);
-      sphere(group,"elbow",[.085,.085,.085],skin,[side*.43,1.48,.22]);
-      segment(group,new THREE.Vector3(side*.43,1.48,.22),new THREE.Vector3(side*.16,1.30,.54),.065,skin);
-      sphere(group,"hand",[.09,.055,.07],skin,[side*.16,1.30,.54]);
-    }
-    // Flared short dress, built as a smooth 3D lathed garment.
-    const profile=[new THREE.Vector2(.18,0),new THREE.Vector2(.21,.12),new THREE.Vector2(.32,.55),new THREE.Vector2(.39,.72),new THREE.Vector2(.22,.78),new THREE.Vector2(.18,.72)];
-    const skirt=new THREE.Mesh(new THREE.LatheGeometry(profile,32),dress);skirt.position.set(0,1.08,0);skirt.rotation.x=Math.PI;skirt.castShadow=true;group.add(skirt);
-    // Open book sits between the hands in her lap.
-    const book=new THREE.Group();book.position.set(0,1.28,.57);book.rotation.x=-.18;group.add(book);
-    const cover=mat("#743f32"), pages=mat("#f4e8cb");
-    const left=new THREE.Mesh(new THREE.BoxGeometry(.28,.035,.36),cover);left.position.x=-.145;book.add(left);
-    const right=new THREE.Mesh(new THREE.BoxGeometry(.28,.035,.36),cover);right.position.x=.145;book.add(right);
-    for(const x of [-.145,.145]){const page=new THREE.Mesh(new THREE.BoxGeometry(.255,.012,.33),pages);page.position.set(x,.025,0);book.add(page);}
-    const spine=new THREE.Mesh(new THREE.BoxGeometry(.025,.045,.37),dark);book.add(spine);
-    // Ground contact shadow.
-    const shadow=new THREE.Mesh(new THREE.CircleGeometry(.72,32),new THREE.MeshBasicMaterial({color:"#253124",transparent:true,opacity:.18}));
-    shadow.rotation.x=-Math.PI/2;shadow.position.set(0,.012,.08);group.add(shadow);
-    group.position.set(-.9,0,.2);
-    group.userData={torso,head,book,arms:group.children.filter(o=>o.name==="hand")};
-    return group;
-  }
-  function init() {
-    scene=new THREE.Scene();
-    camera=new THREE.PerspectiveCamera(37,16/9,.1,100);camera.position.set(0,3.6,10.8);camera.lookAt(0,1.45,0);
-    renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance"});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
-    renderer.setSize(960,540,false);
-    renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-    renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
-    scene.add(new THREE.HemisphereLight("#e4f1ff","#536345",2.0));
-    const sun=new THREE.DirectionalLight("#fff0d2",3.1);sun.position.set(-4,8,5);sun.castShadow=true;
-    sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-9;sun.shadow.camera.right=9;sun.shadow.camera.top=9;sun.shadow.camera.bottom=-9;scene.add(sun);
-    const fill=new THREE.DirectionalLight("#b9d9ff",.8);fill.position.set(5,4,-4);scene.add(fill);
-    makePark();actor=makeActor("");
-    clock=new THREE.Clock();
-    renderer.render(scene,camera);
-    window.addEventListener("resize",()=>{if(!renderer)return;const w=canvas.clientWidth||960;renderer.setSize(w,w*9/16,false);camera.aspect=16/9;camera.updateProjectionMatrix();});
-  }
-  function frame(t) {
-    if(!renderer)return;
-    const u=actor.userData;
-    u.torso.rotation.z=-.10+Math.sin(t*1.2)*.012;
-    u.head.rotation.x=.08+Math.sin(t*.65)*.018;
-    u.head.rotation.z=Math.sin(t*.8)*.012;
-    u.book.rotation.y=Math.sin(t*1.1)*.018;
-    renderer.render(scene,camera);
-  }
-  async function generate(prompt,duration) {
-    try{
-      if(!renderer)init();
-      say("Building 3D park scene • preparing materials, depth and lighting…");
-      const spec=window.CFKnowledge?.analyze(prompt,{})||{};
-      if(spec.scene!=="park"&&!/park|garden|playground/i.test(prompt)) say("3D scene renderer ready • this first character rig is currently specialized for the park-reading test.");
-      const seconds=Math.max(1,Number(duration)||5),fps=24,total=Math.ceil(seconds*fps);
-      const capture=renderer.domElement.captureStream(fps);chunks=[];
-      const mime=MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm";
-      recorder=new MediaRecorder(capture,{mimeType:mime,videoBitsPerSecond:6500000});
-      const stopped=new Promise((resolve,reject)=>{recorder.onstop=resolve;recorder.onerror=()=>reject(new Error("Video recording failed"));});
-      recorder.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data);};
-      recorder.start(250);const start=performance.now();
-      for(let i=0;i<total;i++){
-        const t=i/fps;frame(t);
-        if(i%24===0){say("Rendering 3D scene • "+Math.round(i/total*100)+"%");await new Promise(r=>setTimeout(r,0));}
-        const wait=start+(i+1)*1000/fps-performance.now();if(wait>0)await new Promise(r=>setTimeout(r,wait));
-      }
-      recorder.stop();await stopped;capture.getTracks().forEach(t=>t.stop());
-      const blob=new Blob(chunks,{type:"video/webm"});
-      if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);
-      const link=document.getElementById("cfDownloadBtn");link.href=url;link.download="cinemaforge-3d-"+Date.now()+".webm";link.style.opacity="1";link.style.pointerEvents="auto";link.setAttribute("aria-disabled","false");
-      say("3D scene clip ready • "+seconds+" sec • 24 fps • "+Math.round(blob.size/1024)+" KB.");
-    }catch(err){say("3D renderer error: "+err.message);}
-  }
-  window.CF3D={generate};
+(()=>{
+const canvas=document.getElementById("cf3dCanvas"),status=document.getElementById("cfEngineStatus"),button=document.getElementById("cfGenerateBtn");if(!canvas||!button)return;
+let renderer,scene,camera,actors=[],objects=[],chunks=[],url=null,recorder;
+const say=s=>{if(status)status.textContent=s},M=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+function mesh(p,g,m,pos){const o=new THREE.Mesh(g,m);o.position.set(...pos);o.castShadow=true;o.receiveShadow=true;p.add(o);return o}
+function ball(p,s,m,pos){const o=mesh(p,new THREE.SphereGeometry(1,24,16),m,pos);o.scale.set(...s);return o}
+function box(p,s,m,pos){return mesh(p,new THREE.BoxGeometry(...s),m,pos)}
+function limb(p,a,b,r,m){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A);const o=mesh(p,new THREE.CapsuleGeometry(r,Math.max(.01,d.length()-2*r),4,10),m,A.clone().add(B).multiplyScalar(.5).toArray());o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());return o}
+function group(p,pos=[0,0,0]){const g=new THREE.Group();g.position.set(...pos);p.add(g);return g}
+function clear(){for(const o of objects)scene.remove(o);objects=[];actors=[]}
+function keep(o){objects.push(o);return o}
+function makeWorld(prompt){
+ clear();const p=prompt.toLowerCase();let env="city",sky="#91b6ce",ground="#67735b";
+ if(/space|galaxy|planet|mars|moon/.test(p)){env="space";sky="#050817";ground="#29283a"}
+ else if(/ocean|sea|underwater|beach|waves/.test(p)){env="ocean";sky="#75b4cf";ground="#277d91"}
+ else if(/desert|sahara|dune/.test(p)){env="desert";sky="#e6a66d";ground="#c99a58"}
+ else if(/forest|jungle|woods/.test(p)){env="forest";sky="#789a8c";ground="#365b3d"}
+ else if(/mountain|valley|cave|cliff/.test(p)){env="mountain";sky="#8999ad";ground="#62636a"}
+ else if(/bedroom|room|kitchen|office|house|apartment/.test(p)){env="room";sky="#8794a8";ground="#806d5d"}
+ else if(/park|garden|playground/.test(p)){env="park";sky="#a8c9dc";ground="#6f9958"}
+ scene.background=new THREE.Color(sky);scene.fog=new THREE.Fog(sky,24,env==="space"?100:65);
+ const floor=mesh(scene,new THREE.PlaneGeometry(180,180),M(ground),[0,-.06,0]);floor.rotation.x=-Math.PI/2;keep(floor);
+ if(env==="city"){for(let i=0;i<18;i++){let h=4+Math.random()*13;keep(box(scene,[2.3,h,2.4],M(["#586b82","#7d8794","#4c596d"][i%3]),[(i-9)*3,h/2,-13-Math.random()*12]))}}
+ if(env==="room"){for(let x of [-9,9])keep(box(scene,[.18,6,18],M("#b9a58d"),[x,3,0]));keep(box(scene,[18,6,.18],M("#b9a58d"),[0,3,-9]))}
+ if(["park","forest"].includes(env)){for(let i=0;i<20;i++){let x=(Math.random()-.5)*34,z=-4-Math.random()*28;keep(mesh(scene,new THREE.CylinderGeometry(.13,.2,2.2,8),M("#604832"),[x,1,z]));keep(ball(scene,[1.1,1.35,1.05],M("#43804a"),[x,2.5,z]))}}
+ if(env==="mountain"){for(let i=0;i<9;i++)keep(mesh(scene,new THREE.ConeGeometry(4,12+Math.random()*7,5),M("#68717d"),[(i-4)*5,5,-18-Math.random()*18]))}
+ if(env==="desert"){for(let i=0;i<8;i++)keep(ball(scene,[7,1.2,3],M("#d4a45e"),[(i-4)*7,.1,-10-i*3]))}
+ if(env==="space"){for(let i=0;i<90;i++)keep(ball(scene,[.025,.025,.025],M("#fff",.3),[(Math.random()-.5)*75,Math.random()*30-2,-15-Math.random()*45]));keep(ball(scene,[5,5,5],M("#9d725e"),[10,1,-28]))}
+ if(env==="ocean"){const water=mesh(scene,new THREE.PlaneGeometry(180,180),new THREE.MeshStandardMaterial({color:"#258ba4",roughness:.25,transparent:true,opacity:.86}),[0,.02,0]);water.rotation.x=-Math.PI/2;keep(water)}
+ const light=new THREE.HemisphereLight("#e7f1ff","#4d463b",2.1);keep(light);const sun=new THREE.DirectionalLight("#fff0d5",3);sun.position.set(-5,10,7);sun.castShadow=true;keep(sun);
+ const isHuman=/batman|superhero|person|people|man|woman|girl|boy|character|soldier|warrior|astronaut|pilot|dancer|chef|doctor/.test(p);
+ if(isHuman){
+  const root=group(scene),skin=M("#986b52"),cloth=M(/yellow|gold/.test(p)?"#e5bd35":/red/.test(p)?"#a83232":"#344f79"),dark=M("#25232a");
+  ball(root,[.32,.48,.2],cloth,[0,1.48,0]);ball(root,[.22,.25,.18],cloth,[0,1.03,0]);const head=ball(root,[.24,.29,.23],skin,[0,2.12,0]);ball(root,[.25,.12,.24],dark,[0,2.34,-.015]);
+  const joints=[];for(const side of [-1,1]){const arm=group(root,[side*.34,1.78,0]);limb(arm,[0,0,0],[side*.1,-.43,.04],.075,skin);limb(arm,[side*.1,-.43,.04],[side*.05,-.78,.18],.06,skin);joints.push({g:arm,side,type:"arm"});const leg=group(root,[side*.15,.96,0]);limb(leg,[0,0,0],[0,-.48,.02],.09,cloth);limb(leg,[0,-.48,.02],[0,-.91,.12],.065,dark);joints.push({g:leg,side,type:"leg"})}
+  actors.push({root,kind:"human",joints,head});
+ }else if(/car|truck|bus|motorcycle|vehicle|taxi/.test(p)){
+  const root=group(scene),body=M(/red/.test(p)?"#b52f32":"#3b7fae",.3,.35);box(root,[2.5,.65,1.2],body,[0,.72,0]);box(root,[1.15,.55,1.05],M("#91b6c9",.2),[.1,1.25,0]);for(let x of [-.8,.8])for(let z of [-.65,.65]){let w=mesh(root,new THREE.CylinderGeometry(.27,.27,.16,20),M("#17191e"),[x,.35,z]);w.rotation.x=Math.PI/2}actors.push({root,kind:"vehicle"});
+ }else if(/dog|cat|horse|lion|tiger|elephant|bird|eagle|wolf|bear|dragon|dinosaur/.test(p)){
+  const root=group(scene),fur=M("#9a704b");ball(root,[.68,.42,.32],fur,[0,.9,0]);ball(root,[.28,.28,.26],fur,[.55,1.12,0]);for(let x of [-.4,.4])for(let z of [-.2,.2])limb(root,[x,.75,z],[x,.12,z],.09,fur);actors.push({root,kind:"animal"});
+ }else{const root=ball(scene,[.65,.65,.65],M("#d7a93e"),[0,1,0]);actors.push({root,kind:"object"})}
+ if(/sandwich/.test(p)){const g=group(scene,[.42,1.4,.55]);box(g,[.62,.12,.34],M("#d6a45c"),[0,0,0]);box(g,[.56,.07,.3],M("#47713a"),[0,.08,0]);box(g,[.62,.12,.34],M("#d6a45c"),[0,.16,0]);keep(g)}
+ if(/book/.test(p)){const g=group(scene);box(g,[.48,.07,.58],M("#743f32"),[0,1.1,0]);box(g,[.44,.02,.54],M("#f1e5c8"),[0,1.15,0]);keep(g)}
+ if(/fly|flying|soar|hover/.test(p))for(const a of actors)a.root.position.y=2.4;
+ say("3D scene built • "+env+" environment • "+actors.length+" subject(s).");
+}
+function init(){scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(38,16/9,.1,150);renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(960,540,false);renderer.shadowMap.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;window.addEventListener("resize",()=>{if(renderer){let w=canvas.clientWidth||960;renderer.setSize(w,w*9/16,false);camera.aspect=16/9;camera.updateProjectionMatrix()}})}
+function frame(t,p){for(const a of actors){if(a.kind==="human"){for(const j of a.joints){let amp=/run|walk|flying|fly/.test(p.toLowerCase())?.65:.1;j.g.rotation.x=Math.sin(t*5+(j.side>0?Math.PI:0))*amp*(j.type==="arm"?.7:1)}a.head.rotation.y=Math.sin(t)*.06;if(/fly|flying|hover/.test(p.toLowerCase()))a.root.position.y=2.4+Math.sin(t*2)*.2;else if(/walk|run/.test(p.toLowerCase()))a.root.position.x=Math.sin(t*1.6)*.9}else if(a.kind==="vehicle"){a.root.position.x=Math.sin(t*1.2)*1.5;a.root.rotation.y=Math.sin(t)*.1}else if(a.kind==="animal"){a.root.position.x=Math.sin(t*1.5)*.55;a.root.position.y=Math.abs(Math.sin(t*4))*.08}else a.root.rotation.y=t*.7}camera.position.set(Math.sin(t*.22)*.8,4.1+Math.sin(t*.45)*.12,12);camera.lookAt(0,1.2,0);renderer.render(scene,camera)}
+async function generate(prompt,duration){let capture;try{if(!renderer)init();say("Interpreting prompt and building 3D world…");makeWorld(prompt);let seconds=Math.max(1,Number(duration)||5),fps=24,total=Math.ceil(seconds*fps);frame(0,prompt);capture=renderer.domElement.captureStream(fps);chunks=[];let mime=MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm";recorder=new MediaRecorder(capture,{mimeType:mime,videoBitsPerSecond:6500000});let stopped=new Promise((resolve,reject)=>{recorder.onstop=resolve;recorder.onerror=()=>reject(new Error("Recording failed"))});recorder.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data)};recorder.start(250);let start=performance.now();for(let i=0;i<total;i++){frame(i/fps,prompt);if(i%24===0){say("Rendering animated 3D scene • "+Math.round(i/total*100)+"%");await new Promise(r=>setTimeout(r,0))}let wait=start+(i+1)*1000/fps-performance.now();if(wait>0)await new Promise(r=>setTimeout(r,wait))}recorder.stop();await stopped;capture.getTracks().forEach(t=>t.stop());let blob=new Blob(chunks,{type:"video/webm"});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);let link=document.getElementById("cfDownloadBtn");link.href=url;link.download="cinemaforge-3d-"+Date.now()+".webm";link.style.opacity="1";link.style.pointerEvents="auto";link.setAttribute("aria-disabled","false");say("3D animated clip ready • "+seconds+" sec • 24 fps • "+Math.round(blob.size/1024)+" KB")}catch(err){if(capture)capture.getTracks().forEach(t=>t.stop());say("3D renderer error: "+err.message)}}
+window.CF3D={generate};
 })();
