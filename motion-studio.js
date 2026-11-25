@@ -15,7 +15,7 @@ const status=$("cfMotionStatus");function say(s){if(status)status.textContent=s}
 function current(){return scenes[active]}
 function save(){try{localStorage.setItem("cf_motion_scenes_v1",JSON.stringify(scenes.map(({image,imageObj,...s})=>s)))}catch{}}
 function setControls(){const s=current();$("cfMotionTitle").value=s.title;$("cfMotionBody").value=s.body;$("cfMotionDuration").value=String(s.duration);$("cfMotionStyle").value=s.style;$("cfMotionScrub").max=String(s.duration);$("cfMotionSceneCount").textContent="SCENE "+(active+1)+" / "+scenes.length;$("cfMotionPrev").disabled=active===0;$("cfMotionNext").disabled=active===scenes.length-1}
-function updateFromControls(){const s=current();s.title=$("cfMotionTitle").value;s.body=$("cfMotionBody").value;s.duration=Number($("cfMotionDuration").value)||5;s.style=$("cfMotionStyle").value;save();drawScene(s,playhead)}
+function updateFromControls(){const s=current();s.title=$("cfMotionTitle").value;s.body=$("cfMotionBody").value;s.duration=Number($("cfMotionDuration").value)||5;s.style=$("cfMotionStyle").value;$("cfMotionScrub").max=String(s.duration);save();drawScene(s,playhead)}
 function roundRect(x,y,w,h,r,fill){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill)ctx.fill()}
 function textFit(text,x,y,max,font,color){ctx.font=font;ctx.fillStyle=color;ctx.textAlign="left";let str=String(text||"");while(ctx.measureText(str).width>max&&str.length>3)str=str.slice(0,-4)+"…";ctx.fillText(str,x,y)}
 function cover(img,t){const z=1.04+Math.min(.13,t*.018),iw=img.width,ih=img.height,scale=Math.max(W/iw,H/ih)*z,w=iw*scale,h=ih*scale,drift=Math.sin(t*.35)*22;ctx.drawImage(img,(W-w)/2+drift,(H-h)/2,w,h)}
