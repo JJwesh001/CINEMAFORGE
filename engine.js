@@ -115,7 +115,11 @@
     let x=W*.5+spread+Math.sin(t*1.25+index*.8)*W*.12;
     let y=H*.52+Math.sin(t*2+index)*H*.10;
     const shape=spec.shapes[index%Math.max(1,spec.shapes.length)]||spec.shape;
-    const motion=spec.motions?.[index%Math.max(1,spec.motions.length)]||spec.motion;
+    let motion=spec.motions?.[index%Math.max(1,spec.motions.length)]||spec.motion;
+    if(Array.isArray(spec.events)){
+      const event=spec.events.filter(e=>e.subjectIndex===index&&e.time<=t).slice(-1)[0];
+      if(event)motion=event.motion;
+    }
     if(motion==="fall")y=H*.12+((t*110+index*80)%(H*.7));
     if(motion==="bounce")y=H*.56-Math.abs(Math.sin(t*2.8+index*.7))*H*.27;
     if(motion==="walk")y=H*.62+Math.sin(t*8+index)*8;
@@ -160,9 +164,18 @@
   async function generate(){
     if(state.running)return;
     const prompt=$("mainPrompt")?.value.trim()||"";if(!prompt){setStatus("Enter a video description first.");return;}
-    const duration=Number($("cfEngineDuration").value)||5,fps=24,total=Math.round(duration*fps),spec=interpret(prompt);
+    const duration=Number($("cfEngineDuration").value)||5,fps=24,total=Math.round(duration*fps);let spec=interpret(prompt);
     state.running=true;$("cfGenerateBtn").disabled=true;$("cfDownloadBtn").style.pointerEvents="none";$("cfDownloadBtn").style.opacity=".55";
     setStatus("Building layered scene…");
+    if(window.CFPromptBrain?.isReady()){
+      try{
+        const ai=await window.CFPromptBrain.analyze(prompt);
+        spec={...spec,...ai};
+        setStatus("Local AI scene plan ready • rendering…");
+      }catch(err){
+        const brainStatus=$("cfBrainStatus");if(brainStatus)brainStatus.textContent="Local AI interpretation failed: "+err.message+" Basic interpreter will be used.";
+      }
+    }
     let stream;
     try{
       stream=canvas.captureStream(fps);let mime="video/webm;codecs=vp9";if(!MediaRecorder.isTypeSupported(mime))mime="video/webm";
@@ -182,6 +195,11 @@
     }catch(err){setStatus("Rendering failed: "+err.message);if(state.recorder&&state.recorder.state!=="inactive")state.recorder.stop();}
     finally{if(stream)stream.getTracks().forEach(t=>t.stop());state.running=false;$("cfGenerateBtn").disabled=false;}
   }
+  $("cfLoadBrainBtn")?.addEventListener("click",async()=>{
+    const btn=$("cfLoadBrainBtn");btn.disabled=true;
+    try{await window.CFPromptBrain.load();btn.textContent="Local AI prompt brain ready";}
+    catch(err){$("cfBrainStatus").textContent="Could not load local AI: "+err.message;btn.disabled=false;}
+  });
   $("cfGenerateBtn").addEventListener("click",generate);
   const initial=interpret($("mainPrompt")?.value||"A silver orb floating in space");renderFrame(0,initial,$("projectName")?.value||"CINEMAFORGE");
   $("mainPrompt")?.addEventListener("input",()=>renderFrame(0,interpret($("mainPrompt").value),$("projectName").value||"CINEMAFORGE"));
