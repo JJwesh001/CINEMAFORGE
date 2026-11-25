@@ -11,8 +11,6 @@ on:
       - "audio-engine.js"
       - "local-ai-studio.js"
       - "local-ai-workflow.js"
-      - "wan-zero-gpu.js"
-      - "hf-zero-gpu-space/**"
       - "tests/**"
       - "index.html"
       - "local-forge-bridge/**"
@@ -38,7 +36,6 @@ jobs:
           node --check audio-engine.js
           node --check local-ai-studio.js
           node --check local-ai-workflow.js
-          node --check wan-zero-gpu.js
           node tests/local-ai-workflow.test.mjs
           node --input-type=module --check < three-engine.js
           node tests/production-core.test.mjs
