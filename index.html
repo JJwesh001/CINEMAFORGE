@@ -59,13 +59,14 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
   <div class="grid2"><div><label for="cfEngineDuration">Clip duration</label><select id="cfEngineDuration"><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option></select></div><div><label>Preview</label><div class="note">16:9 • 640 × 360 • 24 fps</div></div></div>
   <div class="actions"><button id="cfLoadBrainBtn">Load free local AI prompt brain</button><span class="note">Optional first download: approximately 1 GB. Runs on your device; requires WebGPU.</span></div>
   <p id="cfBrainStatus" class="note" role="status" aria-live="polite">Basic prompt interpretation works without downloading anything. Load the optional local AI model for deeper prompt analysis.</p>
-  <canvas id="cfRenderCanvas" width="640" height="360" style="display:block;width:100%;height:auto;max-height:420px;object-fit:contain;background:#050914;border:1px solid var(--line);border-radius:12px;margin-top:12px"></canvas>
+  <canvas id="cf3dCanvas" width="960" height="540" style="display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#050914;border:1px solid var(--line);border-radius:12px;margin-top:12px"></canvas><canvas id="cfRenderCanvas" width="640" height="360" style="display:none"></canvas>
   <div class="actions"><button class="primary" id="cfGenerateBtn">Generate video</button><a id="cfDownloadBtn" href="#" style="display:inline-block;text-decoration:none;padding:11px 15px;border-radius:10px;background:#20293a;color:#f4f5f8;opacity:.55;pointer-events:none" aria-disabled="true">Download video</a></div>
   <p id="cfEngineStatus" class="note" role="status" aria-live="polite">Ready. Describe a scene above, then generate a short clip.</p>
 </section>
 <script src="knowledge-base.js" defer></script>
 <script src="prompt-brain.js" defer></script>
 <script src="engine.js" defer></script>
+<script type="module" src="three-engine.js"></script>
 
 <section class="panel" style="margin-top:18px">
 <div class="scene-top"><h2 style="margin:0">Scene planner</h2><button class="primary" id="addScene">+ Add scene</button></div>
