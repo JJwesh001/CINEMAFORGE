@@ -47,3 +47,47 @@ Training a competitive photorealistic foundation model from random initializatio
 3. Implement a small licensed-data overfit experiment to validate that the model can learn a tiny controlled motion dataset. This is a research smoke test, not a quality claim.
 4. Add a learned video autoencoder and text encoder interface.
 5. Only after these work, scale training and connect a GPU inference endpoint to the studio.
+
+## Implemented research modules
+
+- `forge_components.py`: original 3D convolutional video autoencoder and UTF-8 byte-level Transformer text encoder, both randomly initialized.
+- `forge_dataset.py`: JSONL manifest validation and local video frame sampling. Every record must identify its creator, source/rights record, rights basis and verified permission; paths are constrained to the selected data root.
+- `train.py`: staged training. First train the autoencoder, then freeze it and train the text encoder and video denoiser. Includes gradient clipping, deterministic seeds and optional smoke-test step caps.
+- `sample.py`: DDIM-style latent sampling and MP4 export from a trained CINEMAFORGE checkpoint.
+- `tests/test_forge.py`: model shape/gradient tests, tokenizer tests and manifest-rights/path validation tests.
+- `.github/workflows/test-forgevideo.yml`: CPU CI syntax and unit-test workflow on research changes.
+
+## Setup and commands
+
+Install from the repository root:
+
+```bash
+python -m pip install -r research/requirements.txt
+python -m pytest -q research/tests
+```
+
+Create `data/manifest.jsonl` using the schema in `manifest.example.jsonl`, and place rights-cleared videos under `data/videos/`. The example manifest is a template only; it does not grant rights to any footage.
+
+Train the autoencoder:
+
+```bash
+python -m research.train --manifest data/manifest.jsonl --data-root data --stage autoencoder --epochs 1 --frames 8 --height 64 --width 64 --output checkpoints/forge-ae.pt
+```
+
+Train the diffusion model:
+
+```bash
+python -m research.train --manifest data/manifest.jsonl --data-root data --stage diffusion --ae-checkpoint checkpoints/forge-ae.pt --epochs 1 --frames 8 --height 64 --width 64 --output checkpoints/forge-video.pt
+```
+
+Generate a research sample:
+
+```bash
+python -m research.sample --checkpoint checkpoints/forge-video.pt --prompt "A girl in a yellow dress reads a book in a sunny park" --output outputs/forge-sample.mp4
+```
+
+For a code-path smoke test only, add `--max-steps 1` to either training command. A one-step run validates plumbing; it does not train a useful generator.
+
+## Known boundaries
+
+The current video autoencoder and byte-level text encoder are deliberately small research components. The byte tokenizer has no pretrained semantic knowledge; it must learn language-to-visual alignment from paired training. The model is randomly initialized. The sample command is not expected to yield realistic or prompt-faithful results until trained on a sufficiently large and diverse, rights-cleared dataset. The current training loop is a baseline, not a distributed or mixed-precision production trainer. GPU compute and substantial video data are still required.
