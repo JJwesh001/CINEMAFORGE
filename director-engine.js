@@ -123,7 +123,7 @@
       duration.value = shot.duration; duration.setAttribute("aria-label", "Shot duration in seconds");
       duration.addEventListener("change", () => { shot.duration = Math.max(0.5, Number(duration.value) || 0.5); window.CFProductionPlan = plan; });
       const camera = document.createElement("select");
-      ["Establishing shot","Wide shot","Medium action shot","Close-up","Tracking shot","Aerial shot","Orbit shot","Over-the-shoulder"].forEach(option => {
+      ["Establishing shot","Wide shot","Medium action shot","Close-up","Tracking shot","Aerial shot","Orbit shot","Over-the-shoulder","Closing shot"].forEach(option => {
         const entry = document.createElement("option"); entry.value = option; entry.textContent = option; camera.append(entry);
       });
       camera.value = shot.camera;
