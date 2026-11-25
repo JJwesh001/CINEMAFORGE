@@ -35,6 +35,7 @@ jobs:
         run: |
           node --check engine.js
           node --check motion-studio.js
+          node tests/motion-studio.test.mjs
           node --check knowledge-base.js
           node --check production-core.js
           node --check provider-adapters.js
