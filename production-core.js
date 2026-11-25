@@ -4,7 +4,7 @@
  */
 (()=>{"use strict";
 const clean=s=>String(s||"").replace(/\s+/g," ").trim();
-const split=s=>clean(s).split(/(?<=[.!?])\s+|\bthen\b|\bnext\b|\bafter that\b|[,;]+/i).map(clean).filter(Boolean);
+const split=s=>clean(s).split(/(?<=[.!?])\s+|\b(?:then|next|after that|meanwhile)\b/i).map(clean).filter(Boolean);
 function compile(prompt,options={}){
  const source=clean(prompt);if(!source)throw new Error("Describe the film before compiling a production.");
  const base=window.CFKnowledge?.analyze(source,{})||{};
