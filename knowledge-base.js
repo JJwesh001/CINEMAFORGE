@@ -1,97 +1,150 @@
-/* CINEMAFORGE Permanent Knowledge Library
- * Deterministic, offline-first vocabulary and scene semantics.
- * This is authored software knowledge, not a trained model or external data feed.
+/* CINEMAFORGE Permanent Knowledge Library v1.1
+ * Offline-first scene vocabulary, semantic roles and relationship extraction.
+ * Authored rules; not a trained model or an unlimited external knowledge feed.
  */
 (() => {
   "use strict";
   const vocab = {
     subjects: {
-      person:["person","people","man","woman","boy","girl","child","human","character","warrior","traveler","astronaut","pilot","doctor","soldier","dancer","chef","athlete","superhero","batman"],
+      person:["person","people","man","woman","boy","girl","child","human","character","warrior","traveler","astronaut","pilot","doctor","soldier","dancer","chef","athlete","superhero","batman","ninja","king","queen","teacher","worker"],
       car:["car","vehicle","taxi","truck","van","bus","motorcycle","motorbike"],
-      rocket:["rocket","spaceship","space ship","aircraft","plane","airplane"],
-      cube:["robot","android","cube","box","square"],
+      rocket:["rocket","spaceship","space ship","aircraft","plane","airplane","helicopter"],
+      robot:["robot","android","machine","mech"],
+      animal:["animal","dog","cat","horse","lion","tiger","elephant","bird","eagle","wolf","bear","snake","dinosaur","dragon","fish","shark","whale"],
       orb:["orb","sphere","ball","planet"],
       star:["star"], triangle:["triangle","pyramid"]
     },
     motions: {
-      walk:["walk","walking","run","running","sprint","stroll","march","jog"],
-      fly:["fly","flying","soar","soaring","glide","gliding","hover","hovering","take off","takeoff"],
-      fall:["fall","falling","drop","dropping","plunge"],
+      walk:["walk","walking","run","running","sprint","stroll","march","jog","crawl","climb","climbing"],
+      fly:["fly","flying","soar","soaring","glide","gliding","hover","hovering","take off","takeoff","swoop"],
+      fall:["fall","falling","drop","dropping","plunge","tumble"],
       bounce:["bounce","bouncing","jump","jumping","leap","leaping"],
-      spin:["spin","spinning","rotate","rotating","twirl"],
-      rush:["rush","rushing","drive","driving","race","racing","chase","chasing","speed"],
-      float:["float","floating","drift","drifting"]
+      spin:["spin","spinning","rotate","rotating","twirl","turn around"],
+      rush:["rush","rushing","drive","driving","race","racing","chase","chasing","speed","accelerate"],
+      float:["float","floating","drift","drifting","hover"],
+      swim:["swim","swimming","dive","diving","sail","sailing"],
+      sit:["sit","sitting","rest"],
+      stand:["stand","standing","wait","waiting"]
     },
     actions: {
-      eat:["eat","eating","eats","bite","biting","drink","drinking"],
-      hold:["hold","holding","grip","gripping"],
-      carry:["carry","carrying","wear","wearing","bring"],
-      look:["look","looking","watch","watching","stare"],
-      talk:["talk","talking","speak","speaking","whisper"],
-      wave:["wave","waving","gesture"],
-      ride:["ride","riding","cycle","cycling"],
-      fight:["fight","fighting","battle","battling"],
+      eat:["eat","eating","eats","bite","biting","chew","chewing"],
+      drink:["drink","drinking","sip","sipping"],
+      hold:["hold","holding","grip","gripping","clutch"],
+      carry:["carry","carrying","bring","bringing"],
+      wear:["wear","wearing","dress","dressed in"],
+      look:["look","looking","watch","watching","stare","staring","glance"],
+      talk:["talk","talking","speak","speaking","whisper","shout","shouting"],
+      wave:["wave","waving","gesture","gesturing"],
+      ride:["ride","riding","cycle","cycling","drive","driving"],
+      fight:["fight","fighting","battle","battling","punch","punching","kick","kicking"],
       dance:["dance","dancing"],
-      write:["write","writing","draw","drawing"],
-      use:["use","using","operate","operating"]
+      write:["write","writing","draw","drawing","paint","painting"],
+      use:["use","using","operate","operating"],
+      open:["open","opening"], close:["close","closing"],
+      throw:["throw","throwing","toss"], catch:["catch","catching"],
+      kiss:["kiss","kissing"], hug:["hug","hugging","embrace"],
+      build:["build","building","construct"], repair:["repair","fix","fixing"],
+      point:["point","pointing"], listen:["listen","listening"]
     },
     props: {
-      sandwich:["sandwich"], sword:["sword","blade"], bag:["bag","backpack","briefcase"],
+      sandwich:["sandwich"], food:["food","meal","pizza","burger","apple","bread","fruit"],
+      sword:["sword","blade"], bag:["bag","backpack","briefcase","purse"],
       phone:["phone","mobile","smartphone"], camera:["camera"], bicycle:["bicycle","bike"],
-      book:["book"], cup:["cup","mug","glass"], umbrella:["umbrella"], ball:["ball"]
+      book:["book","notebook"], cup:["cup","mug","glass","bottle"], umbrella:["umbrella"],
+      ball:["ball"], keys:["keys"], laptop:["laptop","computer"], suitcase:["suitcase"],
+      hat:["hat","helmet","cap"], shield:["shield"], rope:["rope"], tool:["tool","hammer"],
+      flower:["flower","rose"], gift:["gift","present"], vehicle:["car","truck","motorcycle"]
     },
     scenes: {
-      city:["city","downtown","urban","street","skyscraper","metropolis","tokyo","new york","london"],
-      forest:["forest","woods","jungle","woodland","trees"],
-      ocean:["ocean","sea","underwater","beach","waves"],
-      desert:["desert","sand dunes","sahara"],
-      mountain:["mountain","valley","cliff","canyon","cave"],
-      space:["space","galaxy","cosmos","outer space"],
-      sunset:["sunset","dusk","evening","twilight","golden hour"],
-      day:["sunrise","daytime","daylight","sunny","morning"],
-      night:["night","midnight","dark"]
+      city:["city","downtown","urban","street","skyscraper","metropolis","tokyo","new york","london","paris","dubai","sharjah","nairobi"],
+      forest:["forest","woods","jungle","woodland","trees"], ocean:["ocean","sea","underwater","beach","waves"],
+      desert:["desert","sand dunes","sahara"], mountain:["mountain","valley","cliff","canyon","cave"],
+      space:["space","galaxy","cosmos","outer space","moon","mars"],
+      sunset:["sunset","dusk","evening","twilight","golden hour"], day:["sunrise","daytime","daylight","sunny","morning"],
+      night:["night","midnight","dark"], village:["village","countryside","farm","rural"],
+      room:["room","bedroom","kitchen","office","hallway","apartment"], castle:["castle","palace","fortress"],
+      underwater:["underwater","ocean floor","coral reef"]
     },
     cameras: {
-      shake:["handheld","shaky camera","camera shake"],
-      left:["pan left","tracking left","camera moves left"],
-      right:["pan right","tracking right","camera moves right"],
-      in:["zoom in","close up","close-up","push in","dolly in"],
-      out:["zoom out","pull back","wide shot","establishing shot"]
+      shake:["handheld","shaky camera","camera shake"], left:["pan left","tracking left","camera moves left"],
+      right:["pan right","tracking right","camera moves right"], in:["zoom in","close up","close-up","push in","dolly in"],
+      out:["zoom out","pull back","wide shot","establishing shot"], follow:["tracking shot","camera follows","follow shot","tracking behind"],
+      aerial:["aerial shot","bird's eye","overhead shot","drone shot"], orbit:["orbiting camera","camera circles","orbit shot"]
+    },
+    styles: {
+      photorealistic:["photorealistic","photoreal","realistic","live action","lifelike"],
+      animation:["animated","animation","cartoon","3d animation"],
+      anime:["anime","manga"], fantasy:["fantasy","magical"], sci_fi:["sci-fi","science fiction","futuristic"],
+      documentary:["documentary","news footage"], noir:["noir","black and white"]
+    },
+    lighting: {
+      neon:["neon","cyberpunk","glowing lights"], dramatic:["dramatic","moody","cinematic lighting","low key"],
+      bright:["bright","sunlit","daylight"], moonlight:["moonlight","moonlit"], soft:["soft light","diffused light"],
+      backlit:["backlit","silhouette"], golden_hour:["golden hour","warm sunset"]
+    },
+    weather: {rain:["rain","rainy","storm","thunder","downpour"],snow:["snow","snowy","blizzard"],fog:["fog","mist","haze"],wind:["wind","windy","breeze"]},
+    colors: {
+      red:["red","crimson","scarlet"],blue:["blue","cyan","turquoise"],green:["green","emerald"],
+      yellow:["yellow","gold","golden"],purple:["purple","violet"],white:["white"],black:["black"],
+      orange:["orange"],pink:["pink"],silver:["silver","grey","gray"],brown:["brown"]
     }
   };
   const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
   const has = (p, phrase) => new RegExp("(^|\\b)"+escapeRe(phrase.toLowerCase())+"(\\b|$)").test(p);
   const find = (p, group) => Object.entries(group).filter(([,terms])=>terms.some(term=>has(p,term))).map(([key])=>key);
+  const clean = s => String(s||"").toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9\\s-]/g," ").replace(/\\s+/g," ").trim();
+  const firstMention = (p, terms) => terms.filter(t=>has(p,t)).sort((a,b)=>p.indexOf(a)-p.indexOf(b))[0] || null;
+  const subjectTerms = Object.entries(vocab.subjects).flatMap(([type,terms])=>terms.map(term=>({type,term}))).sort((a,b)=>b.term.length-a.term.length);
   function analyze(prompt, base={}) {
-    const p=String(prompt||"").toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9\s-]/g," ").replace(/\s+/g," ").trim();
-    const detectedSubjects=find(p,vocab.subjects);
-    const motions=find(p,vocab.motions), actions=find(p,vocab.actions), props=find(p,vocab.props), scenes=find(p,vocab.scenes), cameras=find(p,vocab.cameras);
-    const primary=detectedSubjects.length?detectedSubjects:(base.shapes||[]).length?base.shapes:["orb"];
-    const count=Math.max(1,Math.min(4,primary.length));
-    const subjectPlans=primary.slice(0,4).map((type,i)=>({
-      type,
-      motion: motions.find(m=>m==="fly"||m==="walk"||m==="rush"||m==="fall"||m==="bounce"||m==="spin"||m==="float") || base.motions?.[i] || base.motion || "float",
-      actions: actions.slice(),
-      props: props.slice(),
-      style:/batman|superhero|caped vigilante|masked hero/.test(p)&&type==="person"?"caped_masked_hero":"normal"
-    }));
-    const shapeMap={person:"person",car:"car",rocket:"rocket",cube:"cube",orb:"orb",star:"star",triangle:"triangle"};
-    const supported=subjectPlans.filter(s=>shapeMap[s.type]);
+    const p=clean(prompt);
+    const subjectHits=subjectTerms.filter(x=>has(p,x.term)).sort((a,b)=>p.indexOf(a.term)-p.indexOf(b.term));
+    const uniqueSubjects=[];
+    for(const hit of subjectHits) if(!uniqueSubjects.some(x=>x.type===hit.type)) uniqueSubjects.push({...hit,index:p.indexOf(hit.term)});
+    const primary=uniqueSubjects.length?uniqueSubjects:(base.shapes||[]).map((type,i)=>({type,term:type,index:i}));
+    const globalMotions=find(p,vocab.motions), globalActions=find(p,vocab.actions), globalProps=find(p,vocab.props);
+    const clauses=p.split(/\\b(?:while|then|as|and|but|before|after|when)\\b|[,;.!?]+/).map(x=>x.trim()).filter(Boolean);
+    const subjectPlans=primary.slice(0,6).map((s,i)=>{
+      const start=s.index, next=primary[i+1]?.index??p.length;
+      const local=p.slice(Math.max(0,start-28),Math.min(p.length,next));
+      const localMotions=find(local,vocab.motions), localActions=find(local,vocab.actions), localProps=find(local,vocab.props);
+      const associatedActions=localActions.length?localActions:(!i?globalActions:[]);
+      const associatedProps=localProps.length?localProps:(!i?globalProps:[]);
+      const style=/batman|superhero|caped vigilante|masked hero/.test(local)&&s.type==="person"?"caped_masked_hero":"normal";
+      return {type:s.type,term:s.term,motion:localMotions[0]||(!i?globalMotions[0]:null)||base.motions?.[i]||base.motion||"float",
+        actions:associatedActions,props:associatedProps,style,descriptor:local.slice(0,120)};
+    });
+    const shapeMap={person:"person",car:"car",rocket:"rocket",robot:"cube",orb:"orb",star:"star",triangle:"triangle"};
+    const renderable=subjectPlans.filter(s=>shapeMap[s.type]);
+    const scenes=find(p,vocab.scenes), cameras=find(p,vocab.cameras), styles=find(p,vocab.styles), lights=find(p,vocab.lighting), weather=find(p,vocab.weather), colors=find(p,vocab.colors);
+    const relations=[];
+    subjectPlans.forEach((s,index)=>{
+      s.actions.forEach(action=>relations.push({subject:index,verb:action,object:null}));
+      s.props.forEach(prop=>relations.push({subject:index,verb:s.actions[0]||"associated_with",object:prop}));
+      if(s.motion)relations.push({subject:index,verb:"moves_as",object:s.motion});
+    });
     const out={
       ...base,
-      shapes:supported.length?supported.map(s=>shapeMap[s.type]):(base.shapes||["orb"]),
-      motions:supported.length?supported.map(s=>s.motion):(base.motions||[base.motion||"float"]),
-      styles:supported.map(s=>s.style),
-      actions:supported.map(s=>s.actions),
-      props:supported.map(s=>s.props),
-      count:Math.max(base.count||1,Math.min(4,supported.length||1)),
+      shapes:renderable.length?renderable.map(s=>shapeMap[s.type]):(base.shapes||["orb"]),
+      motions:renderable.length?renderable.map(s=>s.motion):(base.motions||[base.motion||"float"]),
+      styles:renderable.map(s=>s.style),
+      actions:renderable.map(s=>s.actions),
+      props:renderable.map(s=>s.props),
+      colors:renderable.map((s,i)=>colors[i]||base.colors?.[i]||base.color||"#c6d0dc"),
+      count:Math.max(base.count||1,Math.min(4,renderable.length||1)),
       scene:scenes[0]||base.scene||"night",
       camera:cameras[0]||base.camera||"steady",
-      knowledgePlan:{subjects:subjectPlans,actions,props,scene:scenes[0]||null,camera:cameras[0]||null,detectedTerms:[...detectedSubjects,...motions,...actions,...props,...scenes,...cameras]}
+      weather:weather[0]||base.weather||"clear",
+      lighting:lights[0]||base.lighting||"natural",
+      visualStyle:styles[0]||"unspecified",
+      knowledgePlan:{
+        subjects:subjectPlans,relations,clauses,
+        actions:globalActions,props:globalProps,scene:scenes[0]||null,
+        camera:cameras[0]||null,weather:weather[0]||null,lighting:lights[0]||null,
+        visualStyle:styles[0]||null,colors,detectedTerms:[...uniqueSubjects.map(x=>x.type),...globalMotions,...globalActions,...globalProps,...scenes,...cameras,...styles,...lights,...weather,...colors]
+      }
     };
-    out.shape=out.shapes[0]||"orb";
-    out.motion=out.motions[0]||"float";
+    out.shape=out.shapes[0]||"orb";out.motion=out.motions[0]||"float";
     return out;
   }
-  window.CFKnowledge={analyze, vocabulary:vocab, version:"1.0.0"};
+  window.CFKnowledge={analyze,vocabulary:vocab,version:"1.1.0"};
 })();
