@@ -11,10 +11,10 @@ const statusOf=x=>String(x?.status||x?.data?.status||"").toLowerCase();
 const urlOf=x=>x?.video_url||x?.url||x?.data?.video_url||x?.data?.url||x?.metadata?.url||null;
 const providers={
  agnes:{
-  id:"agnes",label:"Agnes AI · cinematic video",kind:"generative-video",base:"https://apihub.agnes-ai.com",model:"agnes-video-2.5-flash",
+  id:"agnes",label:"Agnes AI · cinematic video",kind:"generative-video",base:"/api/video/agnes",model:"agnes-video-2.5-flash",
   async create({key,prompt,duration,ratio}) {
    try {
-    const r=await fetch(this.base+"/v1/videos",{method:"POST",headers:auth(key),body:JSON.stringify({model:this.model,prompt,mode:"text",seconds:String(duration),size:"720P",aspect_ratio:ratio,n:1})});
+    const r=await fetch(this.base,{method:"POST",headers:auth(key),body:JSON.stringify({model:this.model,prompt,mode:"text",seconds:String(duration),size:"720P",aspect_ratio:ratio,n:1})});
     const data=await json(r);const id=idOf(data);if(!id)throw new Error("Agnes returned no task ID. No job can be tracked.");
     return {id,raw:data};
    } catch(e) {
@@ -22,16 +22,16 @@ const providers={
     throw e;
    }
   },
-  async poll({key,id}){const u=this.base+"/agnesapi?"+new URLSearchParams({video_id:id,model_name:this.model});return json(await fetch(u,{headers:{Authorization:"Bearer "+key}}));}
+  async poll({key,id}){const u=this.base+"?"+new URLSearchParams({video_id:id,model_name:this.model});return json(await fetch(u,{headers:{Authorization:"Bearer "+key}}));}
  },
  vaideo:{
-  id:"vaideo",label:"Vaideo · narrated video (5 trial credits)",kind:"assembled-video",base:"https://app2.vaideo.org",
+  id:"vaideo",label:"Vaideo · narrated video (5 trial credits)",kind:"assembled-video",base:"/api/video/vaideo",
   async create({key,prompt,duration,ratio}) {
    const secs=Math.max(30,Math.min(300,Number(duration)||45));
-   const r=await fetch(this.base+"/api/v1/videos",{method:"POST",headers:auth(key),body:JSON.stringify({prompt,duration_sec:secs,aspect_ratio:ratio==="9:16"?"9:16":"16:9",language:"en"})});
+   const r=await fetch(this.base,{method:"POST",headers:auth(key),body:JSON.stringify({prompt,duration_sec:secs,aspect_ratio:ratio==="9:16"?"9:16":"16:9",language:"en"})});
    const data=await json(r);const id=idOf(data);if(!id)throw new Error("Vaideo returned no job ID.");return {id,raw:data};
   },
-  async poll({key,id}){return json(await fetch(this.base+"/api/v1/videos/"+encodeURIComponent(id),{headers:{Authorization:"Bearer "+key}}));}
+  async poll({key,id}){return json(await fetch(this.base+"?"+new URLSearchParams({video_id:id}),{headers:{Authorization:"Bearer "+key}}));}
  }
 };
 async function run({provider="agnes",key,prompt,duration=5,ratio="16:9",onStatus=()=>{},timeoutMs=15*60*1000}){
