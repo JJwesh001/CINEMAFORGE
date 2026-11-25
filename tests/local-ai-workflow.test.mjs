@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 globalThis.window=globalThis;
 await import("../local-ai-workflow.js");
+const directed=window.CFLocalWorkflow.productionPrompt("A cyclist rides through a rainy city at night.",{scene:"city at night",lighting:"neon",subjects:[{type:"person",motion:"ride",actions:["cycle"],props:["bicycle"]}],shots:[{duration:4,beat:"Cyclist crosses the street"}]});
+assert.match(directed,/scene|Setting/i);
+assert.match(directed,/bicycle/);
+assert.match(directed,/Shot 1/);
 const input={"1":{class_type:"CLIPTextEncode",inputs:{text:"old positive",clip:["4",1]}},"2":{class_type:"CLIPTextEncode",_meta:{title:"Negative prompt"},inputs:{text:"blurry, low quality",clip:["4",1]}},"3":{class_type:"WanVideoTextEncode",inputs:{prompt:"old video prompt"}},"4":{class_type:"SaveVideo",inputs:{filename_prefix:"cinemaforge"}}};
 const result=window.CFLocalWorkflow.compile(input,"A cyclist rides through a rainy city at night.");
 assert.equal(result.changed.length,2);
@@ -9,4 +13,4 @@ assert.equal(result.workflow["2"].inputs.text,"blurry, low quality");
 assert.equal(result.workflow["3"].inputs.prompt,"A cyclist rides through a rainy city at night.");
 assert.equal(input["1"].inputs.text,"old positive");
 assert.throws(()=>window.CFLocalWorkflow.compile({"1":{class_type:"SaveVideo",inputs:{filename_prefix:"x"}}},"test"),/No positive text encoder/);
-console.log("Local AI workflow tests passed.");
+console.log("Local AI workflow tests passed: shared director plan, prompt mapping and negative prompt safety.");
