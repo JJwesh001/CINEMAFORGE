@@ -18,7 +18,7 @@
   async function generate() {
     const prompt = $("mainPrompt")?.value?.trim() || "";
     if (!prompt) { say("Enter your scene description in the main prompt box first."); $("mainPrompt")?.focus(); return; }
-    const duration = Math.max(4, Math.min(15, parseInt($("cfEngineDuration")?.value || "5", 10) || 5));
+    const duration = Math.max(4, Math.min(15, parseInt($("cfMiniMaxDuration")?.value || "5", 10) || 5));
     const ratioText = $("ratio")?.value || "16:9 Landscape";
     const ratio = ratioText.startsWith("9:16") ? "9:16" : ratioText.startsWith("1:1") ? "1:1" :
       ratioText.startsWith("4:3") ? "4:3" : ratioText.startsWith("3:4") ? "3:4" :
