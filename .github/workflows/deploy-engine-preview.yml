@@ -1,0 +1,22 @@
+name: Deploy CINEMAFORGE engine preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out engine preview
+        uses: actions/checkout@v4
+        with:
+          ref: engine-preview
+      - name: Deploy preview to existing Cloudflare Pages project
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy . --project-name=cinemaforge --branch=engine-preview
