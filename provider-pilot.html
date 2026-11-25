@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CINEMAFORGE — AI Provider Pilot</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1019;--panel:#171f2d;--line:#344158;--gold:#f2bd59;--muted:#aebbd0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#27344a,#0b1019 58%);color:#f4f6fa;font:15px/1.55 system-ui,sans-serif}
+main{max-width:850px;margin:38px auto;padding:0 16px 60px}.brand{font-weight:900;letter-spacing:.15em;color:var(--gold)}h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:12px 0}p{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0}
+label{display:block;font-weight:700;margin:14px 0 6px}input,textarea,select{width:100%;border:1px solid #45536b;background:#0c1421;color:#fff;border-radius:10px;padding:12px;font:inherit}textarea{min-height:140px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}button{border:0;border-radius:10px;padding:13px 18px;font-weight:800;background:var(--gold);color:#241a08;cursor:pointer;margin-top:16px}button:disabled{opacity:.55;cursor:wait}.status{white-space:pre-wrap;border:1px solid #6e5b36;background:#302819;padding:14px;border-radius:12px;margin-top:16px}.small{font-size:12px}.video{width:100%;margin-top:16px;border-radius:12px;background:#05080d}.link{color:#f2bd59;overflow-wrap:anywhere}.pill{display:inline-block;border:1px solid #75603a;border-radius:20px;padding:3px 9px;font-size:11px;color:#f4d28f}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.panel{padding:16px}}
+</style></head>
+<body><main>
+<div class="brand">CINEMAFORGE</div><span class="pill">EXTERNAL AI PROVIDER PILOT · ISOLATED TEST</span>
+<h1>Generate a real AI video</h1>
+<p>This is a controlled integration test of CINEMAFORGE's Director prompt with Agnes AI's hosted video model. CINEMAFORGE remains the studio; the provider supplies temporary video inference. No provider key is saved by this page.</p>
+<section class="panel">
+<label for="key">Agnes AI API key</label><input id="key" type="password" autocomplete="off" placeholder="Paste your free API key">
+<p class="small">Get a key at <a class="link" href="https://platform.agnes-ai.com/" target="_blank" rel="noopener">Agnes AI Platform</a>. No payment card is advertised as required. Never paste the key into chat.</p>
+<label for="prompt">Your video brief</label><textarea id="prompt">A cinematic wide shot of a lone traveller walking through a vast desert valley at golden hour. Wind moves the traveller's coat as the camera slowly tracks forward. Realistic live-action film look, natural movement, atmospheric dust, dramatic warm sunlight.</textarea>
+<div class="grid"><div><label for="duration">Clip length</label><select id="duration"><option value="5">5 seconds</option><option value="4">4 seconds</option><option value="6">6 seconds</option><option value="8">8 seconds</option><option value="10">10 seconds</option><option value="12">12 seconds</option></select></div><div><label for="ratio">Aspect ratio</label><select id="ratio"><option value="16:9">16:9 Landscape</option><option value="4:3">4:3</option><option value="1:1">1:1 Square</option><option value="21:9">21:9 Cinematic</option><option value="3:4">3:4 Portrait</option></select></div></div>
+<button id="generate">Generate test video</button>
+<div class="status" id="status" role="status" aria-live="polite">Ready. Enter your API key and a prompt, then start the test. Generation runs on the provider's shared cloud queue; busy periods can delay or reject a job.</div>
+<div id="result"></div>
+</section>
+<p class="small">Pilot limitations: this tests a single provider-generated shot, not CINEMAFORGE's own trained model. The free Flash service advertises 720p and shared queue availability. Do not upload private images or confidential material.</p>
+<p><a class="link" href="./">← Back to CINEMAFORGE studio</a></p>
+</main>
+<script src="production-core.js"></script>
+<script>
+(()=> {
+const $=id=>document.getElementById(id),base="https://apihub.agnes-ai.com",model="agnes-video-2.5-flash";
+const setStatus=s=>$("status").textContent=s;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function videoId(data){return data?.video_id||data?.task_id||data?.id||data?.data?.video_id||data?.data?.id}
+function ratioSize(r){return r}
+async function api(path,opts,key){const res=await fetch(base+path,{...opts,headers:{Authorization:"Bearer "+key,...(opts?.body?{"Content-Type":"application/json"}:{}),...(opts?.headers||{})}});let data={};try{data=await res.json()}catch{}if(!res.ok)throw new Error(data.error?.message||data.message||data.detail||("Provider returned HTTP "+res.status));return data}
+async function generate(){
+ const btn=$("generate"),key=$("key").value.trim(),raw=$("prompt").value.trim(),result=$("result");
+ if(!key){setStatus("Add your Agnes AI key first.");return}
+ if(!raw){setStatus("Write a video prompt first.");return}
+ btn.disabled=true;result.innerHTML="";
+ try{
+  let prompt=raw;
+  if(window.CFProduction?.prepare){setStatus("CINEMAFORGE Director is preparing your production brief…");try{const plan=await window.CFProduction.prepare(raw,{duration:Number($("duration").value),ratio:$("ratio").value});prompt=plan.source+"\n\nProduction direction: "+[plan.scene,plan.camera,plan.lighting,plan.visualStyle].filter(Boolean).join(", ")+". Maintain continuity and follow the described action exactly."}catch(e){console.warn("Director fallback",e)}}
+  setStatus("Submitting your prompt to the hosted video model…");
+  const payload={model,prompt,mode:"text",seconds:String($("duration").value),size:"720P",aspect_ratio:ratioSize($("ratio").value)};
+  const created=await api("/v1/videos",{method:"POST",body:JSON.stringify(payload)},key);
+  const id=videoId(created);if(!id)throw new Error("The provider accepted the request but returned no task ID: "+JSON.stringify(created).slice(0,500));
+  setStatus("Job accepted. Reference: "+id+"\nWaiting for the provider's shared GPU queue. This can take several minutes.");
+  const start=Date.now();let last="";
+  while(Date.now()-start<15*60*1000){
+   await sleep(20000);
+   const q=await api("/agnesapi?"+new URLSearchParams({video_id:id,model_name:model}),{method:"GET"},key);
+   const status=String(q.status||q.data?.status||"").toLowerCase();
+   const progress=q.progress??q.data?.progress;
+   const msg="Provider job: "+id+"\nStatus: "+(status||"processing")+(progress!==undefined?" · "+progress+"%":"")+"\nElapsed: "+Math.floor((Date.now()-start)/60000)+" min";
+   if(msg!==last){setStatus(msg);last=msg}
+   if(status==="completed"||status==="success"||status==="succeeded"){
+    const url=q.video_url||q.url||q.data?.video_url||q.data?.url;
+    if(!url)throw new Error("The provider marked the task complete but did not return a video URL: "+JSON.stringify(q).slice(0,500));
+    const a=document.createElement("a");a.className="link";a.href=url;a.target="_blank";a.rel="noopener";a.textContent="Open generated video";a.download="cinemaforge-provider-pilot.mp4";
+    result.append(a);
+    const v=document.createElement("video");v.className="video";v.controls=true;v.playsInline=true;v.src=url;result.append(v);
+    setStatus("SUCCESS — the provider returned a generated video. This confirms the external inference connection works. Review the result below; next we can connect this adapter to CINEMAFORGE's normal project workflow.");
+    return;
+   }
+   if(status==="failed"||status==="error")throw new Error(q.error||q.message||q.data?.error||"Provider reported generation failure.");
+  }
+  throw new Error("The job has not completed after 15 minutes. It may still be queued or processing. Job ID: "+id);
+ }catch(e){
+  const msg=e?.message||String(e);
+  if(msg.includes("Failed to fetch"))setStatus("Connection blocked or unavailable. The provider may not allow browser-origin requests from this preview, or the shared API is unreachable. No successful generation was confirmed. Details: "+msg);
+  else setStatus("TEST NOT COMPLETED: "+msg+"\nNo successful video has been confirmed. Check the key and provider queue before retrying.");
+ }finally{btn.disabled=false}
+}
+$("generate").addEventListener("click",generate);
+})();
+</script></body></html>
