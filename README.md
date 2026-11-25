@@ -65,3 +65,21 @@ The Three.js renderer consumes that specification and creates procedural 3D envi
 
  
 The preview also includes `audio-engine.js`, which synthesizes a simple optional ambient sound bed locally with the Web Audio API (wind-like noise, low environmental tone, and weather/scene-dependent filtering). It is not a licensed sound library or voiceover system. Users can disable ambience in the studio.
+
+
+## Integrated local production modes
+
+CINEMAFORGE now has two coordinated production paths:
+
+- **3D Studio:** the browser-side Three.js renderer uses the shared production specification, deterministic environment generation, shot-timed camera framing and WebM recording. 1080p is the target output size; performance depends on the local GPU/CPU and scene complexity.
+- **Local AI Studio:** loads a ComfyUI API-format workflow, injects the current user prompt into detected positive text-encoder nodes, submits it to a ComfyUI instance on the user's own computer, polls for completion and retrieves the generated output through the local bridge.
+
+The two modes share the prompt and production-planning layer. They do not share a video model: 3D Studio is procedural rendering; Local AI Studio runs whichever compatible model the user has installed locally.
+
+## Preview deployment
+
+The `engine-preview` branch is configured to deploy to the Cloudflare Pages preview branch automatically after pushes. This does not merge application code into `main` or change the production branch.
+
+## Local bridge setup
+
+See [LOCAL_SETUP_WINDOWS.md](LOCAL_SETUP_WINDOWS.md) for Windows instructions. The bridge uses Python's standard library and binds only to loopback. ComfyUI and model weights are separate local installations.
