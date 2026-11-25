@@ -43,4 +43,4 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate local generation bridge
-        run: python -m py_compile local-forge-bridge/server.py hf-zero-gpu-space/app.py
+        run: python -m py_compile local-forge-bridge/server.py
