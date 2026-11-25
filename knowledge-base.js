@@ -105,7 +105,7 @@
     const clauses=p.split(/\\b(?:while|then|as|and|but|before|after|when)\\b|[,;.!?]+/).map(x=>x.trim()).filter(Boolean);
     const subjectPlans=primary.slice(0,6).map((s,i)=>{
       const start=s.index, next=primary[i+1]?.index??p.length;
-      const local=p.slice(Math.max(0,start-28),Math.min(p.length,next));
+      const local=p.slice(Math.max(0,start),Math.min(p.length,next));
       const localMotions=find(local,vocab.motions), localActions=find(local,vocab.actions);
       const localProps=find(local,vocab.props).filter(prop=>{
         if(prop==="camera" && !/(hold|holding|carry|carrying|use|using|with)\\s+(a|the)?\\s*camera/.test(local)) return false;
