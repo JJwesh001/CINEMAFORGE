@@ -15,7 +15,7 @@ from torch.utils.data import Dataset
 ALLOWED_RIGHTS_BASES = {"owned", "consented", "licensed"}
 REQUIRED_FIELDS = {
     "video", "caption", "creator", "source_record",
-    "rights_basis", "rights_verified", "split",
+    "rights_basis", "rights_verified", "license", "split",
 }
 
 
@@ -44,7 +44,7 @@ def validate_manifest(manifest_path: str | Path, data_root: str | Path, split: s
         if item["rights_verified"] is not True:
             errors.append(f"line {line_number}: rights_verified must be true")
             continue
-        if not all(str(item[k]).strip() for k in ("caption", "creator", "source_record")):
+        if not all(str(item[k]).strip() for k in ("caption", "creator", "source_record", "license")):
             errors.append(f"line {line_number}: caption, creator and source_record cannot be blank")
             continue
         if item["split"] not in {"train", "validation", "test"}:
