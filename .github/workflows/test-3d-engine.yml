@@ -41,6 +41,7 @@ jobs:
           node --check local-ai-studio.js
           node --check local-ai-workflow.js
           node tests/local-ai-workflow.test.mjs
+          node tests/provider-relay.test.mjs
           node --input-type=module --check < three-engine.js
           node tests/production-core.test.mjs
       - uses: actions/setup-python@v5
