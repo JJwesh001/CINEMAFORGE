@@ -148,10 +148,23 @@ def train_diffusion(args, loader, device, dtype, use_scaler):
     if not args.ae_checkpoint:
         raise ValueError("--ae-checkpoint is required for diffusion training.")
     ae_state = torch.load(args.ae_checkpoint, map_location="cpu", weights_only=False)
-    if ae_state.get("stage") != "autoencoder" or "autoencoder" not in ae_state:
+    if ae_state.get("format") == "cinemaforge-training-checkpoint-v1":
+        if ae_state.get("stage") != "autoencoder":
+            raise ValueError("Expected an autoencoder-stage checkpoint from CINEMAFORGE.")
+        autoencoder_weights = ae_state.get("models", {}).get("autoencoder")
+        saved_args = ae_state.get("extra", {}).get("args", {})
+        saved_channels = int(saved_args.get("ae_channels", args.ae_channels))
+    elif ae_state.get("stage") == "autoencoder":
+        autoencoder_weights = ae_state.get("autoencoder")
+        saved_channels = args.ae_channels
+    else:
         raise ValueError("Expected an autoencoder-stage checkpoint from CINEMAFORGE.")
+    if not autoencoder_weights:
+        raise ValueError("Autoencoder checkpoint is missing its model weights.")
+    if saved_channels != args.ae_channels:
+        raise ValueError(f"Autoencoder checkpoint uses ae_channels={saved_channels}; pass the same value to diffusion training.")
     autoencoder = ForgeVideoAutoencoder(base_channels=args.ae_channels).to(device)
-    autoencoder.load_state_dict(ae_state["autoencoder"])
+    autoencoder.load_state_dict(autoencoder_weights)
     autoencoder.eval()
     for parameter in autoencoder.parameters():
         parameter.requires_grad_(False)
