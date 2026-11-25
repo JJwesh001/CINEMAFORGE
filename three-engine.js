@@ -60,5 +60,16 @@ function animate(t,prompt,spec){const p=prompt.toLowerCase();for(const a of acto
 function init(){scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(38,16/9,.1,180);renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:"high-performance"});renderer.setPixelRatio(1);renderer.setSize(canvas.width,canvas.height,false);renderer.shadowMap.enabled=false;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;window.addEventListener("resize",()=>{if(renderer){const aspect=canvas.width/canvas.height;const w=canvas.clientWidth||canvas.width;renderer.setSize(w,w/aspect,false);camera.aspect=aspect;camera.updateProjectionMatrix()}})}
 async function generate(prompt,duration,spec=null){let stream=null,rec=null,audioBed=null;try{if(!renderer)init();say("Compiling production plan and building 3D world…");build(prompt,spec);const seconds=Math.max(1,Number(duration)||5),fps=24,total=Math.ceil(seconds*fps);animate(0,prompt,spec);stream=renderer.domElement.captureStream(fps);if(document.getElementById("cfAmbientAudio")?.checked&&window.CFAudio){audioBed=await window.CFAudio.start(spec||{});audioBed.stream.getAudioTracks().forEach(track=>stream.addTrack(track))}const mime=MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm";rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6500000});const chunks=[];const stopped=new Promise((resolve,reject)=>{rec.onstop=resolve;rec.onerror=()=>reject(new Error("Video recording failed"))});rec.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data)};rec.start(250);const start=performance.now();for(let i=0;i<total;i++){animate(i/fps,prompt,spec);if(i%24===0){say("Rendering production • "+Math.round(i/total*100)+"%");await new Promise(r=>setTimeout(r,0))}const wait=start+(i+1)*1000/fps-performance.now();if(wait>0)await new Promise(r=>setTimeout(r,wait))}rec.stop();await stopped;const blob=new Blob(chunks,{type:"video/webm"});if(recordUrl)URL.revokeObjectURL(recordUrl);recordUrl=URL.createObjectURL(blob);const link=document.getElementById("cfDownloadBtn");link.href=recordUrl;link.download="cinemaforge-"+Date.now()+".webm";link.style.opacity="1";link.style.pointerEvents="auto";link.setAttribute("aria-disabled","false");say("Clip ready • "+seconds+" sec • 24 fps • "+Math.round(blob.size/1024)+" KB. Download WebM.");}
  catch(err){say("Renderer error: "+err.message);throw err}finally{if(stream)stream.getTracks().forEach(t=>t.stop());if(audioBed)await audioBed.stop()}}
-window.CF3D={generate,version:"2.0.0"};
+window.CF3D={generate,version:"2.1.0"};
+// Start a visible animated sample immediately, so the studio never opens on a blank canvas.
+try{
+ init();
+ const demoPrompt="A person walking through a green park in soft cinematic daylight";
+ const demoSpec=window.CFProduction?.compile(demoPrompt,{duration:10,ratio:"16:9 Landscape"})||{scene:"park",subjects:[{type:"person",motion:"walk",actions:[],props:[]}],shots:[]};
+ build(demoPrompt,demoSpec);
+ const previewFrame=now=>{if(renderer&&scene&&actors.length)animate(now/1000,demoPrompt,demoSpec);requestAnimationFrame(previewFrame)};
+ requestAnimationFrame(previewFrame);
+ say("Live 3D preview ready • animated park scene • enter your own prompt and select Generate video.");
+}catch(error){say("3D preview could not start: "+(error?.message||String(error)));}
+
 })();
