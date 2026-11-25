@@ -1,6 +1,8 @@
 name: Deploy CINEMAFORGE engine preview
 
 on:
+  push:
+    branches: [engine-preview]
   workflow_dispatch:
 
 permissions:
