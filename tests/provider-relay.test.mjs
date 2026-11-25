@@ -1,0 +1,21 @@
+import { readFile } from "node:fs/promises";
+import vm from "node:vm";
+import assert from "node:assert/strict";
+const source=(await readFile(new URL("../functions/api/video/[provider].js",import.meta.url),"utf8"))
+ .replace("export async function onRequest","async function onRequest")+"\nglobalThis.handler=onRequest;";
+let upstreamCalls=[];
+const context={Response,URL,URLSearchParams,fetch:async(url,opts)=>{upstreamCalls.push({url:String(url),opts});return new Response(JSON.stringify({ok:true}),{status:202,headers:{"content-type":"application/json"}});}};
+vm.runInNewContext(source,context);
+const handler=context.handler;
+let r=await handler({request:new Request("https://studio.test/api/video/nope",{method:"POST"}),params:{provider:"nope"}});
+assert.equal(r.status,404);
+r=await handler({request:new Request("https://studio.test/api/video/agnes",{method:"POST",body:"{}"}),params:{provider:"agnes"}});
+assert.equal(r.status,401);
+r=await handler({request:new Request("https://studio.test/api/video/agnes",{method:"POST",headers:{authorization:"Bearer test-key","content-type":"application/json"},body:JSON.stringify({prompt:"test"})}),params:{provider:"agnes"}});
+assert.equal(r.status,202);
+assert.equal(upstreamCalls.at(-1).url,"https://apihub.agnes-ai.com/v1/videos");
+assert.equal(upstreamCalls.at(-1).opts.headers.Authorization,"Bearer test-key");
+r=await handler({request:new Request("https://studio.test/api/video/vaideo?video_id=job_123",{headers:{authorization:"Bearer test-key"}}),params:{provider:"vaideo"}});
+assert.equal(r.status,202);
+assert.equal(upstreamCalls.at(-1).url,"https://app2.vaideo.org/api/v1/videos/job_123");
+console.log("Provider relay tests passed.");
