@@ -230,7 +230,21 @@
     if(state.running)return;
     const prompt=$("mainPrompt")?.value.trim()||"";if(!prompt){setStatus("Enter a video description first.");return;}
     const duration=Number($("cfEngineDuration").value)||5;
-    if(window.CF3D){state.running=true;$("cfGenerateBtn").disabled=true;try{await window.CF3D.generate(prompt,duration);}finally{state.running=false;$("cfGenerateBtn").disabled=false;}return;}
+    // Route only the currently authored high-detail park-reading shot to the 3D rig.
+    // Other prompts use the broader procedural renderer rather than receiving a mismatched park scene.
+    const parkReading3D = window.CF3D &&
+      /\b(?:park|garden|playground)\b/i.test(prompt) &&
+      /\b(?:read|reading|reads)\b/i.test(prompt) &&
+      /\b(?:book|novel)\b/i.test(prompt) &&
+      /\b(?:girl|woman|person|character)\b/i.test(prompt);
+    if(parkReading3D){
+      $("cf3dCanvas").style.display="block";canvas.style.display="none";
+      state.running=true;$("cfGenerateBtn").disabled=true;
+      try{await window.CF3D.generate(prompt,duration);}
+      finally{state.running=false;$("cfGenerateBtn").disabled=false;}
+      return;
+    }
+    $("cf3dCanvas").style.display="none";canvas.style.display="block";
     const fps=24,total=Math.round(duration*fps);let spec=interpret(prompt);if(window.CFKnowledge)spec=window.CFKnowledge.analyze(prompt,spec);
     state.running=true;$("cfGenerateBtn").disabled=true;$("cfDownloadBtn").style.pointerEvents="none";$("cfDownloadBtn").style.opacity=".55";
     setStatus("Building layered scene…");
@@ -277,6 +291,11 @@
   ctx.fillStyle="#050914";ctx.fillRect(0,0,W,H);
   ctx.fillStyle="#9aa8bc";ctx.font="16px system-ui";ctx.textAlign="center";
   ctx.fillText("Your next creation will appear here",W/2,H/2);
-  $("mainPrompt")?.addEventListener("input",()=>renderFrame(0,interpret($("mainPrompt").value),$("projectName").value||"CINEMAFORGE"));
+  $("mainPrompt")?.addEventListener("input",()=>{
+    const prompt=$("mainPrompt").value;
+    const plan=interpret(prompt);
+    $("cf3dCanvas").style.display="none";canvas.style.display="block";
+    renderFrame(0,plan,$("projectName").value||"CINEMAFORGE");
+  });
   $("mainPrompt")?.addEventListener("input",()=>renderFrame(0,interpret($("mainPrompt").value),$("projectName").value||"CINEMAFORGE"));
 })();
