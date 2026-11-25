@@ -81,6 +81,7 @@ def test_manifest_rejects_path_escape(tmp_path):
         "source_record": "Permission record",
         "rights_basis": "consented",
         "rights_verified": True,
+        "license": "Consented test footage",
         "split": "train",
     }
     manifest.write_text(json.dumps(row) + "\n", encoding="utf-8")
