@@ -115,3 +115,5 @@ The current renderer remains procedural. The detailed Three.js character rig is 
 ## Training checkpoint compatibility
 
 The trainer writes a versioned resumable checkpoint containing model state, optimizer state, precision-scaler state, RNG state, training arguments and optional EMA weights. `sample.py` can load this format and prefers EMA denoiser weights when present. For diffusion training, the autoencoder checkpoint must have been produced with the same `--ae-channels` setting.
+
+The Director Core exposes editable shot descriptions, durations and camera framing, and exports the complete production plan as JSON. The studio can store this plan with the local project. The local renderers remain preview renderers; shot-by-shot GPU generation is a later inference-service integration milestone.
