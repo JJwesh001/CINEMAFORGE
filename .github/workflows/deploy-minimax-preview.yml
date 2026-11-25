@@ -1,4 +1,4 @@
-name: Deploy CINEMAFORGE MiniMax integration preview
+name: Validate and deploy CINEMAFORGE MiniMax preview
 
 on:
   push:
@@ -8,19 +8,44 @@ on:
 
 permissions:
   contents: read
+  deployments: write
 
 jobs:
-  deploy-preview:
+  validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out MiniMax integration
+      - name: Check out the feature branch
         uses: actions/checkout@v4
         with:
           ref: feature/minimax-api-integration
 
-      - name: Deploy isolated preview to the existing Cloudflare Pages project
-        uses: cloudflare/wrangler-action@v3
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in director-engine.js engine.js knowledge-base.js minimax-studio.js motion-studio.js prompt-brain.js three-engine.js functions/api/generate.js functions/api/status.js; do
+            echo "Checking $file"
+            node --input-type=module --check < "$file"
+          done
+
+      - name: Verify the paid-generation safety lock
+        run: |
+          grep -q 'MINIMAX_GENERATION_ENABLED !== "true"' functions/api/generate.js
+          echo "Paid generation remains locked unless explicitly enabled."
+
+  deploy-preview:
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the validated feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/minimax-api-integration
+
+      - name: Deploy isolated preview to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
           command: pages deploy . --project-name=cinemaforge --branch=minimax-preview
