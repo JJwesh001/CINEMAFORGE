@@ -152,6 +152,8 @@
       ctx.fillStyle="#0b101b";ctx.beginPath();ctx.arc(0,-size*.48,size*.18,Math.PI,TAU);ctx.lineTo(size*.18,-size*.43);ctx.lineTo(size*.10,-size*.29);ctx.lineTo(-size*.10,-size*.29);ctx.lineTo(-size*.18,-size*.43);ctx.closePath();ctx.fill();
       ctx.fillStyle="#b9d8ed";ctx.fillRect(-size*.105,-size*.49,size*.075,3);ctx.fillRect(size*.03,-size*.49,size*.075,3);
     }
+    if(shape==="person"&&props.includes("dress")){ctx.save();ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(-size*.14,-size*.23);ctx.lineTo(size*.14,-size*.23);ctx.lineTo(size*.32,size*.34);ctx.lineTo(-size*.32,size*.34);ctx.closePath();ctx.fill();ctx.restore();}
+    if(shape==="person"&&actions.includes("read")){ctx.strokeStyle="#d8a47e";ctx.lineWidth=5;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(-size*.10,-size*.12);ctx.lineTo(-size*.24,size*.02);ctx.moveTo(size*.10,-size*.12);ctx.lineTo(size*.24,size*.02);ctx.stroke();}
     if(shape==="person"&&(actions.includes("eat")||props.includes("sandwich"))){
       const bob=Math.sin(t*8)*2, sx=size*.37, sy=-size*.19+bob;
       ctx.strokeStyle=color;ctx.lineWidth=5;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(size*.02,-size*.12);ctx.lineTo(sx,sy);ctx.stroke();
