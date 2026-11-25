@@ -29,3 +29,7 @@ The optional local language model is separate and is used for prompt interpretat
 The current 3D character is still a procedural prototype, not a production-quality scanned or artist-authored humanoid. Its first supported visual target is the seated park-reading test. It does not yet understand and render every arbitrary prompt, and the current pose animation is deliberately limited. The next engineering milestone is loading licensed rigged GLB characters and animation clips, then mapping the knowledge plan to character rigs, props, environments and shot timelines.
 
 Three.js is loaded from jsDelivr at a pinned version (0.180.0); this is a graphics library, not a third-party video-generation service. The renderer currently uses WebGL for broader browser compatibility rather than depending on experimental WebGPU features.
+
+## ForgeVideo model research
+
+CINEMAFORGE is developing its own video-generation technology. The initial original, randomly initialized spatiotemporal diffusion-transformer research core is in `research/forge_video_model.py`. It is an architecture prototype, not a trained video generator. The research plan, data-rights policy, system design and compute constraints are documented in [`research/README.md`](research/README.md). The model is not yet connected to the browser renderer; it requires a lawful training dataset, a video encoder/decoder, text conditioning, GPU training and a separate inference service.
