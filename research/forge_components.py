@@ -14,6 +14,8 @@ class ForgeVideoAutoencoder(nn.Module):
 
     def __init__(self, latent_channels: int = 4, base_channels: int = 32):
         super().__init__()
+        if latent_channels < 1 or base_channels < 8 or base_channels % 8:
+            raise ValueError("latent_channels must be positive and base_channels a positive multiple of 8.")
         self.latent_channels = latent_channels
         self.encoder = nn.Sequential(
             nn.Conv3d(3, base_channels, (3, 4, 4), stride=(1, 2, 2), padding=(1, 1, 1)),
@@ -61,7 +63,9 @@ class ForgeByteTokenizer:
         self.max_length = max_length
 
     def encode(self, text: str) -> torch.Tensor:
-        raw = list(str(text).encode("utf-8")[: self.max_length])
+        if self.max_length < 1:
+            raise ValueError("max_length must be positive.")
+        raw = list(str(text).encode("utf-8")[: self.max_length]) or [32]
         ids = [value + 1 for value in raw]
         ids += [self.pad_id] * (self.max_length - len(ids))
         return torch.tensor(ids, dtype=torch.long)
