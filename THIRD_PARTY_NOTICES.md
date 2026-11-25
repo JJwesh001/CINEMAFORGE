@@ -10,7 +10,7 @@ This register records intended integration boundaries. It is not legal advice. B
 | Wan 2.2 | Optional local video model | Apache-2.0 upstream project licence | Keep model notices and verify exact checkpoint and component terms |
 | Blender | Optional 3D asset creation and rendering | GPL | Separate executable/process; comply with GPL if redistributing Blender or modifications |
 | FFmpeg | Optional muxing, transcoding and post-production | LGPL-2.1+ by default; optional GPL components | Use an appropriately licensed build; inspect enabled codecs and filters before redistribution |
-| Qwen2.5-0.5B | Optional prompt-planning model candidate | Apache-2.0 according to Qwen model table | Model weights are separate from runtime; record exact quantization and source |
+| Qwen2-0.5B-Instruct | Optional prompt-planning model candidate | Apache-2.0 model card | Model weights are separate from runtime; record exact quantization and source |
 | WebLLM | Optional in-browser language-model runtime | Apache-2.0 project | Model weights have their own licence; downloads are local browser cache |
 | Ollama | Optional local model runtime candidate | MIT project | Runtime and model-weight licences must be checked separately |
 
