@@ -102,7 +102,7 @@
     for(const hit of subjectHits) if(!uniqueSubjects.some(x=>x.type===hit.type)) uniqueSubjects.push({...hit,index:p.indexOf(hit.term)});
     const primary=uniqueSubjects.length?uniqueSubjects:(base.shapes||[]).map((type,i)=>({type,term:type,index:i}));
     const globalMotions=find(p,vocab.motions), globalActions=find(p,vocab.actions), globalProps=find(p,vocab.props);
-    const clauses=p.split(/\\b(?:while|then|as|and|but|before|after|when)\\b|[,;.!?]+/).map(x=>x.trim()).filter(Boolean);
+    const clauses=p.split(/\b(?:while|then|as|and|but|before|after|when)\b|[,;.!?]+/).map(x=>x.trim()).filter(Boolean);
     const subjectPlans=primary.map((s,i)=>{
       const start=s.index, next=primary[i+1]?.index??p.length;
       const local=p.slice(Math.max(0,start),Math.min(p.length,next));
