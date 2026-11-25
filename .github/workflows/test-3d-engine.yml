@@ -10,7 +10,7 @@ on:
       - "production-core.js"
       - "audio-engine.js"
       - "local-ai-studio.js"
-      - "local-ai-workflow.js"
+      - "local-ai-workflow.js"\n      - "wan-zero-gpu.js"\n      - "hf-zero-gpu-space/**"
       - "tests/**"
       - "index.html"
       - "local-forge-bridge/**"
@@ -35,7 +35,7 @@ jobs:
           node --check production-core.js
           node --check audio-engine.js
           node --check local-ai-studio.js
-          node --check local-ai-workflow.js
+          node --check local-ai-workflow.js\n          node --check wan-zero-gpu.js
           node tests/local-ai-workflow.test.mjs
           node --input-type=module --check < three-engine.js
           node tests/production-core.test.mjs
