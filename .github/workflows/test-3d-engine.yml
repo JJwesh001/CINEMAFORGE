@@ -10,7 +10,9 @@ on:
       - "production-core.js"
       - "audio-engine.js"
       - "local-ai-studio.js"
-      - "local-ai-workflow.js"\n      - "wan-zero-gpu.js"\n      - "hf-zero-gpu-space/**"
+      - "local-ai-workflow.js"
+      - "wan-zero-gpu.js"
+      - "hf-zero-gpu-space/**"
       - "tests/**"
       - "index.html"
       - "local-forge-bridge/**"
@@ -35,7 +37,8 @@ jobs:
           node --check production-core.js
           node --check audio-engine.js
           node --check local-ai-studio.js
-          node --check local-ai-workflow.js\n          node --check wan-zero-gpu.js
+          node --check local-ai-workflow.js
+          node --check wan-zero-gpu.js
           node tests/local-ai-workflow.test.mjs
           node --input-type=module --check < three-engine.js
           node tests/production-core.test.mjs
@@ -43,4 +46,4 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate local generation bridge
-        run: python -m py_compile local-forge-bridge/server.py
+        run: python -m py_compile local-forge-bridge/server.py hf-zero-gpu-space/app.py
