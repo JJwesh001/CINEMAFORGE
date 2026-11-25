@@ -31,3 +31,4 @@ jobs:
           node --check production-core.js
           node --check audio-engine.js
           node --input-type=module --check < three-engine.js
+          node tests/production-core.test.mjs
