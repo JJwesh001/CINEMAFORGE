@@ -115,7 +115,14 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
 
 
 
-<section class="panel" style="margin-top:18px">
+<section class="panel" style="margin-top:18px" id="continuityLibrary">
+<div class="scene-top"><h2 style="margin:0">Character continuity library</h2><span class="pill">LOCAL CHARACTER BIBLES</span></div>
+<p class="note">Save reusable character descriptions, wardrobe, voice notes and continuity rules. Apply a profile to the Director prompt or export it to another device. These notes guide prompts; they do not train a character model or guarantee identical faces.</p>
+<div class="grid2"><div><label for="cfCharacterName">Character name</label><input id="cfCharacterName" placeholder="e.g. Main character"></div><div><label for="cfCharacterAppearance">Appearance and identity</label><input id="cfCharacterAppearance" placeholder="Face, hair, build, distinctive features..."></div><div><label for="cfCharacterWardrobe">Wardrobe</label><input id="cfCharacterWardrobe" placeholder="Clothing and accessories to preserve"></div><div><label for="cfCharacterVoice">Voice and performance</label><input id="cfCharacterVoice" placeholder="Voice, accent, manner and expression"></div></div>
+<label for="cfCharacterRules">Continuity rules</label><textarea id="cfCharacterRules" rows="2" placeholder="Details that must not change between shots..."></textarea>
+<div class="actions"><button class="primary" id="cfSaveCharacter">Save character</button><button id="cfExportContinuity">Export library</button><label for="cfImportContinuity" style="display:inline-flex;align-items:center;margin:0;padding:10px 12px;background:#20293a;border-radius:10px;cursor:pointer">Import library</label><input id="cfImportContinuity" type="file" accept=".json,application/json" hidden></div>
+<label for="cfCharacterSelect">Apply a saved character to the Director prompt</label><select id="cfCharacterSelect"><option value="">No saved characters yet</option></select><div class="actions"><button class="primary" id="cfApplyCharacter">Apply to production brief</button></div>
+<p class="note" id="cfContinuityStatus" role="status" aria-live="polite">Character profiles are stored locally in this browser.</p><div id="cfCharacterList"></div></section>\n<section class="panel" style="margin-top:18px">
   <h2>CINEMAFORGE native studio <span class="pill">NO API KEY • LOCAL 3D RENDERING</span></h2>
   <p class="note">Create a clip directly in CINEMAFORGE without Agnes, Vaideo, an API key, paid credits or a cloud generation queue. The current native renderer creates original procedural 3D scenes and motion; photorealistic learned video generation remains a separate model-training milestone.</p>
   <div class="grid2"><div><label for="cfEngineDuration">Clip duration</label><select id="cfEngineDuration"><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option><option value="120">120 seconds</option></select></div><div><label>Preview</label><div class="note">1080p output target • 24 fps • rendering speed depends on your device</div></div></div>
@@ -129,7 +136,7 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
 </section>
 <script src="knowledge-base.js" defer></script>
 <script src="prompt-brain.js" defer></script>
-<script src="director-engine.js" defer></script>
+<script src="director-engine.js" defer></script>\n<script src="continuity-library.js" defer></script>
 <script src="production-core.js" defer></script>
 <script src="audio-engine.js" defer></script>
 <script src="local-ai-workflow.js" defer></script>
