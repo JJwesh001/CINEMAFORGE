@@ -74,16 +74,16 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
 </section>
 
 <section class="panel" style="margin-top:18px">
-  <h2>3D scene engine <span class="pill">THREE.JS • LOCAL PRODUCTION RENDERER</span></h2>
-  <p class="note">CINEMAFORGE production pipeline: interpret the brief, compile subjects and actions into a shot plan, build a 3D world, animate and record locally. Learned photorealistic video generation requires a separately trained model.</p>
+  <h2>CINEMAFORGE native studio <span class="pill">NO API KEY • LOCAL 3D RENDERING</span></h2>
+  <p class="note">Create a clip directly in CINEMAFORGE without Agnes, Vaideo, an API key, paid credits or a cloud generation queue. The current native renderer creates original procedural 3D scenes and motion; photorealistic learned video generation remains a separate model-training milestone.</p>
   <div class="grid2"><div><label for="cfEngineDuration">Clip duration</label><select id="cfEngineDuration"><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option><option value="120">120 seconds</option></select></div><div><label>Preview</label><div class="note">1080p output target • 24 fps • rendering speed depends on your device</div></div></div>
   <div class="actions"><button id="cfLoadBrainBtn">Load free local AI prompt brain</button><span class="note">Optional first download: approximately 1 GB. Runs on your device; requires WebGPU.</span></div>
   <p id="cfBrainStatus" class="note" role="status" aria-live="polite">Basic prompt interpretation works without downloading anything. Load the optional local AI model for deeper prompt analysis.</p>
   <canvas id="cf3dCanvas" width="960" height="540" style="display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#050914;border:1px solid var(--line);border-radius:12px;margin-top:12px"></canvas><canvas id="cfRenderCanvas" width="640" height="360" style="display:none"></canvas>
   <div class="actions"><label style="display:flex;align-items:center;gap:8px;margin:0;font-weight:500"><input id="cfAmbientAudio" type="checkbox" checked style="width:auto"> Include generated ambient sound</label></div>
   <div class="actions"><button class="primary" id="cfGenerateBtn">Generate video</button><a id="cfDownloadBtn" href="#" style="display:inline-block;text-decoration:none;padding:11px 15px;border-radius:10px;background:#20293a;color:#f4f5f8;opacity:.55;pointer-events:none" aria-disabled="true">Download video</a></div>
-  <div class="actions"><a href="./provider-pilot.html" style="display:inline-block;text-decoration:none;padding:11px 15px;border-radius:10px;background:#20293a;color:#f4f5f8">Test hosted AI video providers</a></div>
-  <p id="cfEngineStatus" class="note" role="status" aria-live="polite">Ready. Describe a scene above, then generate a short clip.</p>
+  <p class="note">Native mode is selected by default. External provider testing is optional and is not required to create a native clip.</p>
+  <p id="cfEngineStatus" class="note" role="status" aria-live="polite">Ready • Native CINEMAFORGE mode • No API key required.</p>
 </section>
 <script src="knowledge-base.js" defer></script>
 <script src="prompt-brain.js" defer></script>
@@ -141,6 +141,25 @@ $('importBtn').onclick=()=>$('importFile').click();
 $('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());let incoming=Array.isArray(data)?data:[data];setProjects([...getProjects(),...incoming.map(x=>({...x,id:Date.now()+Math.random()}))]);alert('Import complete.')}catch{alert('That file could not be read.')}e.target.value=''};
 $('length').addEventListener('change',()=>{$('cfEngineDuration').value=String(parseInt($('length').value,10)||5)});
 $('cfEngineDuration').addEventListener('change',()=>{$('length').value=$('cfEngineDuration').value+' seconds'});
+// Native key-free production path: prompt -> original production plan -> CINEMAFORGE 3D renderer.
+$('cfGenerateBtn').addEventListener('click',async()=>{
+  const button=$('cfGenerateBtn'),status=$('cfEngineStatus');
+  const prompt=$('mainPrompt').value.trim();
+  if(!prompt){status.textContent='Please describe the video you want to create first.';$('mainPrompt').focus();return}
+  if(!window.CF3D||!window.CFProduction){status.textContent='The native renderer is still loading. Please wait a moment and try once.';return}
+  button.disabled=true;button.textContent='Producing…';
+  try{
+    const direction=$('direction').value.trim();
+    const fullPrompt=direction?prompt+'. Additional direction: '+direction:prompt;
+    const duration=Number($('cfEngineDuration').value)||5;
+    const ratio=$('ratio').value||'16:9 Landscape';
+    status.textContent='Building your production plan…';
+    const spec=await window.CFProduction.prepare(fullPrompt,{duration,ratio});
+    window.CFProductionPlan=spec;
+    await window.CF3D.generate(fullPrompt,duration,spec);
+  }catch(error){status.textContent='Native production could not complete: '+(error?.message||String(error))}
+  finally{button.disabled=false;button.textContent='Generate video'}
+});
 renderProjects();renderScenes();
 </script>
 </body></html>
