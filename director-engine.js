@@ -7,7 +7,7 @@
   const $ = id => document.getElementById(id);
   const clean = value => String(value || "").replace(/\s+/g, " ").trim();
   const splitBeats = prompt => {
-    const sentences = clean(prompt).split(/(?<=[.!?])\s+|\bthen\b|\bafter that\b|\bnext\b|\bmeanwhile\b/).map(clean).filter(Boolean);
+    const sentences = clean(prompt).split(/(?<=[.!?;])\s+|\bthen\b|\bafter that\b|\bnext\b|\bmeanwhile\b|\bfinally\b/).map(clean).filter(Boolean);
     return sentences.length ? sentences : [clean(prompt)];
   };
   const titleCase = value => String(value || "").replace(/[_-]/g, " ").replace(/\b\w/g, c => c.toUpperCase());
@@ -18,7 +18,7 @@
     return parts.join(" • ");
   };
   function compile(prompt, options = {}) {
-    const source = clean(prompt);
+    const source = clean([prompt, options.direction].filter(Boolean).join(". "));
     if (!source) throw new Error("Describe a scene before asking the Director to analyse it.");
     const parsed = window.CFKnowledge?.analyze(source, {}) || {};
     const plan = parsed.knowledgePlan || {};
@@ -34,17 +34,24 @@
       descriptor: s.descriptor || ""
     }));
     const beats = splitBeats(source);
-    const targetSeconds = Number(options.duration || 10);
-    const shotSeconds = Math.max(2, targetSeconds / beats.length);
-    const shots = beats.map((beat, index) => ({
-      id: "shot-" + (index + 1),
-      number: index + 1,
-      duration: Number(shotSeconds.toFixed(1)),
-      beat,
-      action: (plan.subjects || []).map(s => [s.motion, ...(s.actions || [])].filter(Boolean).join(" + ")).filter(Boolean).join(" / ") || "Interpret the described action",
-      camera: index === 0 ? "Establishing shot" : index === beats.length - 1 ? "Closing shot" : "Medium action shot",
-      continuity: "Preserve subject identity, wardrobe, props, location and lighting from the previous shot."
-    }));
+    const targetSeconds = Math.max(1, Number(options.duration || 10));
+    const baseShotSeconds = targetSeconds / beats.length;
+    const shots = beats.map((beat, index) => {
+      const beatPlan = window.CFKnowledge?.analyze(beat, {})?.knowledgePlan || {};
+      const beatSubjects = beatPlan.subjects || [];
+      const action = beatSubjects.map(s => [s.motion, ...(s.actions || [])].filter(Boolean).join(" + "))
+        .filter(Boolean).join(" / ");
+      return {
+        id: "shot-" + (index + 1),
+        number: index + 1,
+        duration: Number((index === beats.length - 1 ? targetSeconds - baseShotSeconds * (beats.length - 1) : baseShotSeconds).toFixed(2)),
+        beat,
+        action: action || "Follow the action exactly as described in this beat",
+        camera: index === 0 ? "Establishing shot" : index === beats.length - 1 ? "Closing shot" :
+          (plan.camera === "follow" ? "Tracking shot" : "Medium action shot"),
+        continuity: "Maintain the same character identity, appearance, wardrobe, props, location, time of day and lighting. Do not introduce unlisted story events."
+      };
+    });
     const continuity = {
       subjects,
       location: titleCase(plan.scene || parsed.scene || "Unspecified"),
@@ -133,6 +140,30 @@
     });
     grid.append(shots);
     const actions = add("div", undefined, "actions");
+    const copyPrompt = document.createElement("button");
+    copyPrompt.type = "button"; copyPrompt.textContent = "Copy AI-ready prompt";
+    copyPrompt.addEventListener("click", async () => {
+      const promptText = [
+        "ORIGINAL CREATIVE BRIEF:",
+        plan.prompt,
+        "",
+        "CONTINUITY BIBLE:",
+        "Subjects: " + (plan.continuity.subjects.map(s => s.identity).join("; ") || "As described in the brief"),
+        "Location: " + plan.continuity.location,
+        "Visual style: " + plan.continuity.visualStyle,
+        "Lighting: " + plan.continuity.lighting,
+        "Camera language: " + plan.continuity.cameraLanguage,
+        "Wardrobe: " + (plan.continuity.wardrobe.join(", ") || "As described in the brief"),
+        "Props: " + (plan.continuity.props.join(", ") || "Only those specified in the brief"),
+        "",
+        "SHOT SEQUENCE:",
+        ...plan.shots.map(s => "Shot " + s.number + " (" + s.duration + " sec): " + s.beat + " Camera: " + s.camera + ". Continuity: " + s.continuity),
+        "",
+        "Preserve the original brief and event order. Do not invent additional characters, props, dialogue or events."
+      ].join("\n");
+      try { await navigator.clipboard.writeText(promptText); add("p", "AI-ready prompt copied to clipboard.", "cf-director-ok"); }
+      catch { add("p", promptText, "note"); }
+    });
     const addShot = document.createElement("button");
     addShot.type = "button"; addShot.textContent = "Add shot";
     addShot.addEventListener("click", () => {
@@ -149,7 +180,7 @@
       const link = document.createElement("a"); link.href = url; link.download = "cinemaforge-production-plan.json"; link.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
-    actions.append(addShot, exportPlan);
+    actions.append(copyPrompt, addShot, exportPlan);
     if (plan.warnings.length) {
       const warnings = add("div", undefined, "cf-director-warnings");
       const wh = document.createElement("strong"); wh.textContent = "Director's notes"; warnings.append(wh);
@@ -163,7 +194,8 @@
     try {
       const plan = compile(prompt, {
         duration: parseFloat($("length")?.value) || 10,
-        ratio: $("ratio")?.value || "16:9"
+        ratio: ($("ratio")?.value || "16:9").split(" ")[0],
+        direction: $("direction")?.value || ""
       });
       window.CFProductionPlan = plan;
       render(plan);
