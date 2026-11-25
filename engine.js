@@ -132,7 +132,15 @@
     const pan=spec.camera==="left"?-Math.min(48,t*7):spec.camera==="right"?Math.min(48,t*7):0;
     ctx.save();ctx.translate(W/2+pan+shake,H/2);ctx.scale(zoom,zoom);ctx.translate(-W/2,-H/2);
     for(let i=0;i<spec.count;i++)subject(t,spec,i);
-    particles(t,spec.weather);ctx.restore();drawTitle(title);
+    particles(t,spec.weather);
+    // Apply prompt-driven lighting and atmosphere as a final scene treatment.
+    if(spec.lighting==="neon"){ctx.fillStyle="#183c72";ctx.globalAlpha=.10;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;}
+    else if(spec.lighting==="dramatic"){ctx.fillStyle="#020611";ctx.globalAlpha=.22;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;}
+    else if(spec.lighting==="bright"){ctx.fillStyle="#fff4d6";ctx.globalAlpha=.08;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;}
+    else if(spec.lighting==="moonlight"){ctx.fillStyle="#627ebd";ctx.globalAlpha=.12;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;}
+    if(spec.atmosphere==="eerie"){ctx.fillStyle="#26314d";ctx.globalAlpha=.12;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;}
+    if(spec.atmosphere==="calm"){ctx.fillStyle="#8bc9cf";ctx.globalAlpha=.06;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;}
+    ctx.restore();drawTitle(title);
     const vignette=ctx.createRadialGradient(W/2,H/2,H*.25,W/2,H/2,H*.78);vignette.addColorStop(.55,"#00000000");vignette.addColorStop(1,"#00000055");ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);
   }
   function setStatus(msg){$("cfEngineStatus").textContent=msg;}
