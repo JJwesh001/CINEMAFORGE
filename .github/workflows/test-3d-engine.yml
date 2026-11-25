@@ -9,6 +9,9 @@ on:
       - "knowledge-base.js"
       - "production-core.js"
       - "audio-engine.js"
+      - "local-ai-studio.js"
+      - "local-ai-workflow.js"
+      - "tests/**"
       - "index.html"
       - "local-forge-bridge/**"
       - ".github/workflows/test-3d-engine.yml"
@@ -31,6 +34,9 @@ jobs:
           node --check knowledge-base.js
           node --check production-core.js
           node --check audio-engine.js
+          node --check local-ai-studio.js
+          node --check local-ai-workflow.js
+          node tests/local-ai-workflow.test.mjs
           node --input-type=module --check < three-engine.js
           node tests/production-core.test.mjs
       - uses: actions/setup-python@v5
