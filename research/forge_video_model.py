@@ -140,8 +140,8 @@ class ForgeVideoDiffusionTransformer(nn.Module):
         self.patch_in = nn.Conv3d(
             c.latent_channels,
             c.hidden_size,
-            kernel_size=c.patch_size,
-            stride=c.patch_size,
+            kernel_size=(1, c.patch_size, c.patch_size),
+            stride=(1, c.patch_size, c.patch_size),
         )
         self.text_projection = nn.Linear(c.text_dim, c.hidden_size)
         self.time_mlp = nn.Sequential(
