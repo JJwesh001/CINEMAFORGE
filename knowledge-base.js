@@ -106,12 +106,25 @@
     const subjectPlans=primary.slice(0,6).map((s,i)=>{
       const start=s.index, next=primary[i+1]?.index??p.length;
       const local=p.slice(Math.max(0,start-28),Math.min(p.length,next));
-      const localMotions=find(local,vocab.motions), localActions=find(local,vocab.actions), localProps=find(local,vocab.props);
+      const localMotions=find(local,vocab.motions), localActions=find(local,vocab.actions);
+      const localProps=find(local,vocab.props).filter(prop=>{
+        if(prop==="camera" && !/(hold|holding|carry|carrying|use|using|with)\\s+(a|the)?\\s*camera/.test(local)) return false;
+        return true;
+      });
       const associatedActions=localActions.length?localActions:(!i?globalActions:[]);
-      const associatedProps=localProps.length?localProps:(!i?globalProps:[]);
+      const propLinks=localProps.map(prop=>{
+        const terms=vocab.props[prop]||[prop];
+        const term=firstMention(local,terms);
+        const at=term?local.indexOf(term):-1;
+        const prior=Object.entries(vocab.actions).map(([verb,aliases])=>({verb,at:Math.max(...aliases.map(a=>local.lastIndexOf(a,at)).filter(n=>n>=0))})).filter(x=>x.at>=0).sort((a,b)=>b.at-a.at)[0];
+        let verb=prior?.verb||"associated_with";
+        if(prop==="bicycle"&&associatedActions.includes("ride"))verb="ride";
+        return {prop,verb};
+      });
+      const associatedProps=propLinks.map(x=>x.prop);
       const style=/batman|superhero|caped vigilante|masked hero/.test(local)&&s.type==="person"?"caped_masked_hero":"normal";
       return {type:s.type,term:s.term,motion:localMotions[0]||(!i?globalMotions[0]:null)||base.motions?.[i]||base.motion||"float",
-        actions:associatedActions,props:associatedProps,style,descriptor:local.slice(0,120)};
+        actions:associatedActions,props:associatedProps,propLinks,style,descriptor:local.slice(0,120)};
     });
     const shapeMap={person:"person",car:"car",rocket:"rocket",robot:"cube",orb:"orb",star:"star",triangle:"triangle"};
     const renderable=subjectPlans.filter(s=>shapeMap[s.type]);
@@ -119,7 +132,7 @@
     const relations=[];
     subjectPlans.forEach((s,index)=>{
       s.actions.forEach(action=>relations.push({subject:index,verb:action,object:null}));
-      s.props.forEach(prop=>relations.push({subject:index,verb:s.actions[0]||"associated_with",object:prop}));
+      (s.propLinks||s.props.map(prop=>({prop,verb:s.actions[0]||"associated_with"}))).forEach(link=>relations.push({subject:index,verb:link.verb,object:link.prop}));
       if(s.motion)relations.push({subject:index,verb:"moves_as",object:s.motion});
     });
     const out={
