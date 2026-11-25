@@ -34,7 +34,7 @@
     const palettes = {
       night:["#07101f","#263b58"],day:["#4e9bc7","#dcebd9"],sunset:["#351d49","#ed895b"],
       space:["#03040e","#17113b"],forest:["#071b18","#28533a"],ocean:["#052b43","#087b91"],
-      desert:["#6e3c2b","#e6a75e"],mountain:["#101c31","#607b91"],city:["#10172b","#53647a"]
+      desert:["#6e3c2b","#e6a75e"], city:["#050817","#18264b"],mountain:["#101c31","#607b91"],city:["#10172b","#53647a"]
     };
     const [a,b]=palettes[scene]||palettes.night; gradient(a,b);
     if(scene==="space"||scene==="night"){for(let i=0;i<115;i++){let x=(i*97)%W,y=(i*53)%Math.floor(H*.72);ctx.globalAlpha=.3+.65*((i%7)/7);ctx.fillStyle="#fff";ctx.fillRect(x,y,((i%4)===0?2:1.3),((i%4)===0?2:1.3));}ctx.globalAlpha=1;}
