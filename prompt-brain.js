@@ -56,7 +56,7 @@
     };
     const response = await model.chat.completions.create({
       messages:[
-        {role:"system",content:"You are CINEMAFORGE's scene understanding system. Convert the user's complete video description into a compact visual scene plan. Preserve the described order of events. Infer only reasonable visual details; do not invent major story events. Return JSON only."},
+        {role:"system",content:"You are CINEMAFORGE scene understanding. Convert the complete prompt into a compact visual scene plan, preserve event order, and do not invent major story events. Return JSON matching this schema exactly: "+JSON.stringify(schema)},
         {role:"user",content:"Analyze this video prompt and return the required scene plan. Prompt: "+prompt}
       ],
       response_format:{type:"json_object"},
