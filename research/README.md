@@ -54,6 +54,7 @@ Training a competitive photorealistic foundation model from random initializatio
 - `forge_dataset.py`: JSONL manifest validation and local video frame sampling. Every record must identify its creator, source/rights record, rights basis and verified permission; paths are constrained to the selected data root.
 - `train.py`: staged training with automatic mixed precision, gradient accumulation, clipping, EMA denoiser weights, activation checkpointing, optional `torch.compile`, atomic checkpoints and resume support.
 - `sample.py`: DDIM-style latent sampling and MP4 export from a trained CINEMAFORGE checkpoint.
+- `evaluate.py`: held-out validation metrics for autoencoder reconstruction and diffusion denoising.
 - `tests/test_forge.py`: model shape/gradient tests, tokenizer tests and manifest-rights/path validation tests.
 - `.github/workflows/test-forgevideo.yml`: CPU CI syntax and unit-test workflow on research changes.
 
@@ -78,6 +79,18 @@ Train the diffusion model:
 
 ```bash
 python -m research.train --manifest data/manifest.jsonl --data-root data --stage diffusion --ae-checkpoint checkpoints/forge-ae.pt --epochs 10 --batch-size 1 --grad-accum 8 --frames 8 --height 128 --width 128 --precision auto --activation-checkpointing --output checkpoints/forge-video.pt
+```
+
+Evaluate an autoencoder checkpoint against records marked `validation` in the manifest:
+
+```bash
+python -m research.evaluate --manifest data/manifest.jsonl --data-root data --checkpoint checkpoints/forge-ae.pt --stage autoencoder --frames 8 --height 128 --width 128
+```
+
+Evaluate the conditional denoiser:
+
+```bash
+python -m research.evaluate --manifest data/manifest.jsonl --data-root data --checkpoint checkpoints/forge-video.pt --stage diffusion --frames 8 --height 128 --width 128
 ```
 
 Generate a research sample:
