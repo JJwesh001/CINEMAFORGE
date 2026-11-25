@@ -7,7 +7,6 @@ on:
       - "engine.js"
       - "three-engine.js"
       - "motion-studio.js"
-      - "continuity-library.js"
       - "knowledge-base.js"
       - "production-core.js"
       - "provider-adapters.js"
@@ -37,8 +36,6 @@ jobs:
           node --check engine.js
           node --check motion-studio.js
           node tests/motion-studio.test.mjs
-          node --check continuity-library.js
-          node tests/continuity-library.test.mjs
           node --check knowledge-base.js
           node --check production-core.js
           node --check provider-adapters.js
