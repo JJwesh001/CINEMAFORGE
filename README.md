@@ -33,3 +33,14 @@ Three.js is loaded from jsDelivr at a pinned version (0.180.0); this is a graphi
 ## ForgeVideo model research
 
 CINEMAFORGE is developing its own video-generation technology. The initial original, randomly initialized spatiotemporal diffusion-transformer research core is in `research/forge_video_model.py`. It is an architecture prototype, not a trained video generator. The research plan, data-rights policy, system design and compute constraints are documented in [`research/README.md`](research/README.md). The model is not yet connected to the browser renderer; it requires a lawful training dataset, a video encoder/decoder, text conditioning, GPU training and a separate inference service.
+
+## Original ForgeVideo research pipeline
+
+The preview branch now contains an original, randomly initialized research pipeline under `research/`:
+- 3D convolutional video autoencoder and trainable byte-level text encoder.
+- Factorized spatial/temporal diffusion transformer.
+- Rights-verified local video manifest and dataset loader.
+- Staged training CLI and latent sampling/MP4 export.
+- Unit tests and a GitHub Actions CPU test workflow.
+
+Start with [the research setup and training guide](research/README.md). This is not yet a trained or production-quality video generator. It requires properly rights-cleared captioned videos and GPU training; the model is not connected to the browser studio or deployed as an inference service. The production `main` branch and original live site remain separate from this preview research work.
