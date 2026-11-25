@@ -85,8 +85,7 @@ The `engine-preview` branch is configured to deploy to the Cloudflare Pages prev
 See [LOCAL_SETUP_WINDOWS.md](LOCAL_SETUP_WINDOWS.md) for Windows instructions. The bridge uses Python's standard library and binds only to loopback. ComfyUI and model weights are separate local installations.
 
 
-## Experimental Wan 2.2 ZeroGPU backend
+## Free-compute policy
 
-The preview now contains an optional browser connector in `wan-zero-gpu.js` and a standalone Hugging Face Space source in `hf-zero-gpu-space/`. The experiment targets Wan 2.2 TI2V-5B at 1280×704 landscape / 704×1280 portrait and 24 fps. The initial inference is deliberately limited to a 2-second clip and 20 steps to test the free shared-GPU route.
+CINEMAFORGE does not depend on paid APIs, trials, prepaid credits, or account upgrades for its core workflow. Hosted GPU experiments are excluded unless official terms verify durable no-cost access for the intended workload. Free notebook GPUs may be used for research experiments, but are not treated as production inference servers because availability and session duration are limited. The supported baseline remains the original browser-based procedural renderer and optional user-owned local inference through ComfyUI.
 
-This is an optional integration of the separately licensed Wan-AI model, not CINEMAFORGE's own trained weights. Free ZeroGPU usage is quota-limited; generation is not guaranteed. The Space must be created by the account owner and made public to avoid storing credentials in the browser. Follow `hf-zero-gpu-space/DEPLOY.md`. Existing 3D and local ComfyUI modes remain available if the Space is unavailable.
