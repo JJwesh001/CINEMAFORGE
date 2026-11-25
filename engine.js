@@ -114,6 +114,7 @@
       ctx.fillStyle="#8b5b43";ctx.beginPath();ctx.arc(0,-s*.48,s*.18,0,TAU);ctx.fill();
       ctx.fillStyle="#17131a";ctx.beginPath();ctx.arc(0,-s*.52,s*.185,Math.PI,TAU);ctx.lineTo(s*.17,-s*.45);ctx.lineTo(-s*.17,-s*.45);ctx.closePath();ctx.fill();
       ctx.fillStyle="#fff";ctx.fillRect(-s*.075,-s*.49,s*.045,s*.018);ctx.fillRect(s*.03,-s*.49,s*.045,s*.018);ctx.restore();}
+    else if(shape==="animal"){ctx.beginPath();ctx.ellipse(0,0,s*.42,s*.25,0,0,TAU);ctx.fill();ctx.beginPath();ctx.arc(s*.34,-s*.13,s*.19,0,TAU);ctx.fill();ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=s*.09;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(-s*.22,s*.14);ctx.lineTo(-s*.27,s*.48);ctx.moveTo(s*.12,s*.14);ctx.lineTo(s*.16,s*.48);ctx.moveTo(-s*.39,-s*.02);ctx.quadraticCurveTo(-s*.65,-s*.2,-s*.52,-s*.42);ctx.stroke();ctx.fillStyle="#17131a";ctx.beginPath();ctx.arc(s*.4,-s*.16,2.5,0,TAU);ctx.fill();}
     else if(shape==="cube"){ctx.fillRect(-s/2,-s/2,s,s);ctx.fillStyle="#ffffff35";ctx.fillRect(-s/2,-s/2,s,10);ctx.fillStyle="#00000022";ctx.fillRect(s*.25,-s/2,s*.25,s);}
     else if(shape==="triangle"){ctx.beginPath();ctx.moveTo(0,-s/1.3);ctx.lineTo(s/1.3,s/1.2);ctx.lineTo(-s/1.3,s/1.2);ctx.closePath();ctx.fill();}
     else if(shape==="star")drawStar(0,0,s/1.2);
