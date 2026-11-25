@@ -47,7 +47,7 @@
     const colors = palette.filter(([k]) => has(new RegExp("\\b(?:"+k+")\\b"))).map(x=>x[1]);
     const requestedCount = /\b(two|2|couple|pair)\b/.test(p) ? 2 : /\b(three|3|several|multiple|many|group|crowd)\b/.test(p) ? 3 : /\b(people|characters|objects|ships|cars|orbs)\b/.test(p) ? 2 : 1;
     // Distinct detected subjects should become distinct visible actors, not be collapsed into one object.
-    const count = Math.min(4, Math.max(requestedCount, shapes.length));
+    const count = Math.max(requestedCount, shapes.length);
     const motions = shapes.map(shape => {
       if (shape === "person" && /walk|walking|stroll|march|run|running|sprint/.test(p)) return "walk";
       if (shape === "person" && /fly|flying|soar|glide|hover/.test(p)) return "fly";
