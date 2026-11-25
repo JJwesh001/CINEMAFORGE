@@ -107,7 +107,13 @@
   }
   function drawStar(x,y,r){ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r:r*.42,px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr;i?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.closePath();ctx.fill();}
   function drawShape(shape,s){
-    if(shape==="person"){ctx.save();ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=Math.max(5,s*.12);ctx.lineCap="round";ctx.beginPath();ctx.arc(0,-s*.48,s*.17,0,TAU);ctx.fill();ctx.beginPath();ctx.moveTo(0,-s*.28);ctx.lineTo(0,s*.28);ctx.moveTo(0,-s*.12);ctx.lineTo(-s*.22,s*.12);ctx.moveTo(0,-s*.12);ctx.lineTo(s*.22,s*.12);const stride=Math.sin(performance.now()/110)*s*.18;ctx.moveTo(0,s*.28);ctx.lineTo(-s*.16+stride,s*.58);ctx.moveTo(0,s*.28);ctx.lineTo(s*.16-stride,s*.58);ctx.stroke();ctx.restore();}
+    if(shape==="person"){ctx.save();const stride=Math.sin(performance.now()/110)*s*.16;ctx.lineCap="round";ctx.lineJoin="round";
+      ctx.strokeStyle="#171d2a";ctx.lineWidth=s*.16;ctx.beginPath();ctx.moveTo(-s*.07,s*.24);ctx.lineTo(-s*.17+stride,s*.58);ctx.moveTo(s*.07,s*.24);ctx.lineTo(s*.18-stride,s*.58);ctx.stroke();
+      ctx.fillStyle=ctx.fillStyle;ctx.beginPath();ctx.moveTo(-s*.16,-s*.29);ctx.quadraticCurveTo(0,-s*.39,s*.16,-s*.29);ctx.lineTo(s*.14,s*.22);ctx.quadraticCurveTo(0,s*.32,-s*.14,s*.22);ctx.closePath();ctx.fill();
+      ctx.strokeStyle="#d8a47e";ctx.lineWidth=s*.065;ctx.beginPath();ctx.moveTo(-s*.12,-s*.18);ctx.lineTo(-s*.28,s*.08);ctx.moveTo(s*.12,-s*.18);ctx.lineTo(s*.27,s*.02);ctx.stroke();
+      ctx.fillStyle="#8b5b43";ctx.beginPath();ctx.arc(0,-s*.48,s*.18,0,TAU);ctx.fill();
+      ctx.fillStyle="#17131a";ctx.beginPath();ctx.arc(0,-s*.52,s*.185,Math.PI,TAU);ctx.lineTo(s*.17,-s*.45);ctx.lineTo(-s*.17,-s*.45);ctx.closePath();ctx.fill();
+      ctx.fillStyle="#fff";ctx.fillRect(-s*.075,-s*.49,s*.045,s*.018);ctx.fillRect(s*.03,-s*.49,s*.045,s*.018);ctx.restore();}
     else if(shape==="cube"){ctx.fillRect(-s/2,-s/2,s,s);ctx.fillStyle="#ffffff35";ctx.fillRect(-s/2,-s/2,s,10);ctx.fillStyle="#00000022";ctx.fillRect(s*.25,-s/2,s*.25,s);}
     else if(shape==="triangle"){ctx.beginPath();ctx.moveTo(0,-s/1.3);ctx.lineTo(s/1.3,s/1.2);ctx.lineTo(-s/1.3,s/1.2);ctx.closePath();ctx.fill();}
     else if(shape==="star")drawStar(0,0,s/1.2);
@@ -153,6 +159,16 @@
       ctx.fillStyle="#a84b38";ctx.fillRect(sx-size*.085,sy+size*.012,size*.17,size*.018);
       ctx.strokeStyle="#f2d9a6";ctx.lineWidth=2;ctx.strokeRect(sx-size*.11,sy-size*.055,size*.22,size*.1);
     }
+    for(const prop of props) drawProp(prop,t,size,color);
+    ctx.restore();
+  }
+  function drawProp(prop,t,size,color){
+    ctx.save();const x=size*.42,y=-size*.12, k=size/62;
+    if(prop==="sandwich"||prop==="food"){ctx.translate(x,y);ctx.rotate(-.22);ctx.fillStyle="#e7bd75";ctx.beginPath();ctx.moveTo(-13*k,-7*k);ctx.lineTo(13*k,-7*k);ctx.lineTo(9*k,7*k);ctx.lineTo(-9*k,7*k);ctx.closePath();ctx.fill();ctx.fillStyle="#5eaa62";ctx.fillRect(-10*k,-1*k,20*k,3*k);ctx.fillStyle="#a84b38";ctx.fillRect(-9*k,2*k,18*k,3*k);ctx.strokeStyle="#fff0c9";ctx.lineWidth=1.5;ctx.stroke();}
+    else if(prop==="sword"){ctx.translate(x,y);ctx.rotate(-.7);ctx.strokeStyle="#dce8f5";ctx.lineWidth=4*k;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-30*k);ctx.stroke();ctx.strokeStyle="#9b7046";ctx.lineWidth=5*k;ctx.beginPath();ctx.moveTo(-7*k,0);ctx.lineTo(7*k,0);ctx.moveTo(0,0);ctx.lineTo(0,10*k);ctx.stroke();}
+    else if(prop==="bag"){ctx.translate(x,y);ctx.fillStyle="#8a5b3e";ctx.beginPath();ctx.roundRect(-10*k,-8*k,20*k,22*k,4*k);ctx.fill();ctx.strokeStyle="#d2a47b";ctx.lineWidth=2*k;ctx.beginPath();ctx.arc(0,-8*k,6*k,Math.PI,TAU);ctx.stroke();}
+    else if(prop==="phone"){ctx.translate(x,y);ctx.fillStyle="#171c28";ctx.beginPath();ctx.roundRect(-6*k,-13*k,12*k,23*k,2*k);ctx.fill();ctx.fillStyle="#8bd5ed";ctx.fillRect(-4*k,-10*k,8*k,16*k);}
+    else if(prop==="bicycle"){ctx.translate(x,y+size*.35);ctx.strokeStyle="#d9e5ef";ctx.lineWidth=2.5*k;ctx.beginPath();ctx.arc(-18*k,0,13*k,0,TAU);ctx.arc(18*k,0,13*k,0,TAU);ctx.moveTo(-18*k,0);ctx.lineTo(-3*k,-14*k);ctx.lineTo(5*k,0);ctx.lineTo(-18*k,0);ctx.lineTo(5*k,0);ctx.lineTo(18*k,0);ctx.lineTo(12*k,-16*k);ctx.stroke();}
     ctx.restore();
   }
   function particles(t, weather){
