@@ -20,6 +20,7 @@
     const color = palette.find(([k]) => has(new RegExp("\\b(?:"+k+")\\b")))?.[1] || "#c6d0dc";
     const shapeRules = [[/person|people|man|woman|human|character|warrior|traveler|astronaut/, "person"],[/rocket|spaceship|space ship/, "rocket"],[/car|vehicle|sports car|taxi/, "car"],[/robot|android|cube|box|square/, "cube"],[/triangle|pyramid/, "triangle"],[/star/, "star"],[/orb|sphere|ball|planet/, "orb"]];
     const shapes = [...new Set(shapeRules.filter(([re])=>re.test(p)).map(x=>x[1]))];
+    if(/batman|superhero|caped vigilante|masked hero/.test(p) && !shapes.includes("person"))shapes.unshift("person");
     const shape = shapes[0] || "orb";
     const motion = pick(p, [
       [/sprint|running|run|walk|walking|stroll|march/, "walk"],
@@ -40,12 +41,16 @@
       [/desert|sand|dunes|sahara/, "desert"],
       [/mountain|valley|cliff|canyon|cave/, "mountain"]
     ], "night");
+    const styles=shapes.map(()=>/batman|superhero|caped vigilante|masked hero/.test(p)?"caped_masked_hero":"normal");
+    const actions=shapes.map(()=>/eat|eating|eats|eaten/.test(p)?["eat"]:/hold|holding|carry|carrying/.test(p)?["hold"]:[]);
+    const props=shapes.map(()=>/sandwich/.test(p)?["sandwich"]:/sword/.test(p)?["sword"]:/phone/.test(p)?["phone"]:[]);
     const colors = palette.filter(([k]) => has(new RegExp("\\b(?:"+k+")\\b"))).map(x=>x[1]);
     const requestedCount = /\b(two|2|couple|pair)\b/.test(p) ? 2 : /\b(three|3|several|multiple|many|group|crowd)\b/.test(p) ? 3 : /\b(people|characters|objects|ships|cars|orbs)\b/.test(p) ? 2 : 1;
     // Distinct detected subjects should become distinct visible actors, not be collapsed into one object.
     const count = Math.min(4, Math.max(requestedCount, shapes.length));
     const motions = shapes.map(shape => {
       if (shape === "person" && /walk|walking|stroll|march|run|running|sprint/.test(p)) return "walk";
+      if (shape === "person" && /fly|flying|soar|glide|hover/.test(p)) return "fly";
       if (shape === "person" && /stand|standing|wait|waiting|look|looking/.test(p)) return "float";
       if (shape === "rocket" && /fly|flying|soar|glide|aircraft|plane|spaceship/.test(p)) return "fly";
       if (shape === "car" && /drive|driving|race|racing|chase|rush/.test(p)) return "rush";
@@ -64,7 +69,7 @@
     const weather = pick(p, [[/rain|rainy|storm|thunder|downpour/, "rain"],[/snow|snowy|blizzard/, "snow"],[/fog|mist|smoke|haze/, "fog"]], "clear");
     const lighting = pick(p, [[/neon|cyberpunk|glowing lights/, "neon"],[/dramatic|moody|cinematic|dark lighting/, "dramatic"],[/bright|sunlit|daylight/, "bright"],[/moonlight|moonlit/, "moonlight"]], "natural");
     const atmosphere = pick(p, [[/scary|horror|eerie|haunting|sinister/, "eerie"],[/peaceful|calm|serene|dreamy/, "calm"],[/epic|heroic|grand/, "epic"]], "neutral");
-    return { color, colors, shape, shapes, motion, motions, scene, count, camera, weather, lighting, atmosphere, title: "" };
+    return { color, colors, shape, shapes, motion, motions, styles, actions, props, scene, count, camera, weather, lighting, atmosphere, title: "" };
   }
   function gradient(top,bottom){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,top);g.addColorStop(1,bottom);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}
   function hill(points, fill){ctx.fillStyle=fill;ctx.beginPath();ctx.moveTo(0,H);points.forEach(([x,y])=>ctx.lineTo(x,y));ctx.lineTo(W,H);ctx.closePath();ctx.fill();}
