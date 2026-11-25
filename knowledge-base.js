@@ -23,7 +23,7 @@
       rush:["rush","rushing","drive","driving","race","racing","chase","chasing","speed","accelerate"],
       float:["float","floating","drift","drifting","hover"],
       swim:["swim","swimming","dive","diving","sail","sailing"],
-      sit:["sit","sitting","rest"],
+      sit:["sit","sitting","seated","rest"],
       stand:["stand","standing","wait","waiting"]
     },
     actions: {
