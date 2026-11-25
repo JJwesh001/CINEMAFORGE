@@ -80,6 +80,18 @@
       props:Array.isArray(x.props)?x.props.filter(a=>["sandwich","sword","bag","phone","camera"].includes(a)).slice(0,3):[],
       color:({red:"#e34b4b",blue:"#438de0",green:"#43b879",gold:"#e8b84e",purple:"#9865d5",white:"#f0eee7",black:"#242832",orange:"#ed8b3d",pink:"#e982ad",silver:"#c6d0dc"})[(String(x.color||"silver").toLowerCase().match(/red|blue|green|gold|purple|white|black|orange|pink|silver/)||["silver"])[0]]
     })):[];
+    const promptLower=String(prompt||"").toLowerCase();
+    // Deterministic safeguards for common compound phrases, even if a small model misses a detail.
+    if(/batman|superhero|caped vigilante|masked hero/.test(promptLower)){
+      if(!subjects.length)subjects.push({type:"person",motion:/fly|flying|soar/.test(promptLower)?"fly":"float",style:"caped_masked_hero",actions:[],props:[],color:"#242832"});
+      subjects[0].style="caped_masked_hero";
+    }
+    if(/eat|eating|eats|eaten/.test(promptLower)){
+      if(!subjects.length)subjects.push({type:"person",motion:/fly|flying|soar/.test(promptLower)?"fly":"float",style:"normal",actions:[],props:[],color:"#c6d0dc"});
+      subjects[0].actions=[...new Set([...(subjects[0].actions||[]),"eat"])];
+      if(/sandwich/.test(promptLower))subjects[0].props=[...new Set([...(subjects[0].props||[]),"sandwich"])];
+    }
+    if(subjects.length && /fly|flying|soar|glide/.test(promptLower) && /batman|superhero|caped vigilante|masked hero/.test(promptLower))subjects[0].motion="fly";
     const events=Array.isArray(result.events)?result.events.slice(0,8).map(e=>({
       time:Math.max(0,Math.min(60,Number(e.time)||0)),
       description:String(e.description||"").slice(0,120),
