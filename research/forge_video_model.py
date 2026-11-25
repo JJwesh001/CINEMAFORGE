@@ -23,6 +23,7 @@ from typing import Optional
 
 import torch
 from torch import nn
+from torch.utils.checkpoint import checkpoint
 
 
 @dataclass
@@ -136,6 +137,7 @@ class ForgeVideoDiffusionTransformer(nn.Module):
     def __init__(self, config: Optional[ForgeVideoConfig] = None):
         super().__init__()
         self.config = config or ForgeVideoConfig()
+        self.activation_checkpointing = False
         c = self.config
         self.patch_in = nn.Conv3d(
             c.latent_channels,
@@ -203,9 +205,15 @@ class ForgeVideoDiffusionTransformer(nn.Module):
             sinusoidal_embedding(timesteps, self.config.hidden_size)
         )
         for block in self.blocks:
-            tokens = block(
-                tokens, text, time_condition, patched_frames, patches_per_frame
-            )
+            if self.training and self.activation_checkpointing:
+                tokens = checkpoint(
+                    block, tokens, text, time_condition, patched_frames,
+                    patches_per_frame, use_reentrant=False
+                )
+            else:
+                tokens = block(
+                    tokens, text, time_condition, patched_frames, patches_per_frame
+                )
 
         tokens = self.patch_out(self.output_norm(tokens))
         tokens = tokens.reshape(
