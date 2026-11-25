@@ -37,6 +37,18 @@ class ForgeVideoConfig:
     mlp_ratio: float = 4.0
     dropout: float = 0.0
 
+    def __post_init__(self):
+        if self.latent_channels < 1 or self.patch_size < 1:
+            raise ValueError("latent_channels and patch_size must be positive.")
+        if self.hidden_size < 1 or self.depth < 1 or self.heads < 1:
+            raise ValueError("hidden_size, depth and heads must be positive.")
+        if self.hidden_size % self.heads:
+            raise ValueError("hidden_size must be divisible by heads.")
+        if self.text_dim < 1 or self.mlp_ratio <= 0:
+            raise ValueError("text_dim and mlp_ratio must be positive.")
+        if not 0 <= self.dropout < 1:
+            raise ValueError("dropout must be in [0, 1).")
+
 
 def sinusoidal_embedding(timesteps: torch.Tensor, dim: int) -> torch.Tensor:
     """Create continuous sinusoidal embeddings for diffusion timesteps."""
@@ -177,7 +189,17 @@ class ForgeVideoDiffusionTransformer(nn.Module):
     ) -> torch.Tensor:
         if noisy_video_latents.ndim != 5:
             raise ValueError("Video latents must have shape [B,C,T,H,W].")
-        batch, _, frames, height, width = noisy_video_latents.shape
+        batch, channels, frames, height, width = noisy_video_latents.shape
+        if channels != self.config.latent_channels:
+            raise ValueError(f"Expected {self.config.latent_channels} latent channels, received {channels}.")
+        if timesteps.ndim != 1 or timesteps.shape[0] != batch:
+            raise ValueError("timesteps must have shape [B] matching the video batch.")
+        if text_embeddings.ndim != 3 or text_embeddings.shape[0] != batch:
+            raise ValueError("text_embeddings must have shape [B,L,text_dim].")
+        if text_embeddings.shape[2] != self.config.text_dim:
+            raise ValueError(f"Expected text embedding width {self.config.text_dim}.")
+        if frames < 1:
+            raise ValueError("Video must contain at least one frame.")
         p = self.config.patch_size
         if height % p or width % p:
             raise ValueError("Latent height and width must be divisible by patch_size.")
