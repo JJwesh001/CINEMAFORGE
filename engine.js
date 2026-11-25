@@ -188,14 +188,15 @@
   async function generate(){
     if(state.running)return;
     const prompt=$("mainPrompt")?.value.trim()||"";if(!prompt){setStatus("Enter a video description first.");return;}
-    const duration=Number($("cfEngineDuration").value)||5,fps=24,total=Math.round(duration*fps);let spec=interpret(prompt);
+    const duration=Number($("cfEngineDuration").value)||5,fps=24,total=Math.round(duration*fps);let spec=interpret(prompt);if(window.CFKnowledge)spec=window.CFKnowledge.analyze(prompt,spec);
     state.running=true;$("cfGenerateBtn").disabled=true;$("cfDownloadBtn").style.pointerEvents="none";$("cfDownloadBtn").style.opacity=".55";
     setStatus("Building layered scene…");
     if(window.CFPromptBrain?.isReady()){
       try{
         const ai=await window.CFPromptBrain.analyze(prompt);
         spec={...spec,...ai};
-        setStatus("Local AI scene plan ready • rendering…");
+        if(window.CFKnowledge)spec=window.CFKnowledge.analyze(prompt,spec);
+        setStatus("Local AI + permanent knowledge plan ready • rendering…");
       }catch(err){
         const brainStatus=$("cfBrainStatus");if(brainStatus)brainStatus.textContent="Local AI interpretation failed: "+err.message+" Basic interpreter will be used.";
       }
