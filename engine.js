@@ -230,14 +230,20 @@
     if(state.running)return;
     const prompt=$("mainPrompt")?.value.trim()||"";if(!prompt){setStatus("Enter a video description first.");return;}
     const duration=Number($("cfEngineDuration").value)||5;
-    // All prompts use the general-purpose procedural 3D scene engine.
-    if(window.CF3D){
-      $("cf3dCanvas").style.display="block";canvas.style.display="none";
-      state.running=true;$("cfGenerateBtn").disabled=true;
-      try{await window.CF3D.generate(prompt,duration);}
-      finally{state.running=false;$("cfGenerateBtn").disabled=false;}
-      return;
-    }
+    // Compile the complete prompt into a production specification before rendering.
+    state.running=true;$("cfGenerateBtn").disabled=true;
+    $("cfDownloadBtn").style.pointerEvents="none";$("cfDownloadBtn").style.opacity=".55";
+    try{
+      const spec=window.CFProduction?await window.CFProduction.prepare(prompt,{duration,ratio:$("ratio")?.value||"16:9 Landscape"}):null;
+      window.CFActiveProduction=spec;
+      if(window.CF3D){
+        $("cf3dCanvas").style.display="block";canvas.style.display="none";
+        await window.CF3D.generate(prompt,duration,spec);
+        return;
+      }
+    }catch(error){setStatus("Production setup failed: "+error.message);return;}
+    finally{state.running=false;$("cfGenerateBtn").disabled=false;}
+
     const fps=24,total=Math.round(duration*fps);let spec=interpret(prompt);if(window.CFKnowledge)spec=window.CFKnowledge.analyze(prompt,spec);
     state.running=true;$("cfGenerateBtn").disabled=true;$("cfDownloadBtn").style.pointerEvents="none";$("cfDownloadBtn").style.opacity=".55";
     setStatus("Building layered scene…");
