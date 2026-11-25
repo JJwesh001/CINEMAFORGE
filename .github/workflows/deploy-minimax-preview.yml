@@ -1,0 +1,26 @@
+name: Deploy CINEMAFORGE MiniMax integration preview
+
+on:
+  push:
+    branches:
+      - feature/minimax-api-integration
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out MiniMax integration
+        uses: actions/checkout@v4
+        with:
+          ref: feature/minimax-api-integration
+
+      - name: Deploy isolated preview to the existing Cloudflare Pages project
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy . --project-name=cinemaforge --branch=feature/minimax-api-integration
