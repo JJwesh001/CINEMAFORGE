@@ -108,7 +108,7 @@
       const local=p.slice(Math.max(0,start),Math.min(p.length,next));
       const localMotions=find(local,vocab.motions), localActions=find(local,vocab.actions);
       const localProps=find(local,vocab.props).filter(prop=>{
-        if(prop==="camera" && !/(hold|holding|carry|carrying|use|using|with)\\s+(a|the)?\\s*camera/.test(local)) return false;
+        if(prop==="camera" && !/(hold|holding|carry|carrying|use|using|with)\s+(a|the)?\s*camera/.test(local)) return false;
         if(prop==="vehicle" && s.type==="car") return false;
         return true;
       });
@@ -124,7 +124,7 @@
       });
       const associatedProps=propLinks.map(x=>x.prop);
       const style=/batman|superhero|caped vigilante|masked hero/.test(local)&&s.type==="person"?"caped_masked_hero":"normal";
-      const outfit=/yellow\\s+(?:short\\s+)?dress|(?:short\\s+)?yellow\\s+dress/.test(local)?"yellow_dress":/dress|gown/.test(local)?"dress":null;\n      return {type:s.type,term:s.term,motion:localMotions[0]||(!i?globalMotions[0]:null)||base.motions?.[i]||base.motion||"float",\n        actions:associatedActions,props:associatedProps,propLinks,style,outfit,descriptor:local.slice(0,120)};
+      const outfit=/yellow\s+(?:short\s+)?dress|(?:short\s+)?yellow\s+dress/.test(local)?"yellow_dress":/dress|gown/.test(local)?"dress":null;\n      return {type:s.type,term:s.term,motion:localMotions[0]||(!i?globalMotions[0]:null)||base.motions?.[i]||base.motion||"float",\n        actions:associatedActions,props:associatedProps,propLinks,style,outfit,descriptor:local.slice(0,120)};
     });
     const shapeMap={person:"person",car:"car",rocket:"rocket",robot:"cube",animal:"animal",orb:"orb",star:"star",triangle:"triangle"};
     const renderable=subjectPlans.filter(s=>shapeMap[s.type]);
