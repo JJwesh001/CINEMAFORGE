@@ -1,0 +1,20 @@
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+import assert from "node:assert/strict";
+const store=new Map(),els=new Map();
+function el(id){if(!els.has(id)){const x={value:"",textContent:"",children:[],listeners:{},append(v){this.children.push(v)},replaceChildren(){this.children=[]},addEventListener(k,f){this.listeners[k]=f},click(){this.listeners.click?.()}};els.set(id,x)}return els.get(id)}
+const document={getElementById:el,createElement:()=>({value:"",textContent:"",className:"",append(){},addEventListener(k,f){this.listeners??={};this.listeners[k]=f}})};
+const sandbox={document,window:{},localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},Date,JSON,String,Array,Blob,URL};
+const source=readFileSync(new URL("../continuity-library.js",import.meta.url),"utf8");
+vm.runInNewContext(source,sandbox);
+el("cfCharacterName").value="Lead";
+el("cfCharacterAppearance").value="Bald, dark-skinned man with a short goatee";
+el("cfCharacterWardrobe").value="Black jacket";
+el("cfSaveCharacter").listeners.click();
+assert.equal(sandbox.window.CFContinuity.list().length,1);
+el("cfCharacterSelect").value=sandbox.window.CFContinuity.list()[0].id;
+el("mainPrompt").value="A man walks through a dark valley.";
+el("cfApplyCharacter").listeners.click();
+assert.match(el("mainPrompt").value,/Bald, dark-skinned man/);
+assert.match(el("mainPrompt").value,/Black jacket/);
+console.log("Continuity library test passed: save, list and apply character notes.");
