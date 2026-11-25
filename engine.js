@@ -229,7 +229,9 @@
   async function generate(){
     if(state.running)return;
     const prompt=$("mainPrompt")?.value.trim()||"";if(!prompt){setStatus("Enter a video description first.");return;}
-    const duration=Number($("cfEngineDuration").value)||5,fps=24,total=Math.round(duration*fps);let spec=interpret(prompt);if(window.CFKnowledge)spec=window.CFKnowledge.analyze(prompt,spec);
+    const duration=Number($("cfEngineDuration").value)||5;
+    if(window.CF3D){state.running=true;$("cfGenerateBtn").disabled=true;try{await window.CF3D.generate(prompt,duration);}finally{state.running=false;$("cfGenerateBtn").disabled=false;}return;}
+    const fps=24,total=Math.round(duration*fps);let spec=interpret(prompt);if(window.CFKnowledge)spec=window.CFKnowledge.analyze(prompt,spec);
     state.running=true;$("cfGenerateBtn").disabled=true;$("cfDownloadBtn").style.pointerEvents="none";$("cfDownloadBtn").style.opacity=".55";
     setStatus("Building layered scene…");
     if(window.CFPromptBrain?.isReady()){
