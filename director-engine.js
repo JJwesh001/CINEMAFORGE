@@ -112,11 +112,44 @@
     plan.shots.forEach(shot => {
       const item = document.createElement("div"); item.className = "cf-shot";
       const title = document.createElement("strong"); title.textContent = "Shot " + shot.number + " • " + shot.duration + " sec";
-      const beat = document.createElement("p"); beat.textContent = shot.beat;
-      const camera = document.createElement("small"); camera.textContent = shot.camera + " · " + shot.action;
-      item.append(title, beat, camera); shots.append(item);
+      const beat = document.createElement("textarea");
+      beat.value = shot.beat;
+      beat.setAttribute("aria-label", "Shot " + shot.number + " description");
+      beat.style.minHeight = "68px";
+      beat.addEventListener("input", () => { shot.beat = beat.value; window.CFProductionPlan = plan; });
+      const controls = document.createElement("div"); controls.className = "grid2";
+      const duration = document.createElement("input");
+      duration.type = "number"; duration.min = "0.5"; duration.step = "0.5";
+      duration.value = shot.duration; duration.setAttribute("aria-label", "Shot duration in seconds");
+      duration.addEventListener("change", () => { shot.duration = Math.max(0.5, Number(duration.value) || 0.5); window.CFProductionPlan = plan; });
+      const camera = document.createElement("select");
+      ["Establishing shot","Wide shot","Medium action shot","Close-up","Tracking shot","Aerial shot","Orbit shot","Over-the-shoulder"].forEach(option => {
+        const entry = document.createElement("option"); entry.value = option; entry.textContent = option; camera.append(entry);
+      });
+      camera.value = shot.camera;
+      camera.addEventListener("change", () => { shot.camera = camera.value; window.CFProductionPlan = plan; });
+      controls.append(duration, camera);
+      item.append(title, beat, controls); shots.append(item);
     });
     grid.append(shots);
+    const actions = add("div", undefined, "actions");
+    const addShot = document.createElement("button");
+    addShot.type = "button"; addShot.textContent = "Add shot";
+    addShot.addEventListener("click", () => {
+      const next = plan.shots.length + 1;
+      plan.shots.push({id:"shot-"+next,number:next,duration:3,beat:"Describe the next story beat.",action:"As directed",camera:"Medium action shot",continuity:"Preserve established character and scene continuity."});
+      plan.production.shotCount = plan.shots.length;
+      window.CFProductionPlan = plan; render(plan);
+    });
+    const exportPlan = document.createElement("button");
+    exportPlan.type = "button"; exportPlan.textContent = "Export production plan";
+    exportPlan.addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(plan, null, 2)], {type:"application/json"});
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a"); link.href = url; link.download = "cinemaforge-production-plan.json"; link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    actions.append(addShot, exportPlan);
     if (plan.warnings.length) {
       const warnings = add("div", undefined, "cf-director-warnings");
       const wh = document.createElement("strong"); wh.textContent = "Director's notes"; warnings.append(wh);
