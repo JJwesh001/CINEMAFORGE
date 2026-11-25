@@ -165,9 +165,7 @@ def train_diffusion(args, loader, device, dtype, use_scaler):
         depth=args.depth, heads=args.heads, text_dim=args.text_dim, dropout=args.dropout,
     )
     denoiser = ForgeVideoDiffusionTransformer(config).to(device)
-    if args.activation_checkpointing:
-        for block in denoiser.blocks:
-            block._use_gradient_checkpointing = True
+    denoiser.activation_checkpointing = bool(args.activation_checkpointing)
     trainable = list(text_encoder.parameters()) + list(denoiser.parameters())
     optimizer = torch.optim.AdamW(trainable, lr=args.learning_rate, weight_decay=args.weight_decay)
     scaler = make_grad_scaler(device, use_scaler)
