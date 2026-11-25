@@ -256,6 +256,14 @@
     catch(err){$("cfBrainStatus").textContent="Could not load local AI: "+err.message;btn.disabled=false;}
   });
   $("cfGenerateBtn").addEventListener("click",generate);
-  const initial=interpret($("mainPrompt")?.value||"A silver orb floating in space");renderFrame(0,initial,$("projectName")?.value||"CINEMAFORGE");
+  // A generated clip is temporary: never restore the previous render after a page refresh.
+  // Saved projects remain in the project library; only the last generated output is cleared.
+  const downloadLink=$("cfDownloadBtn");
+  if(downloadLink){downloadLink.removeAttribute("href");downloadLink.href="#";downloadLink.download="";downloadLink.style.opacity=".55";downloadLink.style.pointerEvents="none";downloadLink.setAttribute("aria-disabled","true");}
+  state.chunks=[];state.lastUrl=null;
+  ctx.fillStyle="#050914";ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#9aa8bc";ctx.font="16px system-ui";ctx.textAlign="center";
+  ctx.fillText("Your next creation will appear here",W/2,H/2);
+  $("mainPrompt")?.addEventListener("input",()=>renderFrame(0,interpret($("mainPrompt").value),$("projectName").value||"CINEMAFORGE"));
   $("mainPrompt")?.addEventListener("input",()=>renderFrame(0,interpret($("mainPrompt").value),$("projectName").value||"CINEMAFORGE"));
 })();
