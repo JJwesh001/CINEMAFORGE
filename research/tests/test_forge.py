@@ -6,6 +6,7 @@ import torch
 from research.forge_components import ForgeByteTokenizer, ForgeTextEncoder, ForgeVideoAutoencoder
 from research.forge_dataset import validate_manifest
 from research.forge_video_model import ForgeVideoConfig, ForgeVideoDiffusionTransformer
+from research.forge_training import ExponentialMovingAverage, resolve_precision
 
 
 def test_video_autoencoder_preserves_shape_and_gradients():
@@ -84,3 +85,45 @@ def test_manifest_rejects_path_escape(tmp_path):
     manifest.write_text(json.dumps(row) + "\n", encoding="utf-8")
     with pytest.raises(ValueError, match="escapes data_root"):
         validate_manifest(manifest, tmp_path, "train")
+
+
+
+def test_transformer_activation_checkpointing_backward():
+    config = ForgeVideoConfig(
+        latent_channels=4, patch_size=2, hidden_size=48,
+        depth=2, heads=4, text_dim=32, dropout=0.0,
+    )
+    model = ForgeVideoDiffusionTransformer(config)
+    model.activation_checkpointing = True
+    model.train()
+    video = torch.randn(1, 4, 2, 8, 8, requires_grad=True)
+    text = torch.randn(1, 6, 32, requires_grad=True)
+    output = model(video, torch.tensor([10]), text)
+    output.mean().backward()
+    assert video.grad is not None
+    assert text.grad is not None
+
+
+def test_transformer_rejects_wrong_text_embedding_width():
+    model = ForgeVideoDiffusionTransformer(ForgeVideoConfig(
+        latent_channels=4, patch_size=2, hidden_size=48,
+        depth=1, heads=4, text_dim=32,
+    ))
+    with pytest.raises(ValueError, match="text embedding width"):
+        model(torch.randn(1, 4, 2, 8, 8), torch.tensor([3]), torch.randn(1, 4, 16))
+
+
+def test_ema_tracks_model_weights():
+    model = torch.nn.Linear(3, 2)
+    ema = ExponentialMovingAverage(model, decay=0.5)
+    with torch.no_grad():
+        model.weight.add_(2.0)
+    ema.update(model)
+    assert torch.allclose(ema.module.weight, model.weight - 1.0)
+
+
+def test_cpu_precision_resolves_to_fp32():
+    dtype, scaler, label = resolve_precision(torch.device("cpu"), "auto")
+    assert dtype == torch.float32
+    assert scaler is False
+    assert label == "fp32"
