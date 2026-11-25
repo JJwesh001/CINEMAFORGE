@@ -73,6 +73,17 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
   <div id="cfDirectorOutput"><div class="empty">Your continuity bible and shot list will appear here.</div></div>
 </section>
 
+<section class="panel" style="margin-top:18px" id="cfMiniMaxPanel">
+  <div class="scene-top"><h2 style="margin:0">AI video generator</h2><span class="pill">MINIMAX H3 • CLOUD AI</span></div>
+  <p class="note">Create a photorealistic video from the description in your main prompt. MiniMax H3 supports 4–15 second clips at 768P or 2K.</p>
+  <div class="grid2">
+    <div><label for="cfMiniMaxQuality">Output quality</label><select id="cfMiniMaxQuality"><option value="768P">768P</option><option value="2K">2K</option></select></div>
+    <div><label for="cfMiniMaxAudio">Audio</label><div style="display:flex;align-items:center;gap:9px;padding:11px 0"><input id="cfMiniMaxAudio" type="checkbox" checked style="width:auto"><span class="note">Generate video with audio</span></div></div>
+  </div>
+  <div class="actions"><button class="primary" id="cfMiniMaxGenerate">Generate AI video</button><a id="cfMiniMaxDownload" href="#" hidden style="display:inline-block;text-decoration:none;padding:11px 15px;border-radius:10px;background:#20293a;color:#f4f5f8">Download video</a></div>
+  <p id="cfMiniMaxStatus" class="note" role="status" aria-live="polite">Checking MiniMax configuration…</p>
+</section>
+
 <section class="panel" style="margin-top:18px">
   <h2>3D scene engine <span class="pill">THREE.JS • LOCAL RENDERER</span></h2>
   <p class="note">CINEMAFORGE's first 3D rendering path. It builds a perspective scene with depth, materials, lighting and shadows, then records the scene locally. It is not a trained text-to-video model.</p>
@@ -87,6 +98,7 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
 <script src="prompt-brain.js" defer></script>
 <script src="director-engine.js" defer></script>
 <script src="engine.js" defer></script>
+<script src="minimax-studio.js" defer></script>
 <script type="module" src="three-engine.js"></script>
 
 <section class="panel" style="margin-top:18px">
