@@ -211,9 +211,12 @@
   window.CFDirector = { compile, analyse, render, version: "1.0.0" };
   document.addEventListener("DOMContentLoaded", () => {
     $("cfAnalyseBtn")?.addEventListener("click", analyse);
-    $("mainPrompt")?.addEventListener("change", analyse);
-    $("mainPrompt")?.addEventListener("blur", () => {
-      if (clean($("mainPrompt").value)) analyse();
+    ["mainPrompt", "direction"].forEach(id => {
+      $(id)?.addEventListener("change", () => { if (clean($("mainPrompt")?.value)) analyse(); });
+      $(id)?.addEventListener("blur", () => { if (clean($("mainPrompt")?.value)) analyse(); });
     });
+    ["length", "ratio"].forEach(id => $(id)?.addEventListener("change", () => {
+      if (clean($("mainPrompt")?.value)) analyse();
+    }));
   });
 })();
