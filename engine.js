@@ -18,7 +18,7 @@
     const has = re => re.test(p);
     const palette = [["red", "#e34b4b"],["blue|cyan|turquoise", "#438de0"],["green|emerald", "#43b879"],["gold|golden|yellow", "#e8b84e"],["purple|violet", "#9865d5"],["white", "#f0eee7"],["black", "#242832"],["orange", "#ed8b3d"],["pink", "#e982ad"],["silver|grey|gray", "#c6d0dc"]];
     const color = palette.find(([k]) => has(new RegExp("\\b(?:"+k+")\\b")))?.[1] || "#c6d0dc";
-    const shapeRules = [[/person|people|man|woman|human|character|warrior|traveler|astronaut/, "person"],[/rocket|spaceship|space ship/, "rocket"],[/car|vehicle|sports car|taxi/, "car"],[/robot|android|cube|box|square/, "cube"],[/triangle|pyramid/, "triangle"],[/star/, "star"],[/orb|sphere|ball|planet/, "orb"]];
+    const shapeRules = [[/person|people|man|woman|girl|boy|child|human|character|warrior|traveler|astronaut/, "person"],[/rocket|spaceship|space ship/, "rocket"],[/car|vehicle|sports car|taxi/, "car"],[/robot|android|cube|box|square/, "cube"],[/triangle|pyramid/, "triangle"],[/star/, "star"],[/orb|sphere|ball|planet/, "orb"]];
     const shapes = [...new Set(shapeRules.filter(([re])=>re.test(p)).map(x=>x[1]))];
     if(/batman|superhero|caped vigilante|masked hero/.test(p) && !shapes.includes("person"))shapes.unshift("person");
     const shape = shapes[0] || "orb";
@@ -36,7 +36,7 @@
       [/sunset|dusk|evening|twilight|golden hour/, "sunset"],
       [/sunrise|daytime|daylight|sunny|bright|morning/, "day"],
       [/space|galaxy|planet|stars|cosmos|outer space/, "space"],
-      [/forest|woods|trees|jungle|woodland/, "forest"],
+      [/forest|woods|trees|jungle|woodland/, "forest"],[/park|garden|green space/, "park"],
       [/ocean|sea|underwater|water|beach|waves/, "ocean"],
       [/desert|sand|dunes|sahara/, "desert"],
       [/mountain|valley|cliff|canyon|cave/, "mountain"]
