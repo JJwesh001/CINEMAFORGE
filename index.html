@@ -57,36 +57,7 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
 <body>
 <header><div><div class="brand">CINEMA<span>FORGE</span></div><div class="tag">YOUR IDEAS. YOUR WORLDS. YOUR FILMS.</div></div><span class="pill">PRIVATE CREATIVE WORKSPACE</span></header>
 <main>
-<section class="hero"><h1>Build the story. Shape every scene.</h1><p>A personal filmmaking workspace for developing prompts, scenes and production notes.</p></section>
-<div class="layout">
-<section class="panel">
-<h2>New video project</h2>
-<label for="projectName">Project name</label><input id="projectName" placeholder="e.g. The Valley of Light">
-<label for="mainPrompt">Describe the video you want</label><textarea id="mainPrompt" placeholder="Describe the setting, characters, action, camera movement, lighting, mood and sound..."></textarea>
-<div class="grid2">
-<div><label for="ratio">Aspect ratio</label><select id="ratio"><option>16:9 Landscape</option><option>9:16 Portrait</option><option>1:1 Square</option><option>2.39:1 Cinematic</option></select></div>
-<div><label for="length">Target length</label><select id="length"><option>5 seconds</option><option>10 seconds</option><option>15 seconds</option><option>30 seconds</option><option>60 seconds</option><option>120 seconds</option></select></div>
-</div>
-<label for="direction">Extra direction</label><input id="direction" placeholder="Voiceover, visual style, character consistency, sound...">
-<div class="actions"><button class="primary" id="saveBtn">Save project</button><button id="copyBtn">Copy prompt</button><button id="clearBtn">Clear</button></div>
-<div class="status"><strong>Integrated production pipeline is available below.</strong><br>Describe the film, compile its production plan, choose the output format, render a 3D scene and optionally include generated ambience. This is original procedural rendering; learned photorealistic video generation is a separate training milestone.</div>
-</section>
-<aside class="panel">
-<h2>My projects</h2><p class="note">Projects are saved in this browser on this device. Use Export to keep a backup or move a project to another device.</p>
-<div id="projects"><div class="empty">No saved projects yet.</div></div>
-<div class="actions"><button id="exportAll">Export all projects</button><button id="importBtn">Import project</button><input id="importFile" type="file" accept="application/json" hidden></div>
-</aside>
-</div>
-
-<section class="panel" style="margin-top:18px" id="directorPanel">
-  <div class="scene-top"><h2 style="margin:0">Director's desk</h2><span class="pill">PROMPT → PRODUCTION PLAN</span></div>
-  <p class="note">Translate the brief into a continuity bible and shot sequence before rendering. The Director keeps characters, actions, props and scene details organised; it does not claim that unsupported visuals are already generated.</p>
-  <div class="actions"><button class="primary" id="cfAnalyseBtn">Analyse my brief</button></div>
-  <p class="note" id="cfDirectorStatus" role="status" aria-live="polite">Enter a prompt above, then analyse it to build your production plan.</p>
-  <div id="cfDirectorOutput"><div class="empty">Your continuity bible and shot list will appear here.</div></div>
-</section>
-
-
+<section class="hero"><h1>Build the story. Shape every scene.</h1><p>Your personal video-making workspace. Start with Motion Studio to create animated scenes, edit a sequence, add audio and export a video.</p><div class="actions"><a class="primary" href="#motionStudio" style="display:inline-block;text-decoration:none;padding:12px 18px;border-radius:9px">Open Motion Studio ↓</a></div></section>
 <section class="panel" style="margin-top:18px" id="motionStudio">
  <div class="scene-top"><div><div class="motion-kicker">CINEMAFORGE / CREATIVE WORKSPACE</div><h2 style="margin:4px 0 0">Motion Studio</h2></div><span class="pill">ANIMATED VIDEO EDITOR</span></div>
  <p class="note">Create animated promo videos, explainers, title sequences and cinematic image presentations. This editor renders actual moving graphics in your browser; it does not pretend to be a photorealistic AI video model.</p>
@@ -112,6 +83,37 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
   </div>
  </div>
 </section>
+
+<div class="layout">
+<section class="panel">
+<h2>New video project</h2>
+<label for="projectName">Project name</label><input id="projectName" placeholder="e.g. The Valley of Light">
+<label for="mainPrompt">Describe the video you want</label><textarea id="mainPrompt" placeholder="Describe the setting, characters, action, camera movement, lighting, mood and sound..."></textarea>
+<div class="grid2">
+<div><label for="ratio">Aspect ratio</label><select id="ratio"><option>16:9 Landscape</option><option>9:16 Portrait</option><option>1:1 Square</option><option>2.39:1 Cinematic</option></select></div>
+<div><label for="length">Target length</label><select id="length"><option>5 seconds</option><option>10 seconds</option><option>15 seconds</option><option>30 seconds</option><option>60 seconds</option><option>120 seconds</option></select></div>
+</div>
+<label for="direction">Extra direction</label><input id="direction" placeholder="Voiceover, visual style, character consistency, sound...">
+<div class="actions"><button class="primary" id="saveBtn">Save project</button><button id="copyBtn">Copy prompt</button><button id="clearBtn">Clear</button></div>
+<div class="status"><strong>Choose your workspace below.</strong><br>Motion Studio is the main editor for animated scenes, image motion, titles, audio and video export. The production planner and procedural 3D renderer are additional tools; AI-generated photorealistic video is not yet connected.</div>
+</section>
+<aside class="panel">
+<h2>My projects</h2><p class="note">Projects are saved in this browser on this device. Use Export to keep a backup or move a project to another device.</p>
+<div id="projects"><div class="empty">No saved projects yet.</div></div>
+<div class="actions"><button id="exportAll">Export all projects</button><button id="importBtn">Import project</button><input id="importFile" type="file" accept="application/json" hidden></div>
+</aside>
+</div>
+
+<section class="panel" style="margin-top:18px" id="directorPanel">
+  <div class="scene-top"><h2 style="margin:0">Director's desk</h2><span class="pill">PROMPT → PRODUCTION PLAN</span></div>
+  <p class="note">Translate the brief into a continuity bible and shot sequence before rendering. The Director keeps characters, actions, props and scene details organised; it does not claim that unsupported visuals are already generated.</p>
+  <div class="actions"><button class="primary" id="cfAnalyseBtn">Analyse my brief</button></div>
+  <p class="note" id="cfDirectorStatus" role="status" aria-live="polite">Enter a prompt above, then analyse it to build your production plan.</p>
+  <div id="cfDirectorOutput"><div class="empty">Your continuity bible and shot list will appear here.</div></div>
+</section>
+
+
+
 
 <section class="panel" style="margin-top:18px">
   <h2>CINEMAFORGE native studio <span class="pill">NO API KEY • LOCAL 3D RENDERING</span></h2>
