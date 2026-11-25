@@ -18,7 +18,7 @@ const ctx = new Proxy({}, { get(target, key) {
   if (key === "measureText") return () => ({ width: 12 });
   if (key === "createLinearGradient" || key === "createRadialGradient") return () => gradient;
   if (key === "fillRect" || key === "beginPath" || key === "arc" || key === "fill" || key === "stroke" || key === "moveTo" || key === "lineTo" || key === "bezierCurveTo" || key === "save" || key === "restore" || key === "roundRect") return () => { drawCalls++; };
-  return target[key];
+  return target[key] ?? (() => { drawCalls++; });
 }, set(target, key, value) { target[key] = value; return true; } });
 const canvas = { width: 0, height: 0, getContext: () => ctx };
 const callbacks = [];
