@@ -119,7 +119,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.m
       say("Building 3D park scene • preparing materials, depth and lighting…");
       const spec=window.CFKnowledge?.analyze(prompt,{})||{};
       if(spec.scene!=="park"&&!/park|garden|playground/i.test(prompt)) say("3D scene renderer ready • this first character rig is currently specialized for the park-reading test.");
-      const seconds=Math.max(5,Math.min(15,Number(duration)||5)),fps=24,total=seconds*fps;
+      const seconds=Math.max(1,Number(duration)||5),fps=24,total=Math.ceil(seconds*fps);
       const capture=renderer.domElement.captureStream(fps);chunks=[];
       const mime=MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm";
       recorder=new MediaRecorder(capture,{mimeType:mime,videoBitsPerSecond:6500000});
