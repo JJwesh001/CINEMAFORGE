@@ -144,6 +144,8 @@ class ForgeVideoDiffusionTransformer(nn.Module):
             stride=(1, c.patch_size, c.patch_size),
         )
         self.text_projection = nn.Linear(c.text_dim, c.hidden_size)
+        self.temporal_position = nn.Parameter(torch.randn(1, c.hidden_size, 64) * 0.01)
+        self.spatial_position = nn.Parameter(torch.randn(1, c.hidden_size, 32, 32) * 0.01)
         self.time_mlp = nn.Sequential(
             nn.Linear(c.hidden_size, c.hidden_size * 4),
             nn.SiLU(),
@@ -184,6 +186,17 @@ class ForgeVideoDiffusionTransformer(nn.Module):
         tokens = tokens.permute(0, 2, 3, 4, 1).reshape(
             batch, patched_frames * patches_per_frame, self.config.hidden_size
         )
+        # Explicit space/time coordinates prevent permutation-equivariant ambiguity.
+        temporal_pos = torch.nn.functional.interpolate(
+            self.temporal_position, size=patched_frames, mode="linear", align_corners=False
+        ).transpose(1, 2).unsqueeze(2)
+        spatial_pos = torch.nn.functional.interpolate(
+            self.spatial_position, size=(grid_h, grid_w), mode="bilinear", align_corners=False
+        ).flatten(2).transpose(1, 2).unsqueeze(1)
+        position = (temporal_pos + spatial_pos).reshape(
+            1, patched_frames * patches_per_frame, self.config.hidden_size
+        )
+        tokens = tokens + position
 
         text = self.text_projection(text_embeddings)
         time_condition = self.time_mlp(
