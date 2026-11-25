@@ -44,19 +44,19 @@
       throw:["throw","throwing","toss"], catch:["catch","catching"],
       kiss:["kiss","kissing"], hug:["hug","hugging","embrace"],
       build:["build","building","construct"], repair:["repair","fix","fixing"],
-      point:["point","pointing"], listen:["listen","listening"]
+      point:["point","pointing"], listen:["listen","listening"], read:["read","reading"]
     },
     props: {
       sandwich:["sandwich"], food:["food","meal","pizza","burger","apple","bread","fruit"],
       sword:["sword","blade"], bag:["bag","backpack","briefcase","purse"],
       phone:["phone","mobile","smartphone"], camera:["camera"], bicycle:["bicycle","bike"],
-      book:["book","notebook"], cup:["cup","mug","glass","bottle"], umbrella:["umbrella"],
+      book:["book","notebook"], dress:["dress","short dress","gown"], cup:["cup","mug","glass","bottle"], umbrella:["umbrella"],
       ball:["ball"], keys:["keys"], laptop:["laptop","computer"], suitcase:["suitcase"],
       hat:["hat","helmet","cap"], shield:["shield"], rope:["rope"], tool:["tool","hammer"],
       flower:["flower","rose"], gift:["gift","present"], vehicle:["car","truck","motorcycle"]
     },
     scenes: {
-      city:["city","downtown","urban","street","skyscraper","metropolis","tokyo","new york","london","paris","dubai","sharjah","nairobi"],
+      city:["city","downtown","urban","street","skyscraper","metropolis","tokyo","new york","london","paris","dubai","sharjah","nairobi"], park:["park","garden","public garden","green space"],
       forest:["forest","woods","jungle","woodland","trees"], ocean:["ocean","sea","underwater","beach","waves"],
       desert:["desert","sand dunes","sahara"], mountain:["mountain","valley","cliff","canyon","cave"],
       space:["space","galaxy","cosmos","outer space","moon","mars"],
@@ -92,7 +92,7 @@
   const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
   const has = (p, phrase) => new RegExp("(^|\\b)"+escapeRe(phrase.toLowerCase())+"(\\b|$)").test(p);
   const find = (p, group) => Object.entries(group).filter(([,terms])=>terms.some(term=>has(p,term))).map(([key])=>key);
-  const clean = s => String(s||"").toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9\\s-]/g," ").replace(/\\s+/g," ").trim();
+  const clean = s => String(s||"").toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9\s-]/g," ").replace(/\s+/g," ").trim();
   const firstMention = (p, terms) => terms.filter(t=>has(p,t)).sort((a,b)=>p.indexOf(a)-p.indexOf(b))[0] || null;
   const subjectTerms = Object.entries(vocab.subjects).flatMap(([type,terms])=>terms.map(term=>({type,term}))).sort((a,b)=>b.term.length-a.term.length);
   function analyze(prompt, base={}) {
