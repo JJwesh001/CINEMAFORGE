@@ -51,7 +51,7 @@
         events:{type:"array",items:{type:"object",properties:{
           time:{type:"number",minimum:0,maximum:60},
           description:{type:"string"},
-          subjectIndex:{type:"integer",minimum:0,maximum:5},
+          subjectIndex:{type:"integer",minimum:0},
           motion:{type:"string",enum:["walk","fly","fall","bounce","spin","rush","float"]}
         },required:["time","description","subjectIndex","motion"]}}
       },
@@ -73,7 +73,7 @@
     const allowedMotion=["walk","fly","fall","bounce","spin","rush","float"];
     const allowedShape=["person","car","rocket","cube","triangle","star","orb"];
     const allowedColor=["#e34b4b","#438de0","#43b879","#e8b84e","#9865d5","#f0eee7","#242832","#ed8b3d","#e982ad","#c6d0dc"];
-    const subjects=Array.isArray(result.subjects)?result.subjects.slice(0,4).filter(x=>allowedShape.includes(x.type)).map(x=>({
+    const subjects=Array.isArray(result.subjects)?result.subjects.filter(x=>allowedShape.includes(x.type)).map(x=>({
       type:x.type, motion:allowedMotion.includes(x.motion)?x.motion:"float",
       style:x.style==="caped_masked_hero"?"caped_masked_hero":"normal",
       actions:Array.isArray(x.actions)?x.actions.filter(a=>["eat","hold","carry","look","talk","wave"].includes(a)).slice(0,3):[],
@@ -92,10 +92,10 @@
       if(/sandwich/.test(promptLower))subjects[0].props=[...new Set([...(subjects[0].props||[]),"sandwich"])];
     }
     if(subjects.length && /fly|flying|soar|glide/.test(promptLower) && /batman|superhero|caped vigilante|masked hero/.test(promptLower))subjects[0].motion="fly";
-    const events=Array.isArray(result.events)?result.events.slice(0,8).map(e=>({
+    const events=Array.isArray(result.events)?result.events.map(e=>({
       time:Math.max(0,Math.min(60,Number(e.time)||0)),
       description:String(e.description||"").slice(0,120),
-      subjectIndex:Math.max(0,Math.min(3,Number(e.subjectIndex)||0)),
+      subjectIndex:Math.max(0,Number(e.subjectIndex)||0),
       motion:allowedMotion.includes(e.motion)?e.motion:"float"
     })).sort((a,b)=>a.time-b.time):[];
     const safe={
