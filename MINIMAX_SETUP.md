@@ -41,3 +41,5 @@ The API endpoint rejects generation unless `MINIMAX_GENERATION_ENABLED` is exact
 - `GET /api/generate?task_id=...`: checks the status of an existing task.
 
 The MiniMax key is read only from the Cloudflare Pages Function environment and is never sent to the browser.
+
+<!-- Preview-only redeploy trigger: push this commit to refresh the Cloudflare Preview runtime bindings. -->
