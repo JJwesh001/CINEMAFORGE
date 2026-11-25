@@ -57,7 +57,7 @@
     },
     scenes: {
       city:["city","downtown","urban","street","skyscraper","metropolis","tokyo","new york","london","paris","dubai","sharjah","nairobi"], park:["park","garden","public garden","green space"],
-      forest:["forest","woods","jungle","woodland","trees"], ocean:["ocean","sea","underwater","beach","waves"],
+      forest:["forest","woods","jungle","woodland","trees"], park:["park","garden","playground"], ocean:["ocean","sea","underwater","beach","waves"],
       desert:["desert","sand dunes","sahara"], mountain:["mountain","valley","cliff","canyon","cave"],
       space:["space","galaxy","cosmos","outer space","moon","mars"],
       sunset:["sunset","dusk","evening","twilight","golden hour"], day:["sunrise","daytime","daylight","sunny","morning"],
@@ -124,7 +124,9 @@
       });
       const associatedProps=propLinks.map(x=>x.prop);
       const style=/batman|superhero|caped vigilante|masked hero/.test(local)&&s.type==="person"?"caped_masked_hero":"normal";
-      const outfit=/yellow\s+(?:short\s+)?dress|(?:short\s+)?yellow\s+dress/.test(local)?"yellow_dress":/dress|gown/.test(local)?"dress":null;\n      return {type:s.type,term:s.term,motion:localMotions[0]||(!i?globalMotions[0]:null)||base.motions?.[i]||base.motion||"float",\n        actions:associatedActions,props:associatedProps,propLinks,style,outfit,descriptor:local.slice(0,120)};
+      const outfit=/yellow\s+(?:short\s+)?dress|(?:short\s+)?yellow\s+dress/.test(local)?"yellow_dress":/dress|gown/.test(local)?"dress":null;
+      return {type:s.type,term:s.term,motion:localMotions[0]||(!i?globalMotions[0]:null)||base.motions?.[i]||base.motion||"float",
+        actions:associatedActions,props:associatedProps,propLinks,style,outfit,descriptor:local.slice(0,120)};
     });
     const shapeMap={person:"person",car:"car",rocket:"rocket",robot:"cube",animal:"animal",orb:"orb",star:"star",triangle:"triangle"};
     const renderable=subjectPlans.filter(s=>shapeMap[s.type]);
@@ -143,7 +145,8 @@
       ...base,
       shapes:renderable.length?renderable.map(s=>shapeMap[s.type]):(base.shapes||["orb"]),
       motions:renderable.length?renderable.map(s=>s.motion):(base.motions||[base.motion||"float"]),
-      styles:renderable.map(s=>s.style),\n      outfits:renderable.map(s=>s.outfit),
+      styles:renderable.map(s=>s.style),
+      outfits:renderable.map(s=>s.outfit),
       actions:renderable.map(s=>s.actions),
       props:renderable.map(s=>s.props),
       colors:renderable.map((s,i)=>colors[i]||base.colors?.[i]||base.color||"#c6d0dc"),
