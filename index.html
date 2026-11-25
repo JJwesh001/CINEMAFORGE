@@ -26,6 +26,18 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
 .project{padding:12px;border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#111827}.project strong{display:block}.project small{color:var(--muted)}
 .empty{color:var(--muted);font-size:13px;padding:12px 0}.footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
 .pill{display:inline-block;border:1px solid #6c5936;color:#f8d48e;border-radius:999px;padding:3px 9px;font-size:11px}
+.cf-director-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cf-director-card{background:#101827;border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.cf-director-card h3{color:var(--gold);margin-bottom:10px}
+.cf-director-card p{font-size:13px;color:#c4cede;margin:7px 0;overflow-wrap:anywhere}
+.cf-shot{padding:10px 0;border-top:1px solid #303b50}
+.cf-shot:first-of-type{border-top:0}
+.cf-shot strong{font-size:13px;color:#f3d08e}
+.cf-shot small{color:var(--muted);font-size:11px}
+.cf-director-warnings{margin-top:12px;padding:12px;border:1px solid #795e31;border-radius:10px;background:#302718;color:#f5d99e;font-size:12px}
+.cf-director-warnings p{margin:5px 0}
+.cf-director-ok{color:var(--green);font-size:12px}
+@media(max-width:800px){.cf-director-grid{grid-template-columns:1fr}}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}header{align-items:flex-start}}
 </style>
 </head>
@@ -53,6 +65,14 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
 </aside>
 </div>
 
+<section class="panel" style="margin-top:18px" id="directorPanel">
+  <div class="scene-top"><h2 style="margin:0">Director's desk</h2><span class="pill">PROMPT → PRODUCTION PLAN</span></div>
+  <p class="note">Translate the brief into a continuity bible and shot sequence before rendering. The Director keeps characters, actions, props and scene details organised; it does not claim that unsupported visuals are already generated.</p>
+  <div class="actions"><button class="primary" id="cfAnalyseBtn">Analyse my brief</button></div>
+  <p class="note" id="cfDirectorStatus" role="status" aria-live="polite">Enter a prompt above, then analyse it to build your production plan.</p>
+  <div id="cfDirectorOutput"><div class="empty">Your continuity bible and shot list will appear here.</div></div>
+</section>
+
 <section class="panel" style="margin-top:18px">
   <h2>3D scene engine <span class="pill">THREE.JS • LOCAL RENDERER</span></h2>
   <p class="note">CINEMAFORGE's first 3D rendering path. It builds a perspective scene with depth, materials, lighting and shadows, then records the scene locally. It is not a trained text-to-video model.</p>
@@ -65,6 +85,7 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
 </section>
 <script src="knowledge-base.js" defer></script>
 <script src="prompt-brain.js" defer></script>
+<script src="director-engine.js" defer></script>
 <script src="engine.js" defer></script>
 <script type="module" src="three-engine.js"></script>
 
