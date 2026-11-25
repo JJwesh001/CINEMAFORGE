@@ -109,6 +109,7 @@
       const localMotions=find(local,vocab.motions), localActions=find(local,vocab.actions);
       const localProps=find(local,vocab.props).filter(prop=>{
         if(prop==="camera" && !/(hold|holding|carry|carrying|use|using|with)\\s+(a|the)?\\s*camera/.test(local)) return false;
+        if(prop==="vehicle" && s.type==="car") return false;
         return true;
       });
       const associatedActions=localActions.length?localActions:(!i?globalActions:[]);
@@ -134,6 +135,10 @@
       s.actions.forEach(action=>relations.push({subject:index,verb:action,object:null}));
       (s.propLinks||s.props.map(prop=>({prop,verb:s.actions[0]||"associated_with"}))).forEach(link=>relations.push({subject:index,verb:link.verb,object:link.prop}));
       if(s.motion)relations.push({subject:index,verb:"moves_as",object:s.motion});
+      const next=subjectPlans[index+1];
+      if(next && s.actions.includes("look") && /look(?:ing)?\\s+at/.test(p.slice(s.index,next.index))){
+        relations.push({subject:index,verb:"look_at",object:{subject:index+1,type:next.type}});
+      }
     });
     const out={
       ...base,
