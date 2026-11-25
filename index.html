@@ -56,7 +56,7 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
 </div>
 <label for="direction">Extra direction</label><input id="direction" placeholder="Voiceover, visual style, character consistency, sound...">
 <div class="actions"><button class="primary" id="saveBtn">Save project</button><button id="copyBtn">Copy prompt</button><button id="clearBtn">Clear</button></div>
-<div class="status"><strong>The new 3D scene renderer is available below.</strong><br>Use the 3D scene engine below to render locally in your browser. The production pipeline compiles prompts into scene plans and renders locally. Character realism and learned video synthesis remain active development areas.</div>
+<div class="status"><strong>The new 3D scene renderer is available below.</strong><br>Use the Production renderer below to render locally in your browser. The production pipeline compiles prompts into scene plans and renders locally. Character realism and learned video synthesis remain active development areas.</div>
 </section>
 <aside class="panel">
 <h2>My projects</h2><p class="note">Projects are saved in this browser on this device. Use Export to keep a backup or move a project to another device.</p>
@@ -74,19 +74,19 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
 </section>
 
 <section class="panel" style="margin-top:18px">
-  <h2>3D scene engine <span class="pill">THREE.JS • LOCAL RENDERER</span></h2>
+  <h2>3D scene engine <span class="pill">THREE.JS • LOCAL PRODUCTION RENDERER</span></h2>
   <p class="note">CINEMAFORGE production pipeline: interpret the brief, compile subjects and actions into a shot plan, build a 3D world, animate and record locally. Learned photorealistic video generation requires a separately trained model.</p>
   <div class="grid2"><div><label for="cfEngineDuration">Clip duration</label><select id="cfEngineDuration"><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option><option value="120">120 seconds</option></select></div><div><label>Preview</label><div class="note">16:9 • 640 × 360 • 24 fps</div></div></div>
   <div class="actions"><button id="cfLoadBrainBtn">Load free local AI prompt brain</button><span class="note">Optional first download: approximately 1 GB. Runs on your device; requires WebGPU.</span></div>
   <p id="cfBrainStatus" class="note" role="status" aria-live="polite">Basic prompt interpretation works without downloading anything. Load the optional local AI model for deeper prompt analysis.</p>
   <canvas id="cf3dCanvas" width="960" height="540" style="display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#050914;border:1px solid var(--line);border-radius:12px;margin-top:12px"></canvas><canvas id="cfRenderCanvas" width="640" height="360" style="display:none"></canvas>
-  <div class="actions"><button class="primary" id="cfGenerateBtn">Generate video</button><a id="cfDownloadBtn" href="#" style="display:inline-block;text-decoration:none;padding:11px 15px;border-radius:10px;background:#20293a;color:#f4f5f8;opacity:.55;pointer-events:none" aria-disabled="true">Download video</a></div>
+  <div class="actions"><label style="display:flex;align-items:center;gap:8px;margin:0;font-weight:500"><input id="cfAmbientAudio" type="checkbox" checked style="width:auto"> Include generated ambient sound</label></div>\n  <div class="actions"><button class="primary" id="cfGenerateBtn">Generate video</button><a id="cfDownloadBtn" href="#" style="display:inline-block;text-decoration:none;padding:11px 15px;border-radius:10px;background:#20293a;color:#f4f5f8;opacity:.55;pointer-events:none" aria-disabled="true">Download video</a></div>
   <p id="cfEngineStatus" class="note" role="status" aria-live="polite">Ready. Describe a scene above, then generate a short clip.</p>
 </section>
 <script src="knowledge-base.js" defer></script>
 <script src="prompt-brain.js" defer></script>
 <script src="director-engine.js" defer></script>
-<script src="production-core.js" defer></script>
+<script src="production-core.js" defer></script>\n<script src="audio-engine.js" defer></script>
 <script src="engine.js" defer></script>
 <script type="module" src="three-engine.js"></script>
 
