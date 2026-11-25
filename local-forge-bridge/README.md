@@ -6,7 +6,9 @@ A no-subscription, no-credit, self-hosted execution path for AI video generation
 
 - Connects the CINEMAFORGE web application to a ComfyUI process running on the same computer.
 - Uses Python's standard library only; the bridge has no pip dependencies.
-- Submits ComfyUI API-format workflows, checks job history, checks readiness and retrieves generated output.
+- Submits ComfyUI API-format workflows, automatically inserts the user prompt into detected positive text-encoder nodes, checks job history and retrieves generated output.
+- Preserves negative prompt fields and the original loaded workflow.
+- Restricts browser access to the official CINEMAFORGE preview and production origins by default; extra origins can be set with FORGE_ALLOWED_ORIGINS.
 - Does not call paid APIs, cloud inference services or quota-limited demos.
 
 ## The honest cost boundary
@@ -50,9 +52,9 @@ Official projects:
 ## Security
 
 - The bridge binds only to 127.0.0.1 and must not be exposed publicly.
-- CORS is open for local development convenience; production integration should restrict it to the exact CINEMAFORGE origin.
+- Browser origins are allow-listed by default to the CINEMAFORGE preview and production domains. Set FORGE_ALLOWED_ORIGINS only to exact origins you control; do not use a wildcard.
 - Do not submit private media to third-party hosted endpoints in this self-hosted setup.
 
 ## Current integration status
 
-This is the local execution adapter, not yet a complete browser-side generation workflow. It does not download models, select a workflow automatically or provide GPU compute. The web app still needs its workflow-selection and job-polling UI connected to this bridge. A healthy bridge proves connectivity, not that a video model is installed or ready.
+The browser UI can load an API-format workflow, map the user prompt into positive text-encoder nodes, submit the job, poll for output and retrieve the generated file. Users still need to install ComfyUI, model weights and a compatible video workflow locally. A healthy bridge proves connectivity, not that a video model is installed or ready.
