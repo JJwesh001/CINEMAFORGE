@@ -7,7 +7,7 @@ on:
       - "engine.js"
       - "three-engine.js"
       - "knowledge-base.js"
-      - "production-core.js"
+      - "production-core.js"\n      - "audio-engine.js"
       - "index.html"
       - ".github/workflows/test-3d-engine.yml"
   workflow_dispatch:
@@ -27,5 +27,5 @@ jobs:
         run: |
           node --check engine.js
           node --check knowledge-base.js
-          node --check production-core.js
+          node --check production-core.js\n          node --check audio-engine.js
           node --input-type=module --check < three-engine.js
