@@ -39,7 +39,10 @@ def inspect_video(path: str) -> dict:
 
 
 def build_report(manifest: str, data_root: str) -> dict:
-    records = validate_manifest(manifest, data_root, split=None)
+    root_path = Path(data_root).resolve()
+    if not root_path.is_dir():
+        raise FileNotFoundError(f"Data root does not exist or is not a directory: {root_path}")
+    records = validate_manifest(manifest, root_path, split=None)
     clips = [inspect_video(row["_resolved_video"]) for row in records]
     split_counts = Counter(row["split"] for row in records)
     usable = sum(1 for clip in clips if clip.get("usable"))
