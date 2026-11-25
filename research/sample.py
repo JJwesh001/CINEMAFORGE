@@ -41,7 +41,14 @@ def sample(checkpoint_path, prompt, output_path, frames=8, height=64, width=64, 
             if checkpoint.get("ema") else model_states.get("denoiser")
         )
         model_config = extra.get("config")
-        text_cfg = {"max_length": extra.get("args", {}).get("text_length", 160)}
+        training_args = extra.get("args", {})
+        text_cfg = {
+            "max_length": training_args.get("text_length", 160),
+            "width": training_args.get("text_width", 256),
+            "layers": training_args.get("text_layers", 4),
+            "heads": training_args.get("text_heads", 4),
+        }
+        ae_channels = training_args.get("ae_channels", 32)
         train_steps = int(extra.get("noise_steps", 1000))
     else:
         autoencoder_state = checkpoint.get("autoencoder")
@@ -49,15 +56,19 @@ def sample(checkpoint_path, prompt, output_path, frames=8, height=64, width=64, 
         denoiser_state = checkpoint.get("denoiser")
         model_config = checkpoint.get("model_config")
         text_cfg = checkpoint.get("tokenizer", {})
+        ae_channels = 32
         train_steps = int(checkpoint.get("noise_steps", 1000))
     if not all((autoencoder_state, text_state, denoiser_state, model_config)):
         raise ValueError("Checkpoint is incomplete: missing encoder, text model or denoiser weights.")
 
-    autoencoder = ForgeVideoAutoencoder().to(device)
+    autoencoder = ForgeVideoAutoencoder(base_channels=int(ae_channels)).to(device)
     autoencoder.load_state_dict(autoencoder_state)
     text_encoder = ForgeTextEncoder(
         output_dim=model_config["text_dim"],
         max_length=int(text_cfg.get("max_length", 160)),
+        width=int(text_cfg.get("width", 256)),
+        layers=int(text_cfg.get("layers", 4)),
+        heads=int(text_cfg.get("heads", 4)),
     ).to(device)
     text_encoder.load_state_dict(text_state)
     config = ForgeVideoConfig(**model_config)
