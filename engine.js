@@ -12,21 +12,47 @@
   const state = { running:false, chunks:[], recorder:null, lastUrl:null };
   const words = s => (s || "").toLowerCase();
   const pick = (p, list, fallback) => list.find(([re]) => re.test(p))?.[1] || fallback;
+  // Prompt understanding: normalize language, identify scene intent and combine independent details.
   function interpret(prompt) {
-    const p = words(prompt);
-    const palette = [["red", "#e34b4b"],["blue", "#438de0"],["green", "#43b879"],["gold|golden", "#e8b84e"],["purple", "#9865d5"],["white", "#f0eee7"],["black", "#242832"],["orange", "#ed8b3d"],["pink", "#e982ad"],["silver", "#c6d0dc"]];
-    const color = palette.find(([k]) => new RegExp("\\b(?:"+k+")\\b").test(p))?.[1] || "#c6d0dc";
-    const shape = pick(p, [[/rocket|spaceship|ship/, "rocket"],[/car|vehicle/, "car"],[/cube|box|square|robot/, "cube"],[/triangle|pyramid/, "triangle"],[/star/, "star"]], "orb");
-    const motion = pick(p, [[/run|running|walk|walking/, "walk"],[/fly|flying|soar/, "fly"],[/fall|falling|drop/, "fall"],[/bounce|jump|leap/, "bounce"],[/spin|rotate|turn/, "spin"],[/rush|speed|fast/, "rush"]], "float");
-    const scene = pick(p, [[/sunset|dusk|evening|twilight/, "sunset"],[/day|sunny|bright|morning/, "day"],[/space|galaxy|planet|stars|cosmos/, "space"],[/forest|woods|trees|jungle/, "forest"],[/ocean|sea|underwater|water|beach/, "ocean"],[/desert|sand|dunes/, "desert"],[/mountain|valley|cliff/, "mountain"],[/city|street|buildings|urban/, "city"]], "night");
-    const colors = palette.filter(([k]) => new RegExp("\\b(?:"+k+")\\b").test(p)).map(x=>x[1]);
-    const shapes = [...new Set([
-      [/rocket|spaceship|ship/, "rocket"],[/car|vehicle/, "car"],[/cube|box|square|robot/, "cube"],[/triangle|pyramid/, "triangle"],[/star/, "star"],[/orb|sphere|ball|planet/, "orb"]
-    ].filter(([re])=>re.test(p)).map(x=>x[1]))];
-    const count = /\b(two|2|couple|pair)\b/.test(p) ? 2 : /\b(three|3|several|multiple|many|group)\b/.test(p) ? 3 : /\b(people|characters|objects|ships|cars|orbs)\b/.test(p) ? 2 : 1;
-    const camera = pick(p, [[/shake|handheld/, "shake"],[/pan left|move left|camera left/, "left"],[/pan right|move right|camera right/, "right"],[/zoom out|pull back|wide shot/, "out"],[/zoom|close.?up|push in|dolly in/, "in"]], "steady");
-    const weather = pick(p, [[/rain|rainy|storm|thunder/, "rain"],[/snow|snowy|blizzard/, "snow"],[/fog|mist|smoke|haze/, "fog"]], "clear");
-    return { color, colors, shape, shapes, motion, scene, count, camera, weather, title: "" };
+    const p = words(prompt).replace(/[’']/g, "").replace(/[^a-z0-9\s-]/g, " ").replace(/\s+/g, " ").trim();
+    const has = re => re.test(p);
+    const palette = [["red", "#e34b4b"],["blue|cyan|turquoise", "#438de0"],["green|emerald", "#43b879"],["gold|golden|yellow", "#e8b84e"],["purple|violet", "#9865d5"],["white", "#f0eee7"],["black", "#242832"],["orange", "#ed8b3d"],["pink", "#e982ad"],["silver|grey|gray", "#c6d0dc"]];
+    const color = palette.find(([k]) => has(new RegExp("\\b(?:"+k+")\\b")))?.[1] || "#c6d0dc";
+    const shapeRules = [[/person|people|man|woman|human|character|warrior|traveler|astronaut/, "person"],[/rocket|spaceship|space ship/, "rocket"],[/car|vehicle|sports car|taxi/, "car"],[/robot|android|cube|box|square/, "cube"],[/triangle|pyramid/, "triangle"],[/star/, "star"],[/orb|sphere|ball|planet/, "orb"]];
+    const shapes = [...new Set(shapeRules.filter(([re])=>re.test(p)).map(x=>x[1]))];
+    const shape = shapes[0] || "orb";
+    const motion = pick(p, [
+      [/sprint|running|run|walk|walking|stroll|march/, "walk"],
+      [/fly|flying|soar|glide|hover|take off/, "fly"],
+      [/fall|falling|drop|plunge/, "fall"],
+      [/bounce|jump|leap/, "bounce"],
+      [/spin|rotate|turn around|twirl/, "spin"],
+      [/rush|speed|fast|drive|race|chase/, "rush"],
+      [/float|floating|drift|slowly move/, "float"]
+    ], "float");
+    const scene = pick(p, [
+      [/cyberpunk|futuristic city|city skyline|skyscraper|city|downtown|urban|street|buildings|metropolis/, "city"],
+      [/sunset|dusk|evening|twilight|golden hour/, "sunset"],
+      [/sunrise|daytime|daylight|sunny|bright|morning/, "day"],
+      [/space|galaxy|planet|stars|cosmos|outer space/, "space"],
+      [/forest|woods|trees|jungle|woodland/, "forest"],
+      [/ocean|sea|underwater|water|beach|waves/, "ocean"],
+      [/desert|sand|dunes|sahara/, "desert"],
+      [/mountain|valley|cliff|canyon|cave/, "mountain"]
+    ], "night");
+    const colors = palette.filter(([k]) => has(new RegExp("\\b(?:"+k+")\\b"))).map(x=>x[1]);
+    const count = /\b(two|2|couple|pair)\b/.test(p) ? 2 : /\b(three|3|several|multiple|many|group|crowd)\b/.test(p) ? 3 : /\b(people|characters|objects|ships|cars|orbs)\b/.test(p) ? 2 : 1;
+    const camera = pick(p, [
+      [/handheld|shaky camera|camera shake/, "shake"],
+      [/pan left|move left|camera left|tracking left/, "left"],
+      [/pan right|move right|camera right|tracking right/, "right"],
+      [/zoom out|pull back|wide shot|establishing shot/, "out"],
+      [/zoom in|close.?up|push in|dolly in|portrait shot/, "in"]
+    ], "steady");
+    const weather = pick(p, [[/rain|rainy|storm|thunder|downpour/, "rain"],[/snow|snowy|blizzard/, "snow"],[/fog|mist|smoke|haze/, "fog"]], "clear");
+    const lighting = pick(p, [[/neon|cyberpunk|glowing lights/, "neon"],[/dramatic|moody|cinematic|dark lighting/, "dramatic"],[/bright|sunlit|daylight/, "bright"],[/moonlight|moonlit/, "moonlight"]], "natural");
+    const atmosphere = pick(p, [[/scary|horror|eerie|haunting|sinister/, "eerie"],[/peaceful|calm|serene|dreamy/, "calm"],[/epic|heroic|grand/, "epic"]], "neutral");
+    return { color, colors, shape, shapes, motion, scene, count, camera, weather, lighting, atmosphere, title: "" };
   }
   function gradient(top,bottom){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,top);g.addColorStop(1,bottom);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}
   function hill(points, fill){ctx.fillStyle=fill;ctx.beginPath();ctx.moveTo(0,H);points.forEach(([x,y])=>ctx.lineTo(x,y));ctx.lineTo(W,H);ctx.closePath();ctx.fill();}
@@ -44,12 +70,28 @@
     if(scene==="forest"){for(let i=0;i<13;i++){const x=i*57-8,h=90+(i*37)%100;ctx.fillStyle=i%2?"#102c24":"#0a211d";ctx.beginPath();ctx.moveTo(x,H*.82);ctx.lineTo(x-34,H*.82-h);ctx.lineTo(x+34,H*.82-h);ctx.closePath();ctx.fill();ctx.fillRect(x-4,H*.78,8,H*.22);}}
     if(scene==="ocean"){ctx.fillStyle="#9bd9df22";ctx.fillRect(0,H*.62,W,H*.38);for(let i=0;i<8;i++){let y=H*.68+i*17;ctx.strokeStyle="#a8e7ed44";ctx.lineWidth=2;ctx.beginPath();for(let x=0;x<=W;x+=16){let yy=y+Math.sin(x*.025+t*1.8+i)*4;x?ctx.lineTo(x,yy):ctx.moveTo(x,yy);}ctx.stroke();}}
     if(scene==="desert"){ctx.fillStyle="#f4c27a";ctx.beginPath();ctx.moveTo(0,H*.76);ctx.quadraticCurveTo(W*.4,H*.55,W,H*.77);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fill();}
-    if(scene==="city"){for(let i=0;i<12;i++){let x=i*57,w=35+(i*13)%25,h=75+(i*29)%120;ctx.fillStyle=i%2?"#202b40":"#182438";ctx.fillRect(x,H*.78-h,w,h);for(let yy=H*.78-h+12;yy<H*.77;yy+=19)for(let xx=x+8;xx<x+w-4;xx+=14){ctx.fillStyle="#f5cf8055";ctx.fillRect(xx,yy,5,7);}}}
+    if(scene==="city"){
+      // Layered skyline, illuminated windows, neon accents and a receding avenue.
+      for(let layer=0;layer<2;layer++)for(let i=0;i<15;i++){
+        const x=i*49-8+(layer?18:0),w=28+(i*17)%31,h=(layer?62:100)+(i*37+layer*19)%(layer?85:125),base=H*(layer?.76:.82);
+        ctx.fillStyle=layer?"#17243b":"#202d48";ctx.fillRect(x,base-h,w,h);
+        ctx.fillStyle="#34415a";ctx.fillRect(x+4,base-h+5,w-8,3);
+        for(let yy=base-h+14;yy<base-7;yy+=15)for(let xx=x+6;xx<x+w-4;xx+=11){
+          ctx.fillStyle=((i+Math.floor(yy))%4===0)?"#55e6f0aa":"#ffd78a77";ctx.fillRect(xx,yy,4,6);
+        }
+        if(i%3===0){ctx.strokeStyle="#39d9f4aa";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+w/2,base-h);ctx.lineTo(x+w/2,base-h-19);ctx.stroke();}
+      }
+      ctx.fillStyle="#080d1b";ctx.beginPath();ctx.moveTo(W*.39,H);ctx.lineTo(W*.47,H*.76);ctx.lineTo(W*.54,H*.76);ctx.lineTo(W*.68,H);ctx.closePath();ctx.fill();
+      ctx.strokeStyle="#35d9ed88";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(W*.5,H*.77);ctx.lineTo(W*.535,H);ctx.stroke();
+      for(let i=0;i<5;i++){ctx.fillStyle="#40dff0";ctx.globalAlpha=.15+(i%2)*.12;ctx.fillRect(W*.12+i*W*.17,H*.84,25,3);}ctx.globalAlpha=1;
+      if(/cyberpunk|neon|futuristic/.test(words($("mainPrompt")?.value))){ctx.globalAlpha=.5;ctx.fillStyle="#f02cce";ctx.fillRect(W*.08,H*.55,5,48);ctx.fillStyle="#20e8ff";ctx.fillRect(W*.86,H*.49,5,55);ctx.globalAlpha=1;}
+    }
     if(scene==="forest"||scene==="mountain"||scene==="desert"){const haze=ctx.createLinearGradient(0,H*.48,0,H);haze.addColorStop(0,"#ffffff00");haze.addColorStop(1,"#ffffff12");ctx.fillStyle=haze;ctx.fillRect(0,H*.45,W,H*.55);}
   }
   function drawStar(x,y,r){ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r:r*.42,px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr;i?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.closePath();ctx.fill();}
   function drawShape(shape,s){
-    if(shape==="cube"){ctx.fillRect(-s/2,-s/2,s,s);ctx.fillStyle="#ffffff35";ctx.fillRect(-s/2,-s/2,s,10);ctx.fillStyle="#00000022";ctx.fillRect(s*.25,-s/2,s*.25,s);}
+    if(shape==="person"){ctx.save();ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=Math.max(5,s*.12);ctx.lineCap="round";ctx.beginPath();ctx.arc(0,-s*.48,s*.17,0,TAU);ctx.fill();ctx.beginPath();ctx.moveTo(0,-s*.28);ctx.lineTo(0,s*.28);ctx.moveTo(0,-s*.12);ctx.lineTo(-s*.22,s*.12);ctx.moveTo(0,-s*.12);ctx.lineTo(s*.22,s*.12);const stride=Math.sin(performance.now()/110)*s*.18;ctx.moveTo(0,s*.28);ctx.lineTo(-s*.16+stride,s*.58);ctx.moveTo(0,s*.28);ctx.lineTo(s*.16-stride,s*.58);ctx.stroke();ctx.restore();}
+    else if(shape==="cube"){ctx.fillRect(-s/2,-s/2,s,s);ctx.fillStyle="#ffffff35";ctx.fillRect(-s/2,-s/2,s,10);ctx.fillStyle="#00000022";ctx.fillRect(s*.25,-s/2,s*.25,s);}
     else if(shape==="triangle"){ctx.beginPath();ctx.moveTo(0,-s/1.3);ctx.lineTo(s/1.3,s/1.2);ctx.lineTo(-s/1.3,s/1.2);ctx.closePath();ctx.fill();}
     else if(shape==="star")drawStar(0,0,s/1.2);
     else if(shape==="rocket"){ctx.beginPath();ctx.moveTo(0,-s);ctx.quadraticCurveTo(s*.65,-s*.2,s*.35,s*.55);ctx.lineTo(-s*.35,s*.55);ctx.quadraticCurveTo(-s*.65,-s*.2,0,-s);ctx.fill();ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(0,-s*.1,10,0,TAU);ctx.fill();ctx.fillStyle="#ff9a42";ctx.beginPath();ctx.moveTo(-12,s*.5);ctx.lineTo(0,s*.95);ctx.lineTo(12,s*.5);ctx.fill();}
