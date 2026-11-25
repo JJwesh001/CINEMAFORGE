@@ -30,17 +30,39 @@ def sample(checkpoint_path, prompt, output_path, frames=8, height=64, width=64, 
         raise ValueError("Expected a trained ForgeVideo diffusion checkpoint.")
     torch.manual_seed(seed)
 
+    # Accept both the early prototype checkpoint and the resumable trainer format.
+    if checkpoint.get("format") == "cinemaforge-training-checkpoint-v1":
+        extra = checkpoint.get("extra", {})
+        autoencoder_state = extra.get("autoencoder")
+        model_states = checkpoint.get("models", {})
+        text_state = model_states.get("text_encoder")
+        denoiser_state = (
+            checkpoint.get("ema", {}).get("module")
+            if checkpoint.get("ema") else model_states.get("denoiser")
+        )
+        model_config = extra.get("config")
+        text_cfg = {"max_length": extra.get("args", {}).get("text_length", 160)}
+        train_steps = int(extra.get("noise_steps", 1000))
+    else:
+        autoencoder_state = checkpoint.get("autoencoder")
+        text_state = checkpoint.get("text_encoder")
+        denoiser_state = checkpoint.get("denoiser")
+        model_config = checkpoint.get("model_config")
+        text_cfg = checkpoint.get("tokenizer", {})
+        train_steps = int(checkpoint.get("noise_steps", 1000))
+    if not all((autoencoder_state, text_state, denoiser_state, model_config)):
+        raise ValueError("Checkpoint is incomplete: missing encoder, text model or denoiser weights.")
+
     autoencoder = ForgeVideoAutoencoder().to(device)
-    autoencoder.load_state_dict(checkpoint["autoencoder"])
-    text_cfg = checkpoint.get("tokenizer", {})
+    autoencoder.load_state_dict(autoencoder_state)
     text_encoder = ForgeTextEncoder(
-        output_dim=checkpoint["model_config"]["text_dim"],
+        output_dim=model_config["text_dim"],
         max_length=int(text_cfg.get("max_length", 160)),
     ).to(device)
-    text_encoder.load_state_dict(checkpoint["text_encoder"])
-    config = ForgeVideoConfig(**checkpoint["model_config"])
+    text_encoder.load_state_dict(text_state)
+    config = ForgeVideoConfig(**model_config)
     denoiser = ForgeVideoDiffusionTransformer(config).to(device)
-    denoiser.load_state_dict(checkpoint["denoiser"])
+    denoiser.load_state_dict(denoiser_state)
     autoencoder.eval()
     text_encoder.eval()
     denoiser.eval()
@@ -50,7 +72,6 @@ def sample(checkpoint_path, prompt, output_path, frames=8, height=64, width=64, 
     latent_shape = (1, config.latent_channels, frames, height // 4, width // 4)
     latents = torch.randn(latent_shape, device=device)
 
-    train_steps = int(checkpoint.get("noise_steps", 1000))
     betas = torch.linspace(0.0001, 0.02, train_steps, device=device)
     alpha_bar = torch.cumprod(1.0 - betas, dim=0)
     indices = torch.linspace(train_steps - 1, 0, steps, device=device).long().unique_consecutive()
