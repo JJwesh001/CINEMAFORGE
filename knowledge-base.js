@@ -136,7 +136,7 @@
       (s.propLinks||s.props.map(prop=>({prop,verb:s.actions[0]||"associated_with"}))).forEach(link=>relations.push({subject:index,verb:link.verb,object:link.prop}));
       if(s.motion)relations.push({subject:index,verb:"moves_as",object:s.motion});
       const next=subjectPlans[index+1];
-      if(next && s.actions.includes("look") && /look(?:ing)?\\s+at/.test(p.slice(s.index,next.index))){
+      if(next && s.actions.includes("look") && /look(?:ing)?\s+at/.test(p.slice(s.index,next.index))){
         relations.push({subject:index,verb:"look_at",object:{subject:index+1,type:next.type}});
       }
     });
