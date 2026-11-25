@@ -55,3 +55,10 @@ The preview studio now includes an original Director Core (`director-engine.js`)
 The `research/` package now includes the original ForgeVideo denoiser, trainable video autoencoder, byte-level text encoder, rights-verified dataset loader, mixed-precision/resumable trainer, EMA checkpointing, activation checkpointing, optional compilation, held-out evaluation and MP4 sampling. Setup, data-rights rules and commands are in [research/README.md](research/README.md).
 
 The preview has automated Python unit tests and browser JavaScript syntax checks. A passing test suite confirms code-path correctness only; it does not mean the model has been trained or that generated clips are photorealistic. No trained checkpoint, lawful training corpus or GPU inference service is included yet.
+
+
+## Integrated production pipeline (engine-preview)
+
+The preview branch now includes an original production orchestration layer in `production-core.js`. It compiles the prompt and authored knowledge plan into a structured production specification containing subjects, actions, props, scene, camera, lighting, weather, continuity notes, and timed story beats. The optional local language model can contribute interpretation when the user explicitly loads it.
+
+The Three.js renderer consumes that specification and creates procedural 3D environments, multiple supported subjects, basic subject motion, simple prop interactions, camera movement, lighting and recorded WebM output. It supports landscape, portrait, square and cinematic-wide output layouts. This remains a procedural renderer: it does not yet have artist-authored rigged character assets, robust physical simulation, production-grade lip sync, or learned photorealistic video synthesis. The original ForgeVideo research model is separate and remains untrained until rights-cleared training data and suitable compute are available.
