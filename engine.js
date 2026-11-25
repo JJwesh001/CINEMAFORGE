@@ -87,7 +87,7 @@
   function setStatus(msg){$("cfEngineStatus").textContent=msg;}
   async function generate() {
     if(state.running)return;
-    const prompt=$("mainPrompt")?.value.trim() || $("cfEnginePrompt").value.trim();
+    const prompt=$("mainPrompt")?.value.trim() || "";
     if(!prompt){setStatus("Enter a video description first.");return;}
     const duration=Number($("cfEngineDuration").value)||5;
     const fps=24, total=Math.round(duration*fps), spec=interpret(prompt);
@@ -113,7 +113,7 @@
       const blob=new Blob(state.chunks,{type:"video/webm"});
       if(state.lastUrl)URL.revokeObjectURL(state.lastUrl);
       state.lastUrl=URL.createObjectURL(blob);
-      const a=$("cfDownloadBtn");a.href=state.lastUrl;a.download="cinemaforge-"+Date.now()+".webm";a.disabled=false;
+      const a=$("cfDownloadBtn");a.href=state.lastUrl;a.download="cinemaforge-"+Date.now()+".webm";a.style.opacity="1";a.style.pointerEvents="auto";a.setAttribute("aria-disabled","false");
       setStatus("Clip rendered. "+duration+" seconds • 24 fps • "+Math.round(blob.size/1024)+" KB. Download the WebM file.");
     } catch(err){setStatus("Rendering failed: "+err.message);}
     finally{state.running=false;$("cfGenerateBtn").disabled=false;}
