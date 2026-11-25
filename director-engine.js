@@ -4,14 +4,14 @@
 (() => {
   "use strict";
   const $ = id => document.getElementById(id);
-  const clean = value => String(value || "").replace(/\\s+/g, " ").trim();
+  const clean = value => String(value || "").replace(/\s+/g, " ").trim();
   const splitBeats = prompt => {
     const parts = clean(prompt)
-      .split(/(?<=[.!?])\\s+|\\b(?:then|after that|next|meanwhile|finally)\\b/ig)
+      .split(/(?<=[.!?])\s+|\b(?:then|after that|next|meanwhile|finally)\b/ig)
       .map(clean).filter(Boolean);
     return parts.length ? parts : [clean(prompt)];
   };
-  const titleCase = value => String(value || "").replace(/[_-]/g, " ").replace(/\\b\\w/g, c => c.toUpperCase());
+  const titleCase = value => String(value || "").replace(/[_-]/g, " ").replace(/\b\w/g, c => c.toUpperCase());
   const describeSubject = subject => {
     const parts = [titleCase(subject.term || subject.type)];
     if (subject.outfit) parts.push(titleCase(subject.outfit));
@@ -22,17 +22,19 @@
   function inferContinuity(source, parsed, subjects) {
     const p = source.toLowerCase();
     const identities = subjects.map(s => s.identity);
-    if (contains(p, /\\b(i|me|my|you|your|man|person|human)\\b/) && !identities.some(x => /person|human/i.test(x))) identities.unshift("You — the same human subject throughout");
-    if (contains(p, /\\b(angel|angelic being)\\b/)) identities.push("Bright angelic being — face obscured by overwhelming light");
-    if (contains(p, /\\b(cloud|smoke|mist)\\b/)) identities.push("Thick dark cloud / smoke layer");
+    if (contains(p, /\b(i|me|my|you|your|man|person|human)\b/) && !identities.some(x => /person|human/i.test(x))) identities.unshift("You — the same human subject throughout");
+    if (contains(p, /\b(angel|angelic being)\b/)) identities.push("Bright angelic being — face obscured by overwhelming light");
+    if (contains(p, /\b(cloud|smoke|mist)\b/)) identities.push("Thick dark cloud / smoke layer");
     const places = [];
-    if (contains(p, /\\b(bedsitter|bedroom|mattress|sink|washroom)\\b/)) places.push("Small bedsitter room with the bed or floor mattress, sink and washroom in the same space");
-    if (contains(p, /\\b(cave|valley|mountain)\\b/)) places.push("Dark cave or valley deep inside a mountain, with no visible entrance or exit");
+    if (contains(p, /\b(bedsitter|bedroom|mattress|sink|washroom)\b/)) places.push("Small bedsitter room with the bed or floor mattress, sink and washroom in the same space");
+    if (contains(p, /\b(cave|valley|mountain)\b/)) places.push("Dark cave or valley deep inside a mountain, with no visible entrance or exit");
     const props = [];
-    [["mattress|bed","Mattress / bed"],["sink","Sink"],["washroom","Washroom"]].forEach(([re,label]) => { if (new RegExp("\\b(?:"+re+")\\b","i").test(p)) props.push(label); });
+    if (p.includes("mattress") || p.includes("bed")) props.push("Mattress / bed");
+    if (p.includes("sink")) props.push("Sink");
+    if (p.includes("washroom")) props.push("Washroom");
     const light = [];
-    if (contains(p, /\\b(dark|night|blackness)\\b/)) light.push("Near-total darkness");
-    if (contains(p, /\\b(bright|light|glow|illuminat)\\b/)) light.push("Overwhelming bright white light piercing the darkness");
+    if (contains(p, /\b(dark|night|blackness)\b/)) light.push("Near-total darkness");
+    if (contains(p, /\b(bright|light|glow|illuminat)\b/)) light.push("Overwhelming bright white light piercing the darkness");
     return {
       subjects: identities.length ? identities : ["As described in the original brief"],
       location: places.length ? places.join(" → ") : titleCase(parsed.knowledgePlan?.scene || parsed.scene || "Unspecified"),
