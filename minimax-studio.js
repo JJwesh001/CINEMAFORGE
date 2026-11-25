@@ -32,9 +32,28 @@
     }
   }
   async function generate() {
-    const prompt = [$("mainPrompt")?.value?.trim(), $("direction")?.value?.trim()]
+    const brief = [$("mainPrompt")?.value?.trim(), $("direction")?.value?.trim()]
       .filter(Boolean).join("\n\nAdditional direction: ");
-    if (!prompt) { say("Enter your scene description in the main prompt box first."); $("mainPrompt")?.focus(); return; }
+    if (!brief) { say("Enter your scene description in the main prompt box first."); $("mainPrompt")?.focus(); return; }
+    const plan = window.CFProductionPlan;
+    const prompt = plan ? [
+      "ORIGINAL CREATIVE BRIEF:",
+      brief,
+      "",
+      "DIRECTOR'S CONTINUITY BIBLE:",
+      "Subjects: " + (plan.continuity?.subjects?.map(s => s.identity).join("; ") || "As described in the brief"),
+      "Location: " + (plan.continuity?.location || "As described in the brief"),
+      "Visual style: " + (plan.continuity?.visualStyle || "As described in the brief"),
+      "Lighting: " + (plan.continuity?.lighting || "As described in the brief"),
+      "Camera language: " + (plan.continuity?.cameraLanguage || "As described in the brief"),
+      "Wardrobe: " + (plan.continuity?.wardrobe?.join(", ") || "As described in the brief"),
+      "Props: " + (plan.continuity?.props?.join(", ") || "Only those specified in the brief"),
+      "",
+      "DIRECTOR'S SHOT ORDER:",
+      ...(plan.shots || []).map(s => "Shot " + s.number + " (" + s.duration + " sec): " + s.beat + " Camera: " + s.camera + "."),
+      "",
+      "Preserve the original brief, character identity and event order. Do not invent additional characters, props, dialogue or story events."
+    ].join("\n") : brief;
     if (button.disabled) {
       say("Generation is locked. No paid request has been sent.");
       return;
