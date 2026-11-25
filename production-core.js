@@ -19,7 +19,7 @@ function compile(prompt,options={}){
 async function prepare(prompt,options={}){
  let spec=compile(prompt,options);
  if(window.CFPromptBrain?.isReady()){
-  try{const ai=await window.CFPromptBrain.analyze(prompt);const aiSubjects=Array.isArray(ai.shapes)?ai.shapes.map((type,i)=>({id:"subject-"+(i+1),type:type==="cube"?"robot":type,motion:ai.motions?.[i]||"float",actions:ai.actions?.[i]||[],props:ai.props?.[i]||[],style:ai.styles?.[i]||"normal",descriptor:source})):spec.subjects;
+  try{const ai=await window.CFPromptBrain.analyze(prompt);const aiSubjects=Array.isArray(ai.shapes)?ai.shapes.map((type,i)=>({id:"subject-"+(i+1),type:type==="cube"?"robot":type,motion:ai.motions?.[i]||"float",actions:ai.actions?.[i]||[],props:ai.props?.[i]||[],style:ai.styles?.[i]||"normal",descriptor:prompt})):spec.subjects;
   spec={...spec,subjects:aiSubjects?.length?aiSubjects:spec.subjects,aiInterpretation:ai,scene:ai.scene||spec.scene,camera:ai.camera||spec.camera,lighting:ai.lighting||spec.lighting,weather:ai.weather||spec.weather};}
   catch(e){spec.warnings.push("Local AI interpretation unavailable; deterministic prompt analysis was used.");}
  }
