@@ -39,8 +39,11 @@
         subjects: {type:"array",items:{type:"object",properties:{
           type:{type:"string",enum:["person","car","rocket","cube","triangle","star","orb"]},
           motion:{type:"string",enum:["walk","fly","fall","bounce","spin","rush","float"]},
-          color:{type:"string"}
-        },required:["type","motion","color"]}},
+          color:{type:"string"},
+          style:{type:"string",enum:["normal","caped_masked_hero"]},
+          actions:{type:"array",items:{type:"string",enum:["eat","hold","carry","look","talk","wave"]}},
+          props:{type:"array",items:{type:"string",enum:["sandwich","sword","bag","phone","camera"]}}
+        },required:["type","motion","color","style","actions","props"]}},
         weather:{type:"string",enum:["clear","rain","snow","fog"]},
         camera:{type:"string",enum:["steady","shake","left","right","in","out"]},
         lighting:{type:"string",enum:["natural","neon","dramatic","bright","moonlight"]},
@@ -56,7 +59,7 @@
     };
     const response = await model.chat.completions.create({
       messages:[
-        {role:"system",content:"You are CINEMAFORGE scene understanding. Convert the complete prompt into a compact visual scene plan, preserve event order, and do not invent major story events. Return JSON matching this schema exactly: "+JSON.stringify(schema)},
+        {role:"system",content:"You are CINEMAFORGE scene understanding. Convert the complete prompt into a compact visual scene plan, preserve event order, and do not invent major story events. Recognize simultaneous actions: for example, a flying person eating a sandwich must be one person with motion fly, action eat, and prop sandwich. For named fictional heroes, map to a safe visual archetype (for example, a caped masked hero) rather than logos or exact trademarked insignia. Return JSON matching this schema exactly: "+JSON.stringify(schema)},
         {role:"user",content:"Analyze this video prompt and return the required scene plan. Prompt: "+prompt}
       ],
       response_format:{type:"json_object"},
@@ -72,6 +75,9 @@
     const allowedColor=["#e34b4b","#438de0","#43b879","#e8b84e","#9865d5","#f0eee7","#242832","#ed8b3d","#e982ad","#c6d0dc"];
     const subjects=Array.isArray(result.subjects)?result.subjects.slice(0,4).filter(x=>allowedShape.includes(x.type)).map(x=>({
       type:x.type, motion:allowedMotion.includes(x.motion)?x.motion:"float",
+      style:x.style==="caped_masked_hero"?"caped_masked_hero":"normal",
+      actions:Array.isArray(x.actions)?x.actions.filter(a=>["eat","hold","carry","look","talk","wave"].includes(a)).slice(0,3):[],
+      props:Array.isArray(x.props)?x.props.filter(a=>["sandwich","sword","bag","phone","camera"].includes(a)).slice(0,3):[],
       color:({red:"#e34b4b",blue:"#438de0",green:"#43b879",gold:"#e8b84e",purple:"#9865d5",white:"#f0eee7",black:"#242832",orange:"#ed8b3d",pink:"#e982ad",silver:"#c6d0dc"})[(String(x.color||"silver").toLowerCase().match(/red|blue|green|gold|purple|white|black|orange|pink|silver/)||["silver"])[0]]
     })):[];
     const events=Array.isArray(result.events)?result.events.slice(0,8).map(e=>({
@@ -85,6 +91,9 @@
       shapes:subjects.map(x=>x.type),
       motions:subjects.map(x=>x.motion),
       colors:subjects.map(x=>x.color),
+      styles:subjects.map(x=>x.style),
+      actions:subjects.map(x=>x.actions),
+      props:subjects.map(x=>x.props),
       count:Math.max(1,subjects.length),
       weather:["clear","rain","snow","fog"].includes(result.weather)?result.weather:"clear",
       camera:["steady","shake","left","right","in","out"].includes(result.camera)?result.camera:"steady",
