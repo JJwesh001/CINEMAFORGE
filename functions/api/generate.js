@@ -33,7 +33,8 @@ export async function onRequestPost({ request, env }) {
   let data = {};
   try { data = await upstream.json(); } catch {}
   if (!upstream.ok || !data.task_id) {
-    return json({ error: "MiniMax did not accept the generation request.", providerStatus: upstream.status, requestId: data.request_id || null }, 502);
+    const providerMessage = data.error?.message || data.message || "MiniMax did not accept the generation request.";
+    return json({ error: providerMessage, providerStatus: upstream.status, requestId: data.request_id || null }, upstream.ok ? 502 : upstream.status);
   }
   return json({ taskId: data.task_id, status: "queued", requestId: data.request_id || null });
 }
@@ -50,7 +51,8 @@ export async function onRequestGet({ request, env }) {
   let data = {};
   try { data = await upstream.json(); } catch {}
   if (!upstream.ok || !data.task) {
-    return json({ error: "MiniMax could not return this task status.", providerStatus: upstream.status, requestId: data.request_id || null }, 502);
+    const providerMessage = data.error?.message || data.message || "MiniMax could not return this task status.";
+    return json({ error: providerMessage, providerStatus: upstream.status, requestId: data.request_id || null }, upstream.ok ? 502 : upstream.status);
   }
   const task = data.task;
   return json({
