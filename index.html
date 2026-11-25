@@ -75,14 +75,14 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
 
 <section class="panel" style="margin-top:18px" id="cfMiniMaxPanel">
   <div class="scene-top"><h2 style="margin:0">AI video generator</h2><span class="pill">MINIMAX H3 • CLOUD AI</span></div>
-  <p class="note">Create a photorealistic video from the description in your main prompt. MiniMax H3 supports 4–15 second clips at 768P or 2K.</p>
+  <p class="note">Create photorealistic video from your main description and extra direction. MiniMax H3 supports 4–15 second clips at 768P or 2K. The connection is verified, but paid generation remains locked until you explicitly approve a funded test.</p>
   <div class="grid2">
     <div><label for="cfMiniMaxDuration">Clip duration</label><select id="cfMiniMaxDuration"><option value="4">4 seconds</option><option value="5" selected>5 seconds</option><option value="6">6 seconds</option><option value="7">7 seconds</option><option value="8">8 seconds</option><option value="9">9 seconds</option><option value="10">10 seconds</option><option value="11">11 seconds</option><option value="12">12 seconds</option><option value="13">13 seconds</option><option value="14">14 seconds</option><option value="15">15 seconds</option></select></div>
     <div><label for="cfMiniMaxQuality">Output quality</label><select id="cfMiniMaxQuality"><option value="768P">768P</option><option value="2K">2K</option></select></div>
     <div><label for="cfMiniMaxAudio">Audio</label><div style="display:flex;align-items:center;gap:9px;padding:11px 0"><input id="cfMiniMaxAudio" type="checkbox" checked style="width:auto"><span class="note">Generate video with audio</span></div></div>
   </div>
-  <div class="actions"><button class="primary" id="cfMiniMaxGenerate">Generate AI video</button><a id="cfMiniMaxDownload" href="#" hidden style="display:inline-block;text-decoration:none;padding:11px 15px;border-radius:10px;background:#20293a;color:#f4f5f8">Download video</a></div>
-  <p id="cfMiniMaxStatus" class="note" role="status" aria-live="polite">Checking MiniMax configuration…</p>
+  <div class="actions"><button class="primary" id="cfMiniMaxGenerate" disabled aria-disabled="true">Generation locked</button><a id="cfMiniMaxDownload" href="#" hidden style="display:inline-block;text-decoration:none;padding:11px 15px;border-radius:10px;background:#20293a;color:#f4f5f8">Download video</a></div>
+  <p id="cfMiniMaxStatus" class="status" role="status" aria-live="polite">Checking MiniMax connection. Generation remains locked and no credits will be used.</p>
 </section>
 
 <section class="panel" style="margin-top:18px">
