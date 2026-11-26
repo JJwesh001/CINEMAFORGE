@@ -12,9 +12,9 @@ const sandbox = {
 vm.runInNewContext(source, sandbox, { filename: "production-agent.js" });
 const agent = sandbox.window.CFProductionAgent;
 assert.equal(agent.version, "1.0.0");
-assert.deepEqual(
-  agent.checklist().map(item => item.id),
-  ["brief", "continuity", "shots", "renderer", "render", "verify"]
+assert.equal(
+  agent.checklist().map(item => item.id).join(","),
+  "brief,continuity,shots,renderer,render,verify"
 );
 assert.equal(agent.getState().running, false);
 assert.equal(agent.getState().tasks.length, 0);
