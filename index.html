@@ -37,6 +37,19 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
 .cf-director-warnings{margin-top:12px;padding:12px;border:1px solid #795e31;border-radius:10px;background:#302718;color:#f5d99e;font-size:12px}
 .cf-director-warnings p{margin:5px 0}
 .cf-director-ok{color:var(--green);font-size:12px}
+#cfProductionAgent{background:linear-gradient(145deg,#1b2536,#111824);border-color:#59647b}
+.cf-agent-intro{max-width:850px;color:var(--muted);font-size:13px}
+.cf-agent-tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+.cf-agent-task{display:flex;align-items:flex-start;gap:10px;padding:11px;background:#101827;border:1px solid var(--line);border-radius:11px;min-width:0}
+.cf-agent-task strong{display:block;font-size:12px}
+.cf-agent-task small{display:block;color:var(--muted);font-size:11px;margin-top:3px;overflow-wrap:anywhere}
+.cf-agent-marker{display:grid;place-items:center;flex:0 0 23px;height:23px;border-radius:50%;font-weight:900;background:#293449;color:#aab4c5}
+.cf-agent-marker.running{background:#594523;color:#ffe0a0}
+.cf-agent-marker.done{background:#214b39;color:#9ce0b4}
+.cf-agent-marker.error{background:#552b32;color:#ffd1cd}
+#cfAgentDownload{display:inline-block;text-decoration:none;padding:11px 15px;border-radius:10px;background:var(--gold);color:#211707;font-weight:800}
+@media(max-width:700px){.cf-agent-tasks{grid-template-columns:1fr}}
+
 @media(max-width:800px){.cf-director-grid{grid-template-columns:1fr}}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}header{align-items:flex-start}}
 
@@ -115,6 +128,14 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
 
 
 
+<section class="panel" style="margin-top:18px" id="cfProductionAgent">
+  <div class="scene-top"><div><h2 style="margin:0">CINEMAFORGE Production Agent</h2><p class="note" style="margin:4px 0 0">BRIEF → DIRECTOR → SHOTS → RENDER → VIDEO</p></div><span class="pill">AUTOMATED WORKFLOW</span></div>
+  <p class="cf-agent-intro">Give the agent a brief in New video project. It will build a continuity plan, prepare a timed shot sequence, select CINEMAFORGE's available native renderer, run the render and verify that a video download is available. Load the optional local prompt brain first if you want local language-model assistance. This agent orchestrates existing tools; it does not claim to be a trained foundation model or to judge visual quality automatically.</p>
+  <div class="actions"><button class="primary" id="cfAgentRun">Run complete production</button><button id="cfAgentPlan">Plan only</button><a id="cfAgentDownload" href="#" hidden>Download agent output</a></div>
+  <p class="note" id="cfAgentStatus" role="status" aria-live="polite">Ready. Enter your idea above, then run the agent. Keep this browser tab open during rendering.</p>
+  <div class="cf-agent-tasks" id="cfAgentTasks" aria-live="polite"></div>
+</section>
+
 <section class="panel" style="margin-top:18px" id="continuityLibrary">
 <div class="scene-top"><h2 style="margin:0">Character continuity library</h2><span class="pill">LOCAL CHARACTER BIBLES</span></div>
 <p class="note">Save reusable character descriptions, wardrobe, voice notes and continuity rules. Apply a profile to the Director prompt or export it to another device. These notes guide prompts; they do not train a character model or guarantee identical faces.</p>
@@ -140,7 +161,7 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
 <script src="production-core.js" defer></script>
 <script src="audio-engine.js" defer></script>
 <script src="local-ai-workflow.js" defer></script>
-<script src="local-ai-studio.js" defer></script><script src="engine.js" defer></script>
+<script src="local-ai-studio.js" defer></script><script src="engine.js" defer></script><script src="production-agent.js" defer></script>
 <script src="motion-studio.js" defer></script>
 <script type="module" src="three-engine.js"></script>
 
