@@ -9,6 +9,8 @@ on:
       - "motion-studio.js"
       - "knowledge-base.js"
       - "production-core.js"
+      - "director-engine.js"
+      - "production-agent.js"
       - "provider-adapters.js"
       - "functions/**"
       - "audio-engine.js"
@@ -38,6 +40,9 @@ jobs:
           node tests/motion-studio.test.mjs
           node --check knowledge-base.js
           node --check production-core.js
+          node --check director-engine.js
+          node --check production-agent.js
+          node tests/production-agent.test.mjs
           node --check provider-adapters.js
           node --input-type=module --check < 'functions/api/video/[provider].js'
           node --check audio-engine.js
