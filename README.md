@@ -89,3 +89,15 @@ See [LOCAL_SETUP_WINDOWS.md](LOCAL_SETUP_WINDOWS.md) for Windows instructions. T
 
 CINEMAFORGE does not depend on paid APIs, trials, prepaid credits, or account upgrades for its core workflow. Hosted GPU experiments are excluded unless official terms verify durable no-cost access for the intended workload. Free notebook GPUs may be used for research experiments, but are not treated as production inference servers because availability and session duration are limited. The supported baseline remains the original browser-based procedural renderer and optional user-owned local inference through ComfyUI.
 
+
+
+## CINEMAFORGE Production Agent
+
+The preview now includes `production-agent.js`, an original browser-side workflow orchestrator. From the Production Agent panel it can:
+1. Read the project brief and target duration.
+2. Compile the continuity bible with the Director Core.
+3. Prepare a timed production specification with Production Core (and optionally use the locally loaded prompt brain).
+4. Invoke the existing native CINEMAFORGE renderer.
+5. Monitor the renderer and verify that a downloadable video is available.
+
+The agent is an orchestration layer over the existing browser tools, not a trained autonomous foundation model. Its output verification confirms that a video file was produced; visual quality and story continuity still require human review. The native 3D renderer is procedural. The optional Local AI Studio remains a separate user-owned ComfyUI workflow.
