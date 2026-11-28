@@ -17,7 +17,15 @@ a{color:inherit;text-decoration:none}
 button{font:inherit}
 .site{min-height:100vh;position:relative;isolation:isolate}
 .hero{min-height:100svh;position:relative;display:flex;flex-direction:column;overflow:hidden;background:#090b16}
-.scene-stack,.scene,.scene-shade{z-index:1;background:linear-gradient(90deg,rgba(5,6,14,.82) 0%,rgba(5,6,14,.46) 49%,rgba(5,6,14,.12) 100%),linear-gradient(0deg,#080911 0%,transparent 40%,rgba(5,6,14,.38) 100%)}
+.scene-stack,.scene,.scene-shade{position:absolute;inset:0}
+.scene{opacity:0;background-size:cover;background-position:center;transform:scale(1.045);transition:opacity 1.6s ease-in-out,transform 8s ease-out;will-change:opacity,transform}
+.scene:nth-child(1){background-image:url("https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=2400&q=88")}
+.scene:nth-child(2){background-image:url("https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=2400&q=88")}
+.scene:nth-child(3){background-image:url("https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=2400&q=88")}
+.scene:nth-child(4){background-image:url("https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=2400&q=88")}
+.scene:nth-child(5){background-image:url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2400&q=88")}
+.scene:nth-child(6){background-image:radial-gradient(circle at 68% 45%,#ffb35a99 0 5%,#ef4b2677 12%,transparent 35%),linear-gradient(0deg,#120b12aa,#120b1288),url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=2400&q=88")}
+.scene-shade{z-index:1;background:linear-gradient(90deg,rgba(5,6,14,.82) 0%,rgba(5,6,14,.46) 49%,rgba(5,6,14,.12) 100%),linear-gradient(0deg,#080911 0%,transparent 40%,rgba(5,6,14,.38) 100%)}
 .ambient{position:absolute;z-index:2;inset:0;pointer-events:none;background:radial-gradient(ellipse at 72% 48%,transparent 0%,rgba(7,8,18,.12) 45%,rgba(7,8,18,.55) 100%)}
 .topbar{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:27px clamp(20px,5vw,76px);gap:24px;border-bottom:1px solid #ffffff16}
 .brand{font-weight:900;font-size:20px;letter-spacing:.19em;white-space:nowrap;text-shadow:0 0 25px #9a6bff55}
