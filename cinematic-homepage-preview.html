@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080911">
+<meta name="description" content="CINEMAFORGE — Turn your imagination into cinema.">
+<title>CINEMAFORGE — Your Imagination. Our Cinema.</title>
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{color-scheme:dark;--ink:#f7f5ff;--muted:#c3c1d2;--violet:#9a6bff;--cyan:#73d9ff;--line:#ffffff25}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#080911;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.site{min-height:100vh;position:relative;isolation:isolate}
+.hero{min-height:100svh;position:relative;display:flex;flex-direction:column;overflow:hidden;background:#090b16}
+.scene-stack,.scene,.scene-shade{position:absolute;inset:0}
+.scene{opacity:0;background-size:cover;background-position:center;transform:scale(1.09);animation:worlds 37.5s infinite;will-change:opacity,transform}
+.scene:nth-child(1){background-image:url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2400&q=88");animation-delay:0s}
+.scene:nth-child(2){background-image:url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2400&q=88");animation-delay:7.5s}
+.scene:nth-child(3){background-image:url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2400&q=88");animation-delay:15s}
+.scene:nth-child(4){background-image:url("https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=2400&q=88");animation-delay:22.5s}
+.scene:nth-child(5){background-image:url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2400&q=88");animation-delay:30s}
+@keyframes worlds{0%{opacity:0;transform:scale(1.09)}5%{opacity:1}18%{opacity:1;transform:scale(1)}23%{opacity:0;transform:scale(1.035)}100%{opacity:0;transform:scale(1.09)}}
+.scene-shade{z-index:1;background:linear-gradient(90deg,rgba(5,6,14,.82) 0%,rgba(5,6,14,.46) 49%,rgba(5,6,14,.12) 100%),linear-gradient(0deg,#080911 0%,transparent 40%,rgba(5,6,14,.38) 100%)}
+.ambient{position:absolute;z-index:2;inset:0;pointer-events:none;background:radial-gradient(ellipse at 72% 48%,transparent 0%,rgba(7,8,18,.12) 45%,rgba(7,8,18,.55) 100%)}
+.topbar{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:27px clamp(20px,5vw,76px);gap:24px;border-bottom:1px solid #ffffff16}
+.brand{font-weight:900;font-size:20px;letter-spacing:.19em;white-space:nowrap;text-shadow:0 0 25px #9a6bff55}
+.brand span{color:#b995ff}
+.nav{display:flex;align-items:center;gap:clamp(16px,2.6vw,38px);font-size:13px;color:#e3e0ef}
+.nav a{transition:color .2s}.nav a:hover{color:#c2a5ff}
+.nav-cta{padding:11px 18px;border:1px solid #c4a7ff88;border-radius:999px;background:#8e5dff22;box-shadow:0 0 28px #8e5dff22}
+.hero-content{position:relative;z-index:3;width:min(820px,90vw);margin:auto 0;padding:clamp(72px,12vh,130px) clamp(22px,9vw,140px) 110px}
+.eyebrow{display:flex;align-items:center;gap:11px;color:#d8c9ff;font-size:11px;font-weight:750;letter-spacing:.24em;text-transform:uppercase}
+.eyebrow:before{content:"";width:34px;height:1px;background:linear-gradient(90deg,var(--violet),var(--cyan));box-shadow:0 0 15px var(--violet)}
+h1{font-size:clamp(48px,8vw,100px);line-height:.96;letter-spacing:-.065em;margin:25px 0 23px;max-width:850px;text-wrap:balance}
+h1 em{font-style:normal;background:linear-gradient(100deg,#fff 4%,#c8adff 48%,#83ddff 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(16px,1.6vw,19px);line-height:1.75;color:#e1dfeb;max-width:580px;margin:0}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 23px;border-radius:999px;font-weight:750;font-size:13px;letter-spacing:.02em;transition:transform .25s,box-shadow .25s,border-color .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn-primary{background:linear-gradient(110deg,#9664ff,#5f8fff);box-shadow:0 10px 35px #7854ff55;color:white}
+.btn-secondary{border:1px solid #ffffff55;background:#ffffff0d;backdrop-filter:blur(12px)}
+.btn-secondary:hover{border-color:#c8adff}
+.arrow{font-size:18px;line-height:10px}
+.world-indicator{position:absolute;z-index:4;right:clamp(22px,6vw,85px);bottom:62px;display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid #ffffff33;border-radius:999px;background:#090b16a8;backdrop-filter:blur(16px);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#e8e3f6}
+.pulse{width:7px;height:7px;border-radius:50%;background:#a98aff;box-shadow:0 0 14px #a98aff;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+.progress{height:2px;width:86px;background:#ffffff30;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#a875ff,#79dcff);animation:progress 7.5s linear infinite}
+@keyframes progress{to{width:100%}}
+.controls{position:absolute;z-index:6;right:clamp(22px,6vw,85px);bottom:20px;display:flex;gap:8px}
+.icon-btn{width:36px;height:36px;border-radius:50%;border:1px solid #ffffff44;color:white;background:#0a0b15a8;backdrop-filter:blur(12px);cursor:pointer}
+.icon-btn:hover{background:#8b5cff55}
+.scroll-cue{position:absolute;z-index:4;left:clamp(22px,5vw,76px);bottom:31px;color:#c6c2d5;font-size:10px;letter-spacing:.22em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.scroll-cue:before{content:"";height:1px;width:38px;background:#b99aff}
+.section{padding:110px clamp(22px,7vw,100px);max-width:1500px;margin:auto}
+.section-kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#b99aff;font-weight:800}
+.section h2{font-size:clamp(34px,5vw,58px);letter-spacing:-.05em;line-height:1.05;margin:17px 0}
+.section-intro{color:var(--muted);max-width:640px;line-height:1.8}
+.world-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin-top:42px}
+.world-card{min-height:260px;border:1px solid var(--line);border-radius:15px;position:relative;overflow:hidden;background:#141523}
+.world-card:before{content:"";position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .7s}
+.world-card:nth-child(1):before{background-image:url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=700&q=78")}
+.world-card:nth-child(2):before{background-image:url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=78")}
+.world-card:nth-child(3):before{background-image:url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=700&q=78")}
+.world-card:nth-child(4):before{background-image:url("https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=700&q=78")}
+.world-card:nth-child(5):before{background-image:url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=700&q=78")}
+.world-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#070812 0%,transparent 80%)}
+.world-card:hover:before{transform:scale(1.08)}
+.world-card span{position:absolute;z-index:1;bottom:18px;left:18px;font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+.feature-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(100deg,#171126,#101827 55%,#101d29);padding:26px clamp(22px,7vw,100px);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.feature{font-size:12px;color:#ded8ee;letter-spacing:.06em}.feature b{color:#b99aff;margin-right:8px}
+.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+.product{padding:32px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#171528,#111824);min-height:250px}
+.product .num{color:#a98aff;font-size:11px;letter-spacing:.2em}
+.product h3{font-size:27px;margin:13px 0}.product p{color:var(--muted);line-height:1.8;max-width:500px}
+.product a{display:inline-block;margin-top:12px;color:#cbb5ff;font-size:13px;font-weight:750}
+.final-cta{text-align:center;padding:100px 20px 120px;background:radial-gradient(ellipse at 50% 100%,#34205c 0%,#080911 70%)}
+.final-cta h2{font-size:clamp(35px,6vw,66px);letter-spacing:-.05em;margin:14px auto;max-width:800px}
+.final-cta p{color:var(--muted);margin:0 auto;max-width:550px;line-height:1.8}
+footer{padding:25px clamp(22px,7vw,100px);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#8e8b9e;font-size:11px;letter-spacing:.08em}
+@media(max-width:900px){.world-grid{grid-template-columns:repeat(3,1fr)}.world-card{min-height:210px}.nav a:not(.nav-cta){display:none}}
+@media(max-width:600px){.topbar{padding:20px}.brand{font-size:16px}.nav-cta{padding:9px 13px;font-size:11px}.hero{min-height:92svh}.hero-content{padding:90px 23px 140px}.scene-shade{background:linear-gradient(90deg,#05060edb,#05060e77 80%),linear-gradient(0deg,#080911 0%,transparent 55%)}.world-indicator{left:23px;right:auto;bottom:64px;font-size:9px}.controls{right:22px;bottom:19px}.scroll-cue{display:none}.world-grid{grid-template-columns:1fr 1fr}.world-card{min-height:190px}.product-grid{grid-template-columns:1fr}.section{padding-top:75px;padding-bottom:75px}.feature-band{gap:14px}.feature{width:calc(50% - 10px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.scene{opacity:0}.scene:first-child{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="site">
+<section class="hero" id="top" aria-label="CINEMAFORGE cinematic homepage">
+  <div class="scene-stack" aria-hidden="true">
+    <div class="scene"></div><div class="scene"></div><div class="scene"></div><div class="scene"></div><div class="scene"></div>
+  </div>
+  <div class="scene-shade"></div><div class="ambient"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="CINEMAFORGE home">CINEMA<span>FORGE</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#worlds">Explore</a><a href="#creator">Creator</a><a href="#studio">Studio</a><a href="#vision">Our vision</a>
+      <a class="nav-cta" href="index.html">Open the studio <span class="arrow">↗</span></a>
+    </nav>
+  </header>
+  <div class="hero-content">
+    <div class="eyebrow">The future of visual storytelling</div>
+    <h1>YOUR IMAGINATION.<br><em>OUR CINEMA.</em></h1>
+    <p class="lead">From a single idea to an entire cinematic universe. Shape scenes, direct stories and bring your vision to life with CINEMAFORGE.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="index.html">Enter the studio <span class="arrow">↗</span></a>
+      <a class="btn btn-secondary" href="#worlds">Explore the worlds <span class="arrow">↓</span></a>
+    </div>
+  </div>
+  <div class="world-indicator"><i class="pulse"></i><span id="worldName">Alpine worlds</span><span class="progress"><span id="progressBar"></span></span><span id="worldCount">01 / 05</span></div>
+  <div class="scroll-cue">Scroll to explore</div>
+  <div class="controls"><button class="icon-btn" id="pause" aria-label="Pause scene transitions" title="Pause / play">Ⅱ</button><button class="icon-btn" id="next" aria-label="Next cinematic world" title="Next scene">→</button></div>
+</section>
+<div class="feature-band">
+  <div class="feature"><b>01</b> Text-to-video workflows</div><div class="feature"><b>02</b> Character continuity</div><div class="feature"><b>03</b> Multi-scene storytelling</div><div class="feature"><b>04</b> Director-led production</div>
+</div>
+<section class="section" id="worlds">
+  <div class="section-kicker">One imagination. Infinite directions.</div>
+  <h2>Every story begins<br>with a world.</h2>
+  <p class="section-intro">Move from sweeping landscapes to otherworldly environments. CINEMAFORGE is being built to help creators plan, shape and produce stories with cinematic intent.</p>
+  <div class="world-grid">
+    <div class="world-card"><span>01 — The wild</span></div><div class="world-card"><span>02 — Beyond earth</span></div><div class="world-card"><span>03 — Into the deep</span></div><div class="world-card"><span>04 — Untamed</span></div><div class="world-card"><span>05 — The unknown</span></div>
+  </div>
+</section>
+<section class="section" id="vision" style="padding-top:15px">
+  <div class="section-kicker">A creative platform, built in layers</div>
+  <h2>From first thought<br>to final frame.</h2>
+  <p class="section-intro">A connected creative workflow: develop the concept, build a continuity plan, organise the scenes and connect generation technology as the platform evolves.</p>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="product-grid">
+    <article class="product" id="creator"><div class="num">01 / FOR EVERY CREATOR</div><h3>CINEMAFORGE Creator</h3><p>Turn prompts and visual references into ideas for short films, stories, social content and cinematic experiments.</p><a href="index.html">Explore the creative workspace ↗</a></article>
+    <article class="product" id="studio"><div class="num">02 / FOR FILMMAKERS & TEAMS</div><h3>CINEMAFORGE Studio</h3><p>Plan multi-scene productions with a Director Core, continuity notes, shot structure and a growing toolkit for professional workflows.</p><a href="index.html">Enter the studio workspace ↗</a></article>
+  </div>
+</section>
+<section class="final-cta">
+  <div class="section-kicker">Your next story starts here</div>
+  <h2>Don't just imagine the scene.<br>Direct the world.</h2>
+  <p>Step into the CINEMAFORGE workspace and start shaping your next cinematic idea.</p>
+  <div class="actions" style="justify-content:center"><a class="btn btn-primary" href="index.html">Start creating <span class="arrow">↗</span></a></div>
+</section>
+<footer><span class="brand" style="font-size:13px">CINEMA<span>FORGE</span></span><span>YOUR IMAGINATION. OUR CINEMA.</span><span>EARLY PLATFORM PREVIEW</span></footer>
+</div>
+<script>
+(()=>{
+ const names=["Alpine worlds","Desert horizons","Into the deep","The untamed","Beyond the known"];
+ const slides=[...document.querySelectorAll(".scene")];
+ const name=document.getElementById("worldName"),count=document.getElementById("worldCount"),pause=document.getElementById("pause"),next=document.getElementById("next"),bar=document.getElementById("progressBar");
+ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let current=0,paused=reduced,elapsed=0,last=performance.now(),raf=0;
+ const duration=7500;
+ function show(n){current=(n+names.length)%names.length;slides.forEach((s,i)=>{s.style.animation="none";s.style.opacity=i===current?"1":"0";s.style.transform=i===current?"scale(1)":"scale(1.035)"});name.textContent=names[current];count.textContent=String(current+1).padStart(2,"0")+" / 05";elapsed=0;bar.style.width="0%";if(!paused)resumeAnimations()}
+ function resumeAnimations(){slides.forEach((s,i)=>{s.style.animation="";s.style.animationDelay=(i*duration/1000)+"s"});bar.style.animation="progress 7.5s linear infinite";bar.style.animationPlayState="running"}
+ function tick(now){if(!paused){elapsed+=(now-last);if(elapsed>=duration){show(current+1)}else{bar.style.width=(elapsed/duration*100)+"%"}}last=now;raf=requestAnimationFrame(tick)}
+ pause.addEventListener("click",()=>{paused=!paused;pause.textContent=paused?"▶":"Ⅱ";pause.setAttribute("aria-label",paused?"Play scene transitions":"Pause scene transitions");if(paused){slides.forEach(s=>s.style.animationPlayState="paused");bar.style.animationPlayState="paused"}else{resumeAnimations()}});
+ next.addEventListener("click",()=>show(current+1));
+ show(0);if(!reduced){paused=false;pause.textContent="Ⅱ";resumeAnimations();raf=requestAnimationFrame(tick)}else{pause.disabled=true;pause.textContent="▶"}
+ document.addEventListener("visibilitychange",()=>{if(document.hidden){slides.forEach(s=>s.style.animationPlayState="paused")}else if(!paused){slides.forEach(s=>s.style.animationPlayState="running")}});
+})();
+</script>
+</body>
+</html>
