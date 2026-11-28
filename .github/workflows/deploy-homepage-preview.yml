@@ -1,0 +1,24 @@
+name: Deploy CINEMAFORGE cinematic homepage preview
+
+on:
+  push:
+    branches: [homepage-cinematic-preview]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out cinematic homepage preview
+        uses: actions/checkout@v4
+        with:
+          ref: homepage-cinematic-preview
+      - name: Deploy to isolated Cloudflare Pages preview branch
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy . --project-name=cinemaforge --branch=homepage-cinematic-preview
