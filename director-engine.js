@@ -17,7 +17,7 @@
     if (subject.style && subject.style !== "normal") parts.push(titleCase(subject.style));
     return parts.join(" • ");
   };
-  function compile(prompt, options = {}) {
+  function compile(prompt, options = {}) {\n    const genre = options.genreSettings || window.CFGenre?.getSettings?.() || null;
     const source = clean(prompt);
     if (!source) throw new Error("Describe a scene before asking the Director to analyse it.");
     const parsed = window.CFKnowledge?.analyze(source, {}) || {};
@@ -51,7 +51,7 @@
       visualStyle: titleCase(plan.visualStyle || parsed.visualStyle || "Unspecified"),
       lighting: titleCase(plan.lighting || parsed.lighting || "Unspecified"),
       weather: titleCase(plan.weather || parsed.weather || "Clear"),
-      cameraLanguage: titleCase(plan.camera || parsed.camera || "Steady"),
+      cameraLanguage: titleCase(genre?.camera || plan.camera || parsed.camera || "Steady"),\n      genre: genre?.label || "Not specified",\n      genreVisualStyle: genre?.visualStyle || titleCase(plan.visualStyle || parsed.visualStyle || "Unspecified"),\n      genreLighting: genre?.lighting || titleCase(plan.lighting || parsed.lighting || "Unspecified"),\n      genreMotion: genre?.motion || "Not specified",\n      worldDesign: genre?.world || "Not specified",\n      soundDirection: genre?.sound || "Not specified",
       props: [...new Set(subjects.flatMap(s => s.props))],
       wardrobe: [...new Set(subjects.map(s => s.outfit).filter(Boolean))]
     };
@@ -96,7 +96,7 @@
     const facts = [
       ["Subjects", plan.continuity.subjects.map(s => s.identity).join("; ") || "Not identified"],
       ["Location", plan.continuity.location],
-      ["Visual style", plan.continuity.visualStyle],
+      ["Visual style", plan.continuity.genreVisualStyle || plan.continuity.visualStyle],\n      ["Genre", plan.continuity.genre],\n      ["Lighting direction", plan.continuity.genreLighting || plan.continuity.lighting],\n      ["Motion direction", plan.continuity.genreMotion],\n      ["World design", plan.continuity.worldDesign],\n      ["Sound direction", plan.continuity.soundDirection],
       ["Lighting", plan.continuity.lighting],
       ["Camera", plan.continuity.cameraLanguage],
       ["Wardrobe", plan.continuity.wardrobe.join(", ") || "Not specified"],
@@ -163,7 +163,7 @@
     try {
       const plan = compile(prompt, {
         duration: parseFloat($("length")?.value) || 10,
-        ratio: $("ratio")?.value || "16:9"
+        ratio: $("ratio")?.value || "16:9",\n        genreSettings: window.CFGenre?.getSettings?.() || null
       });
       window.CFProductionPlan = plan;
       render(plan);
