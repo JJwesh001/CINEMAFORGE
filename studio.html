@@ -39,6 +39,11 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
 .cf-director-ok{color:var(--green);font-size:12px}
 @media(max-width:800px){.cf-director-grid{grid-template-columns:1fr}}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}header{align-items:flex-start}}
+
+.cf-genre-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.cf-genre-summary{padding:12px 14px;border:1px solid #66518a;background:#211b32;border-radius:11px;color:#d8c9f5;font-size:12px;line-height:1.65;margin-top:12px}
+.cf-genre-note{color:#aab4c5;font-size:12px;line-height:1.65;margin:8px 0 0}
+@media(max-width:600px){.cf-genre-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -47,7 +52,18 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
 <section class="hero"><h1>Build the story. Shape every scene.</h1><p>A personal filmmaking workspace for developing prompts, scenes and production notes.</p></section>
 <div class="layout">
 <section class="panel">
-<h2>New video project</h2>
+<h2>New video project</h2><div class="cf-genre-panel" style="margin:0 0 18px;padding:15px;border:1px solid #3e3858;border-radius:13px;background:linear-gradient(135deg,#211b32,#151c2a)">
+<h3 style="margin:0 0 4px;color:#d8c4ff">Genre & visual direction</h3>
+<p class="cf-genre-note">Choose a creative language. CINEMAFORGE will carry these directions into the Director's production plan.</p>
+<div class="cf-genre-grid">
+<div><label for="cfGenre">Genre</label><select id="cfGenre"></select></div>
+<div><label for="cfVisualStyle">Visual treatment</label><select id="cfVisualStyle"></select></div>
+<div><label for="cfMotionStyle">Animation & movement</label><select id="cfMotionStyle"></select></div>
+<div><label for="cfCameraStyle">Camera language</label><select id="cfCameraStyle"></select></div>
+</div>
+<div id="cfGenreSummary" class="cf-genre-summary" aria-live="polite">Loading creative direction…</div>
+<p class="cf-genre-note">This first genre-system release improves creative direction and production planning. The current local renderer remains a limited prototype; full photorealistic output requires integration with licensed video models.</p>
+</div>
 <label for="projectName">Project name</label><input id="projectName" placeholder="e.g. The Valley of Light">
 <label for="mainPrompt">Describe the video you want</label><textarea id="mainPrompt" placeholder="Describe the setting, characters, action, camera movement, lighting, mood and sound..."></textarea>
 <div class="grid2">
@@ -83,6 +99,7 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
   <div class="actions"><button class="primary" id="cfGenerateBtn">Generate video</button><a id="cfDownloadBtn" href="#" style="display:inline-block;text-decoration:none;padding:11px 15px;border-radius:10px;background:#20293a;color:#f4f5f8;opacity:.55;pointer-events:none" aria-disabled="true">Download video</a></div>
   <p id="cfEngineStatus" class="note" role="status" aria-live="polite">Ready. Describe a scene above, then generate a short clip.</p>
 </section>
+<script src="genre-system.js" defer></script>
 <script src="knowledge-base.js" defer></script>
 <script src="prompt-brain.js" defer></script>
 <script src="director-engine.js" defer></script>
@@ -108,7 +125,7 @@ function loadForm(p){$('projectName').value=p.name||'';$('mainPrompt').value=p.p
 function renderProjects(){let p=getProjects();$('projects').innerHTML=p.length?'':'<div class="empty">No saved projects yet.</div>';p.slice().reverse().forEach(x=>{let d=document.createElement('div');d.className='project';let t=document.createElement('strong');t.textContent=x.name;let sm=document.createElement('small');sm.textContent=(x.length||'')+' • '+(x.ratio||'')+' • '+(x.updated||'');let row=document.createElement('div');row.className='actions';let o=document.createElement('button');o.textContent='Open';o.onclick=()=>loadForm(x);let del=document.createElement('button');del.textContent='Delete';del.className='danger';del.onclick=()=>{if(confirm('Delete this project?'))setProjects(getProjects().filter(y=>y.id!==x.id))};row.append(o,del);d.append(t,sm,row);$('projects').append(d)})}
 function renderScenes(){let host=$('scenes');host.innerHTML='';if(!scenes.length){host.innerHTML='<div class="empty">No scenes yet. Add your first shot.</div>';return}scenes.forEach((s,i)=>{let d=document.createElement('div');d.className='scene';let top=document.createElement('div');top.className='scene-top';let h=document.createElement('h3');h.textContent='Scene '+(i+1);let rm=document.createElement('button');rm.textContent='Remove';rm.className='danger';rm.onclick=()=>{scenes.splice(i,1);renderScenes()};top.append(h,rm);let ta=document.createElement('textarea');ta.placeholder='What happens in this scene? Include location, action, camera and sound.';ta.value=s.text||'';ta.oninput=()=>s.text=ta.value;d.append(top,ta);host.append(d)})}
 $('saveBtn').onclick=()=>{let p=readForm(),all=getProjects(),idx=all.findIndex(x=>x.name===p.name);if(idx>=0){p.id=all[idx].id;all[idx]=p}else all.push(p);setProjects(all);alert('Project saved in this browser.')};
-$('copyBtn').onclick=async()=>{let p=readForm();let text=`PROJECT: ${p.name}\nFORMAT: ${p.ratio} • ${p.length}\nPROMPT:\n${p.prompt}\nEXTRA DIRECTION:\n${p.direction}`;try{await navigator.clipboard.writeText(text);alert('Project prompt copied.')}catch{alert(text)}};
+$('copyBtn').onclick=async()=>{let p=readForm();let text=`PROJECT: ${p.name}\nFORMAT: ${p.ratio} • ${p.length}\nPROMPT:\n${p.prompt}\nEXTRA DIRECTION:\n${p.direction}\n\n${window.CFGenre?.direction()||""}`;try{await navigator.clipboard.writeText(text);alert('Project prompt copied.')}catch{alert(text)}};
 $('clearBtn').onclick=()=>{if(confirm('Clear the current project form?')){loadForm({});$('projectName').value='';$('mainPrompt').value='';$('direction').value=''}};
 $('addScene').onclick=()=>{scenes.push({text:''});renderScenes()};
 $('copyScenes').onclick=async()=>{let t=scenes.map((s,i)=>`Scene ${i+1}: ${s.text}`).join('\n\n');try{await navigator.clipboard.writeText(t);alert('Scene outline copied.')}catch{alert(t||'No scenes yet.')}};
