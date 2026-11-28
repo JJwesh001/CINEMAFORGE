@@ -19,6 +19,26 @@ button{font:inherit}
 .hero{min-height:100svh;position:relative;display:flex;flex-direction:column;overflow:hidden;background:#090b16}
 .scene-stack,.scene,.scene-shade{position:absolute;inset:0}
 .scene{opacity:0;background-size:cover;background-position:center;transform:scale(1.045);transition:opacity 1.6s ease-in-out,transform 8s ease-out;will-change:opacity,transform}
+.scene{background-repeat:no-repeat;filter:saturate(1.06) contrast(1.04);will-change:opacity,transform,background-position}
+.scene.is-active{opacity:1;animation:scene-drift 8.2s cubic-bezier(.16,.7,.2,1) both}
+@keyframes scene-drift{0%{transform:scale(1.13);background-position:50% 46%}100%{transform:scale(1.015);background-position:54% 52%}}
+.hero:after{content:"";position:absolute;z-index:2;inset:-20%;pointer-events:none;background:linear-gradient(112deg,transparent 34%,#c7a5ff0b 46%,#9ddfff17 50%,transparent 61%);transform:translateX(-55%);animation:light-sweep 12s ease-in-out infinite}
+@keyframes light-sweep{0%,18%{transform:translateX(-55%)}68%,100%{transform:translateX(55%)}}
+.ambient{background:radial-gradient(ellipse at 72% 48%,transparent 0%,rgba(7,8,18,.12) 45%,rgba(7,8,18,.55) 100%),radial-gradient(ellipse at 76% 22%,#a67bff18,transparent 38%);animation:ambient-breathe 9s ease-in-out infinite alternate}
+@keyframes ambient-breathe{from{opacity:.7}to{opacity:1}}
+.hero-content{animation:hero-arrive 1.1s .15s both}
+@keyframes hero-arrive{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+h1 em{background-size:200% auto;animation:title-glint 8s linear infinite}
+@keyframes title-glint{0%,30%{background-position:0% center}70%,100%{background-position:200% center}}
+.world-card:before{animation:card-drift 18s ease-in-out infinite alternate}
+.world-card:nth-child(2n):before{animation-delay:-7s}
+.world-card:nth-child(3n):before{animation-delay:-12s}
+@keyframes card-drift{from{transform:scale(1.02) translate3d(-.4%,0,0)}to{transform:scale(1.09) translate3d(.7%,-.5%,0)}}
+.world-card:hover:before{animation-play-state:paused;transform:scale(1.13)}
+.btn-primary{position:relative;overflow:hidden}
+.btn-primary:after{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(105deg,transparent 30%,#ffffff35 50%,transparent 70%);transition:transform .7s}
+.btn-primary:hover:after{transform:translateX(120%)}
+
 .scene:nth-child(1){background-image:url("https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=2400&q=88")}
 .scene:nth-child(2){background-image:url("https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=2400&q=88")}
 .scene:nth-child(3){background-image:url("https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=2400&q=88")}
@@ -90,7 +110,7 @@ h1 em{font-style:normal;background:linear-gradient(100deg,#fff 4%,#c8adff 48%,#8
 footer{padding:25px clamp(22px,7vw,100px);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#8e8b9e;font-size:11px;letter-spacing:.08em}
 @media(max-width:900px){.world-grid{grid-template-columns:repeat(2,1fr)}.world-card{min-height:260px}.nav a:not(.nav-cta){display:none}}
 @media(max-width:600px){.world-grid{grid-template-columns:1fr 1fr}.world-card{min-height:220px}.world-card .world-copy{left:15px;right:14px;bottom:16px}.world-card strong{font-size:16px}.world-card small{font-size:11px}.topbar{padding:20px}.brand{font-size:16px}.nav-cta{padding:9px 13px;font-size:11px}.hero{min-height:92svh}.hero-content{padding:90px 23px 140px}.scene-shade{background:linear-gradient(90deg,#05060edb,#05060e77 80%),linear-gradient(0deg,#080911 0%,transparent 55%)}.world-indicator{left:23px;right:auto;bottom:64px;font-size:9px}.controls{right:22px;bottom:19px}.scroll-cue{display:none}.world-grid{grid-template-columns:1fr 1fr}.world-card{min-height:230px}.product-grid{grid-template-columns:1fr}.section{padding-top:75px;padding-bottom:75px}.feature-band{gap:14px}.feature{width:calc(50% - 10px)}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.scene{opacity:0}.scene:first-child{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.scene{opacity:0;animation:none!important}.scene:first-child{opacity:1;transform:none}.hero-content{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -166,8 +186,7 @@ footer{padding:25px clamp(22px,7vw,100px);border-top:1px solid var(--line);displ
  function show(n){
    current=(n+names.length)%names.length;
    slides.forEach((slide,i)=>{
-     slide.style.opacity=i===current?"1":"0";
-     slide.style.transform=i===current?"scale(1)":"scale(1.045)";
+     slide.classList.toggle("is-active",i===current);
    });
    name.textContent=names[current];
    count.textContent=String(current+1).padStart(2,"0")+" / 06";
