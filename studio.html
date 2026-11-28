@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10131c">
+<title>CINEMAFORGE — Creative Studio</title>
+<style>
+:root{--bg:#0c0f17;--panel:#171d2a;--panel2:#20293a;--line:#303b50;--gold:#f4bd55;--ink:#f4f5f8;--muted:#aab4c5;--red:#e77e75;--green:#8bd5a6}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#253047 0%,#0c0f17 48%);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:22px clamp(16px,4vw,48px);border-bottom:1px solid #ffffff18;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:.16em;font-size:19px}.brand span{color:var(--gold)}.tag{color:var(--muted);font-size:12px;letter-spacing:.12em}
+main{max-width:1180px;margin:28px auto;padding:0 16px 60px}.hero{margin-bottom:22px}.hero h1{font-size:clamp(25px,4vw,38px);line-height:1.1;margin:0 0 8px}.hero p{color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:18px}
+.panel{background:linear-gradient(145deg,#1b2332f5,#141a26f5);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 14px 45px #0005}
+h2{font-size:18px;margin:0 0 16px}h3{font-size:14px;margin:0 0 10px;color:#e8edf6}
+label{display:block;font-weight:650;font-size:13px;margin:14px 0 6px;color:#dfe5ef}
+input,textarea,select{width:100%;background:#0d1320;border:1px solid #3a465d;color:var(--ink);border-radius:10px;padding:12px;font:inherit;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 2px #f4bd5522}
+textarea{min-height:150px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+button{border:0;border-radius:10px;padding:11px 15px;font-weight:750;cursor:pointer;background:var(--panel2);color:var(--ink)}
+button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;background:#552b32}button:hover{filter:brightness(1.1)}
+.note{font-size:12px;color:var(--muted)}.status{border:1px solid #795e31;background:#392e1b;color:#ffe0a0;padding:12px;border-radius:12px;margin-top:16px;font-size:13px}
+.scene{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#111827}.scene-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.scene textarea{min-height:74px}
+.project{padding:12px;border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#111827}.project strong{display:block}.project small{color:var(--muted)}
+.empty{color:var(--muted);font-size:13px;padding:12px 0}.footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
+.pill{display:inline-block;border:1px solid #6c5936;color:#f8d48e;border-radius:999px;padding:3px 9px;font-size:11px}
+.cf-director-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cf-director-card{background:#101827;border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.cf-director-card h3{color:var(--gold);margin-bottom:10px}
+.cf-director-card p{font-size:13px;color:#c4cede;margin:7px 0;overflow-wrap:anywhere}
+.cf-shot{padding:10px 0;border-top:1px solid #303b50}
+.cf-shot:first-of-type{border-top:0}
+.cf-shot strong{font-size:13px;color:#f3d08e}
+.cf-shot small{color:var(--muted);font-size:11px}
+.cf-director-warnings{margin-top:12px;padding:12px;border:1px solid #795e31;border-radius:10px;background:#302718;color:#f5d99e;font-size:12px}
+.cf-director-warnings p{margin:5px 0}
+.cf-director-ok{color:var(--green);font-size:12px}
+@media(max-width:800px){.cf-director-grid{grid-template-columns:1fr}}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}header{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">CINEMA<span>FORGE</span></div><div class="tag">YOUR IDEAS. YOUR WORLDS. YOUR FILMS.</div></div><span class="pill">PRIVATE CREATIVE WORKSPACE</span></header>
+<main>
+<section class="hero"><h1>Build the story. Shape every scene.</h1><p>A personal filmmaking workspace for developing prompts, scenes and production notes.</p></section>
+<div class="layout">
+<section class="panel">
+<h2>New video project</h2>
+<label for="projectName">Project name</label><input id="projectName" placeholder="e.g. The Valley of Light">
+<label for="mainPrompt">Describe the video you want</label><textarea id="mainPrompt" placeholder="Describe the setting, characters, action, camera movement, lighting, mood and sound..."></textarea>
+<div class="grid2">
+<div><label for="ratio">Aspect ratio</label><select id="ratio"><option>16:9 Landscape</option><option>9:16 Portrait</option><option>1:1 Square</option><option>2.39:1 Cinematic</option></select></div>
+<div><label for="length">Target length</label><select id="length"><option>5 seconds</option><option>10 seconds</option><option>15 seconds</option><option>30 seconds</option><option>60 seconds</option><option>120 seconds</option></select></div>
+</div>
+<label for="direction">Extra direction</label><input id="direction" placeholder="Voiceover, visual style, character consistency, sound...">
+<div class="actions"><button class="primary" id="saveBtn">Save project</button><button id="copyBtn">Copy prompt</button><button id="clearBtn">Clear</button></div>
+<div class="status"><strong>The new 3D scene renderer is available below.</strong><br>Use the 3D scene engine below to render locally in your browser. This is an early 3D prototype; licensed rigged characters and broader scene support are still being developed.</div>
+</section>
+<aside class="panel">
+<h2>My projects</h2><p class="note">Projects are saved in this browser on this device. Use Export to keep a backup or move a project to another device.</p>
+<div id="projects"><div class="empty">No saved projects yet.</div></div>
+<div class="actions"><button id="exportAll">Export all projects</button><button id="importBtn">Import project</button><input id="importFile" type="file" accept="application/json" hidden></div>
+</aside>
+</div>
+
+<section class="panel" style="margin-top:18px" id="directorPanel">
+  <div class="scene-top"><h2 style="margin:0">Director's desk</h2><span class="pill">PROMPT → PRODUCTION PLAN</span></div>
+  <p class="note">Translate the brief into a continuity bible and shot sequence before rendering. The Director keeps characters, actions, props and scene details organised; it does not claim that unsupported visuals are already generated.</p>
+  <div class="actions"><button class="primary" id="cfAnalyseBtn">Analyse my brief</button></div>
+  <p class="note" id="cfDirectorStatus" role="status" aria-live="polite">Enter a prompt above, then analyse it to build your production plan.</p>
+  <div id="cfDirectorOutput"><div class="empty">Your continuity bible and shot list will appear here.</div></div>
+</section>
+
+<section class="panel" style="margin-top:18px">
+  <h2>3D scene engine <span class="pill">THREE.JS • LOCAL RENDERER</span></h2>
+  <p class="note">CINEMAFORGE's first 3D rendering path. It builds a perspective scene with depth, materials, lighting and shadows, then records the scene locally. It is not a trained text-to-video model.</p>
+  <div class="grid2"><div><label for="cfEngineDuration">Clip duration</label><select id="cfEngineDuration"><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option><option value="120">120 seconds</option></select></div><div><label>Preview</label><div class="note">16:9 • 640 × 360 • 24 fps</div></div></div>
+  <div class="actions"><button id="cfLoadBrainBtn">Load free local AI prompt brain</button><span class="note">Optional first download: approximately 1 GB. Runs on your device; requires WebGPU.</span></div>
+  <p id="cfBrainStatus" class="note" role="status" aria-live="polite">Basic prompt interpretation works without downloading anything. Load the optional local AI model for deeper prompt analysis.</p>
+  <canvas id="cf3dCanvas" width="960" height="540" style="display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#050914;border:1px solid var(--line);border-radius:12px;margin-top:12px"></canvas><canvas id="cfRenderCanvas" width="640" height="360" style="display:none"></canvas>
+  <div class="actions"><button class="primary" id="cfGenerateBtn">Generate video</button><a id="cfDownloadBtn" href="#" style="display:inline-block;text-decoration:none;padding:11px 15px;border-radius:10px;background:#20293a;color:#f4f5f8;opacity:.55;pointer-events:none" aria-disabled="true">Download video</a></div>
+  <p id="cfEngineStatus" class="note" role="status" aria-live="polite">Ready. Describe a scene above, then generate a short clip.</p>
+</section>
+<script src="knowledge-base.js" defer></script>
+<script src="prompt-brain.js" defer></script>
+<script src="director-engine.js" defer></script>
+<script src="engine.js" defer></script>
+<script type="module" src="three-engine.js"></script>
+
+<section class="panel" style="margin-top:18px">
+<div class="scene-top"><h2 style="margin:0">Scene planner</h2><button class="primary" id="addScene">+ Add scene</button></div>
+<p class="note">Break your idea into shots. These are planning notes, not generated video clips.</p>
+<div id="scenes"></div>
+<div class="actions"><button id="copyScenes">Copy scene outline</button></div>
+</section>
+<div class="footer">CINEMAFORGE • Early studio build • No subscription or generation credits included</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const STORE='cinemaforge_projects_v03';
+let scenes=[];
+function getProjects(){try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch{return []}}
+function setProjects(p){localStorage.setItem(STORE,JSON.stringify(p));renderProjects()}
+function readForm(){return {id:Date.now(),name:$('projectName').value.trim()||'Untitled project',prompt:$('mainPrompt').value.trim(),ratio:$('ratio').value,length:$('length').value,direction:$('direction').value.trim(),scenes:scenes.map(s=>({...s})),productionPlan:window.CFProductionPlan||null,updated:new Date().toLocaleString()}}
+function loadForm(p){$('projectName').value=p.name||'';$('mainPrompt').value=p.prompt||'';$('ratio').value=p.ratio||'16:9 Landscape';$('length').value=p.length||'5 seconds';$('direction').value=p.direction||'';scenes=p.scenes||[];renderScenes();if(window.CFDirector&&p.prompt)window.CFDirector.analyse()}
+function renderProjects(){let p=getProjects();$('projects').innerHTML=p.length?'':'<div class="empty">No saved projects yet.</div>';p.slice().reverse().forEach(x=>{let d=document.createElement('div');d.className='project';let t=document.createElement('strong');t.textContent=x.name;let sm=document.createElement('small');sm.textContent=(x.length||'')+' • '+(x.ratio||'')+' • '+(x.updated||'');let row=document.createElement('div');row.className='actions';let o=document.createElement('button');o.textContent='Open';o.onclick=()=>loadForm(x);let del=document.createElement('button');del.textContent='Delete';del.className='danger';del.onclick=()=>{if(confirm('Delete this project?'))setProjects(getProjects().filter(y=>y.id!==x.id))};row.append(o,del);d.append(t,sm,row);$('projects').append(d)})}
+function renderScenes(){let host=$('scenes');host.innerHTML='';if(!scenes.length){host.innerHTML='<div class="empty">No scenes yet. Add your first shot.</div>';return}scenes.forEach((s,i)=>{let d=document.createElement('div');d.className='scene';let top=document.createElement('div');top.className='scene-top';let h=document.createElement('h3');h.textContent='Scene '+(i+1);let rm=document.createElement('button');rm.textContent='Remove';rm.className='danger';rm.onclick=()=>{scenes.splice(i,1);renderScenes()};top.append(h,rm);let ta=document.createElement('textarea');ta.placeholder='What happens in this scene? Include location, action, camera and sound.';ta.value=s.text||'';ta.oninput=()=>s.text=ta.value;d.append(top,ta);host.append(d)})}
+$('saveBtn').onclick=()=>{let p=readForm(),all=getProjects(),idx=all.findIndex(x=>x.name===p.name);if(idx>=0){p.id=all[idx].id;all[idx]=p}else all.push(p);setProjects(all);alert('Project saved in this browser.')};
+$('copyBtn').onclick=async()=>{let p=readForm();let text=`PROJECT: ${p.name}\nFORMAT: ${p.ratio} • ${p.length}\nPROMPT:\n${p.prompt}\nEXTRA DIRECTION:\n${p.direction}`;try{await navigator.clipboard.writeText(text);alert('Project prompt copied.')}catch{alert(text)}};
+$('clearBtn').onclick=()=>{if(confirm('Clear the current project form?')){loadForm({});$('projectName').value='';$('mainPrompt').value='';$('direction').value=''}};
+$('addScene').onclick=()=>{scenes.push({text:''});renderScenes()};
+$('copyScenes').onclick=async()=>{let t=scenes.map((s,i)=>`Scene ${i+1}: ${s.text}`).join('\n\n');try{await navigator.clipboard.writeText(t);alert('Scene outline copied.')}catch{alert(t||'No scenes yet.')}};
+$('exportAll').onclick=()=>download('cinemaforge-projects.json',JSON.stringify(getProjects(),null,2));
+function download(name,data){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());let incoming=Array.isArray(data)?data:[data];setProjects([...getProjects(),...incoming.map(x=>({...x,id:Date.now()+Math.random()}))]);alert('Import complete.')}catch{alert('That file could not be read.')}e.target.value=''};
+$('length').addEventListener('change',()=>{$('cfEngineDuration').value=String(parseInt($('length').value,10)||5)});
+$('cfEngineDuration').addEventListener('change',()=>{$('length').value=$('cfEngineDuration').value+' seconds'});
+renderProjects();renderScenes();
+</script>
+</body></html>
