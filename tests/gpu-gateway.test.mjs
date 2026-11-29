@@ -61,3 +61,61 @@ test("GPU cancellation route verifies ownership and calls the engine cancellatio
     assert.equal(requestedUrl, "https://gpu.example.test/v1/jobs/upstream-job-1/cancel");
   } finally { globalThis.fetch = originalFetch; }
 });
+
+test("GPU job submission authenticates upstream and records an account-owned idempotent job", async () => {
+  let providerRequest, inserted;
+  const db = {
+    prepare(sql) {
+      return { bind(...args) {
+        if (sql.startsWith("SELECT job_id")) return { first: async () => null };
+        if (sql.startsWith("SELECT COUNT")) return { first: async () => ({ total: 0 }) };
+        return { run: async () => { inserted = { sql, args }; return { meta: { changes: 1 } }; } };
+      }};
+    }
+  };
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url, options) => {
+    providerRequest = { url, options };
+    return Response.json({ job_id: "engine-job-1", status: "queued" }, { status: 202 });
+  };
+  try {
+    const { onRequestPost } = await import("../functions/api/gpu/v1/jobs.js");
+    const response = await onRequestPost({
+      request: new Request("https://example.test/api/gpu/v1/jobs", {
+        method: "POST",
+        headers: { "content-type": "application/json", "Idempotency-Key": "request-key-123" },
+        body: JSON.stringify({ schema_version: "cinemaforge.job.v1", project: { prompt: "A cinematic scene", duration: "5 seconds" }, requested_outputs: ["video/mp4"] })
+      }),
+      env: { DB: db, GPU_ENGINE_URL: "https://gpu.example.test", GPU_ENGINE_TOKEN: "server-secret" },
+      data: { user: { id: "account-A" } }
+    });
+    const payload = await response.json();
+    assert.equal(response.status, 202);
+    assert.equal(payload.status, "queued");
+    assert.equal(providerRequest.url, "https://gpu.example.test/v1/jobs");
+    assert.equal(providerRequest.options.headers.Authorization, "Bearer server-secret");
+    assert.equal(providerRequest.options.headers["Idempotency-Key"], "request-key-123");
+    assert.equal(inserted.args[0], "account-A");
+    assert.equal(inserted.args[2], "engine-job-1");
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test("GPU daily account limit blocks new jobs before contacting the engine", async () => {
+  let fetchCalled = false;
+  const db = { prepare(sql) { return { bind() { return { first: async () => sql.startsWith("SELECT job_id") ? null : { total: 10 } }; } }; } };
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => { fetchCalled = true; return Response.json({ job_id: "should-not-run" }); };
+  try {
+    const { onRequestPost } = await import("../functions/api/gpu/v1/jobs.js");
+    const response = await onRequestPost({
+      request: new Request("https://example.test/api/gpu/v1/jobs", {
+        method: "POST", headers: { "content-type": "application/json", "Idempotency-Key": "request-key-456" },
+        body: JSON.stringify({ schema_version: "cinemaforge.job.v1", project: { prompt: "A cinematic scene" }, requested_outputs: ["video/mp4"] })
+      }),
+      env: { DB: db, GPU_DAILY_JOB_LIMIT: "10", GPU_ENGINE_URL: "https://gpu.example.test", GPU_ENGINE_TOKEN: "server-secret" },
+      data: { user: { id: "account-A" } }
+    });
+    assert.equal(response.status, 429);
+    assert.equal(fetchCalled, false);
+  } finally { globalThis.fetch = originalFetch; }
+});
