@@ -61,3 +61,18 @@ test("job identifiers are validated before requests", async () => {
   await assert.rejects(client.getJob("../other-user-job"), /Invalid GPU job identifier/);
   assert.equal(called, false);
 });
+
+test("generated MP4 output accepts HTTPS signed URLs", async () => {
+  const client = await loadClient(async () => json({}));
+  assert.equal(
+    client.validateOutput({mime_type:"video/mp4",url:"https://storage.example.test/file.mp4?signature=abc"}),
+    "https://storage.example.test/file.mp4?signature=abc"
+  );
+});
+
+test("generated output rejects non-HTTPS URLs and unexpected media", async () => {
+  const client = await loadClient(async () => json({}));
+  assert.throws(() => client.validateOutput({mime_type:"video/mp4",url:"http://storage.example.test/file.mp4"}), /unsafe download URL/);
+  assert.throws(() => client.validateOutput({mime_type:"text/html",url:"https://storage.example.test/file.html"}), /unsupported output/);
+  assert.throws(() => client.validateOutput({mime_type:"video/mp4",url:"javascript:alert(1)"}), /unsafe download URL/);
+});
