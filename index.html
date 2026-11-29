@@ -126,17 +126,17 @@ footer{padding:25px clamp(22px,7vw,100px);border-top:1px solid var(--line);displ
   <header class="topbar">
     <a class="brand" href="#top" aria-label="CINEMAFORGE home">CINEMA<span>FORGE</span></a>
     <nav class="nav" aria-label="Main navigation">
-      <a href="#worlds">Explore</a><a href="#creator">Creator</a><a href="#studio">Studio</a><a href="#vision">Our vision</a>
+      <a href="#worlds">Explore worlds</a><a href="#creator">For creators</a><a href="#studio">Studio</a><a href="#future">Coming soon</a>
       <a class="nav-cta" href="studio.html">Open the studio <span class="arrow">↗</span></a>
     </nav>
   </header>
   <div class="hero-content">
-    <div class="eyebrow">The future of visual storytelling</div>
-    <h1>YOUR IMAGINATION.<br><em>OUR CINEMA.</em></h1>
-    <p class="lead">Photorealistic performances. Animated worlds. Impossible product films. Wildlife, high-speed action and spectacular cinematic sequences. Your imagination sets the limits.</p>
+    <div class="eyebrow">An independent cinematic technology venture · In development</div>
+    <h1>THE NEXT ERA<br><em>OF CINEMA.</em></h1>
+    <p class="lead">A new creative universe is taking shape — bringing story development, character continuity, cinematic direction and next-generation video creation into one connected studio. We are building toward a future where ambitious stories can be brought to the screen with fewer barriers.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="studio.html">Enter the studio <span class="arrow">↗</span></a>
-      <a class="btn btn-secondary" href="#worlds">Explore the worlds <span class="arrow">↓</span></a>
+      <a class="btn btn-primary" href="#future">Discover what is coming <span class="arrow">↗</span></a>
+      <a class="btn btn-secondary" href="studio.html">Preview the creator studio <span class="arrow">↗</span></a>
     </div>
   </div>
   <div class="world-indicator"><i class="pulse"></i><span id="worldName">Alpine worlds</span><span class="progress"><span id="progressBar"></span></span><span id="worldCount">01 / 06</span></div>
@@ -162,6 +162,17 @@ footer{padding:25px clamp(22px,7vw,100px);border-top:1px solid var(--line);displ
     <article class="world-card"><div class="world-copy"><span class="tag">09 / Historical & epic</span><strong>Legends on screen</strong><small>Ancient worlds, period drama, grand architecture and epic cinematic storytelling.</small></div></article>
   </div>
 </section>
+<section class="section" id="future" style="padding-top:15px">
+  <div class="section-kicker">The next chapter is in development</div>
+  <h2>One creative universe.<br>More ways to make cinema.</h2>
+  <p class="section-intro">CINEMAFORGE is being developed as a connected home for cinematic storytelling — from the first spark of an idea to a structured production workflow. The public launch will follow as the platform and generation engine mature.</p>
+  <div class="product-grid">
+    <article class="product"><div class="num">COMING 01 / CREATIVE CONTROL</div><h3>Direct the details</h3><p>Build story concepts, shape scenes, organise shots and keep characters visually consistent across a production.</p></article>
+    <article class="product"><div class="num">COMING 02 / GENERATION ENGINE</div><h3>From direction to moving image</h3><p>Our planned generation engine will connect cinematic models, scene orchestration and rendering into one workflow. Photorealistic generation is not yet available in this preview.</p></article>
+    <article class="product"><div class="num">COMING 03 / CREATIVE WORLDS</div><h3>Every genre has a horizon</h3><p>Explore story possibilities across science fiction, fantasy, action, documentary, animation, commercial films and more.</p></article>
+    <article class="product"><div class="num">COMING 04 / COLLABORATION</div><h3>Built for ambitious ideas</h3><p>We are shaping CINEMAFORGE for independent creators, filmmakers, brands and future production partners.</p></article>
+  </div>
+</section>
 <section class="section" id="vision" style="padding-top:15px">
   <div class="section-kicker">A creative platform, built in layers</div>
   <h2>From first thought<br>to final frame.</h2>
@@ -174,12 +185,12 @@ footer{padding:25px clamp(22px,7vw,100px);border-top:1px solid var(--line);displ
   </div>
 </section>
 <section class="final-cta">
-  <div class="section-kicker">Your next story starts here</div>
-  <h2>Don't just imagine the scene.<br>Direct the world.</h2>
-  <p>Step into the CINEMAFORGE workspace and start shaping your next cinematic idea.</p>
-  <div class="actions" style="justify-content:center"><a class="btn btn-primary" href="studio.html">Start creating <span class="arrow">↗</span></a></div>
+  <div class="section-kicker">CINEMAFORGE · EARLY ACCESS PREVIEW</div>
+  <h2>The future is being forged.<br>Come build what comes next.</h2>
+  <p>Explore the early creator workspace, follow our progress and share the vision with someone who should know about CINEMAFORGE.</p>
+  <div class="actions" style="justify-content:center"><a class="btn btn-primary" href="studio.html">Preview the studio <span class="arrow">↗</span></a><button class="btn btn-secondary" id="shareSite" type="button">Share CINEMAFORGE ↗</button></div><p id="shareStatus" role="status" style="margin:18px auto 0;font-size:12px"></p>
 </section>
-<footer><span class="brand" style="font-size:13px">CINEMA<span>FORGE</span></span><span>YOUR IMAGINATION. OUR CINEMA.</span><span>EARLY PLATFORM PREVIEW</span></footer>
+<footer><span class="brand" style="font-size:13px">CINEMA<span>FORGE</span></span><span>YOUR IMAGINATION. OUR CINEMA.</span><span>IN DEVELOPMENT · COMING SOON</span></footer>
 </div>
 <script>
 (()=>{
@@ -218,6 +229,8 @@ footer{padding:25px clamp(22px,7vw,100px);border-top:1px solid var(--line);displ
  show(0);
  if(!reduced){paused=false;pause.textContent="Ⅱ";raf=requestAnimationFrame(tick)}
  else{pause.disabled=true;pause.textContent="▶"}
+ const share=document.getElementById("shareSite"),status=document.getElementById("shareStatus");
+ share.addEventListener("click",async()=>{const data={title:"CINEMAFORGE — The next era of cinema",text:"Discover CINEMAFORGE, an independent cinematic technology venture in development.",url:location.href};try{if(navigator.share){await navigator.share(data);status.textContent="Thanks for sharing the vision."}else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);status.textContent="Website link copied. Share it with your network."}else{status.textContent=location.href}}catch(e){if(e.name!=="AbortError")status.textContent=location.href}});
  document.addEventListener("visibilitychange",()=>{
    last=performance.now();
    if(document.hidden){cancelAnimationFrame(raf)}
