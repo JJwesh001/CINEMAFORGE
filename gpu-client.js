@@ -51,6 +51,17 @@
     if (!id || !/^[A-Za-z0-9_-]{1,128}$/.test(String(id))) throw new Error("Invalid GPU job identifier.");
     return request("/jobs/" + encodeURIComponent(id), {method:"GET"});
   }
+  function validateOutput(output) {
+    if (!output || output.mime_type !== "video/mp4" || typeof output.url !== "string") {
+      throw new Error("The GPU service returned an unsupported output.");
+    }
+    let parsed;
+    try { parsed = new URL(output.url); } catch { throw new Error("The GPU service returned an invalid download URL."); }
+    if (parsed.protocol !== "https:" || parsed.username || parsed.password) {
+      throw new Error("The GPU service returned an unsafe download URL.");
+    }
+    return parsed.href;
+  }
   async function cancel(id) {
     if (!id || !/^[A-Za-z0-9_-]{1,128}$/.test(String(id))) throw new Error("Invalid GPU job identifier.");
     return request("/jobs/" + encodeURIComponent(id) + "/cancel", {method:"POST"});
@@ -71,5 +82,5 @@
     }
     throw new Error("GPU job is still running. Its job ID is preserved; reconnect later to check it.");
   }
-  window.CFGPUClient = Object.freeze({health,submit,getJob,cancel,waitForJob,apiRoot:API_ROOT});
+  window.CFGPUClient = Object.freeze({health,submit,getJob,cancel,waitForJob,validateOutput,apiRoot:API_ROOT});
 })();
