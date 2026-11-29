@@ -4,7 +4,7 @@ import { engineConfig, validateGpuJob, filterGpuOutputs } from "../functions/_li
 
 test("GPU engine configuration requires HTTPS and a server-side token", () => {
   assert.throws(() => engineConfig({}), /not configured/);
-  assert.throws(() => engineConfig({GPU_ENGINE_URL:"http://gpu.example",GPU_ENGINE_TOKEN:"secret"}), /HTTPS/);
+  assert.throws(() => engineConfig({GPU_ENGINE_URL:"http://gpu.example",GPU_ENGINE_TOKEN:"secret"}), /HTTPS/);\n  assert.throws(() => engineConfig({GPU_ENGINE_URL:"https://gpu.example/path",GPU_ENGINE_TOKEN:"secret"}), /without a path/);
   assert.equal(engineConfig({GPU_ENGINE_URL:"https://gpu.example/",GPU_ENGINE_TOKEN:"secret"}).origin,"https://gpu.example");
 });
 
