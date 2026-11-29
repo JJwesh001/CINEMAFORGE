@@ -34,8 +34,9 @@ test("GPU panel clearly distinguishes a provisioned model from the local rendere
 });
 
 test("studio exposes account sync controls and loads the offline-first sync client", () => {
-  assert.match(html, /id="cfCloudSyncBtn"/);
+  assert.match(html, /id="cfCloudSyncBtn" disabled/);
   assert.match(html, /id="cfCloudSyncStatus"/);
+  assert.match(html, /Zero-cost mode: projects and characters stay on this device/);
   assert.ok(html.includes('<script src="project-sync.js" defer></script>'));
 });
 
