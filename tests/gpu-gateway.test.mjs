@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { engineConfig, validateGpuJob, filterGpuOutputs } from "../functions/_lib/gpu.js";
+import { onRequestPost as cancelGpuJob } from "../functions/api/gpu/v1/jobs/[id]/cancel.js";
 
 test("GPU engine configuration requires HTTPS and a server-side token", () => {
   assert.throws(() => engineConfig({}), /not configured/);
@@ -25,4 +26,37 @@ test("GPU output allowlist rejects untrusted hosts and unsafe URLs", () => {
   ],"media.example.test");
   assert.equal(result.length,1);
   assert.equal(result[0].url,"https://media.example.test/a.mp4");
+});
+
+test("GPU cancellation route verifies ownership and calls the engine cancellation endpoint", async () => {
+  let selectedOwner, updatedOwner, requestedUrl;
+  const db = {
+    prepare(sql) {
+      return { bind(...args) {
+        if (sql.startsWith("SELECT")) {
+          selectedOwner = args[0];
+          return { first: async () => ({ provider_job_id: "upstream-job-1" }) };
+        }
+        return { run: async () => { updatedOwner = args[1]; return { meta: { changes: 1 } }; } };
+      }};
+    }
+  };
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url, options) => {
+    requestedUrl = url;
+    assert.equal(options.headers.Authorization, "Bearer server-secret");
+    return Response.json({ status: "cancelled" });
+  };
+  try {
+    const response = await cancelGpuJob({
+      env: { DB: db, GPU_ENGINE_URL: "https://gpu.example.test", GPU_ENGINE_TOKEN: "server-secret" },
+      data: { user: { id: "account-A" } },
+      params: { id: "job_12345678" }
+    });
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).status, "cancelled");
+    assert.equal(selectedOwner, "account-A");
+    assert.equal(updatedOwner, "account-A");
+    assert.equal(requestedUrl, "https://gpu.example.test/v1/jobs/upstream-job-1/cancel");
+  } finally { globalThis.fetch = originalFetch; }
 });
