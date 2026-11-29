@@ -19,6 +19,9 @@ export async function onRequestPost({ request, env, data }) {
       "SELECT job_id, status FROM gpu_jobs WHERE user_id = ? AND idempotency_key = ?"
     ).bind(data.user.id, idempotencyKey).first();
     if (existing) return Response.json({ job_id: existing.job_id, status: existing.status, reused: true }, { status: 202 });
+    const dailyLimit = Math.max(1, Math.min(1000, Number.parseInt(env.GPU_DAILY_JOB_LIMIT || "10", 10) || 10));
+    const usage = await env.DB.prepare("SELECT COUNT(*) AS total FROM gpu_jobs WHERE user_id = ? AND created_at >= date('now')").bind(data.user.id).first();
+    if (Number(usage?.total || 0) >= dailyLimit) return Response.json({ error: "Daily CINEMAFORGE generation limit reached." }, { status: 429 });
     const provider = await callGpuEngine(env, "/v1/jobs", {
       method: "POST",
       headers: { "Idempotency-Key": idempotencyKey },
