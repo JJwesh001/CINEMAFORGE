@@ -11,7 +11,7 @@ const blankProject = () => ({
   continuity:null, shots:[], characters:[], assets:[], jobs:[], createdAt:new Date().toISOString(), updatedAt:new Date().toISOString()
 });
 let project = blankProject();
-let toastTimer;
+let toastTimer;\nlet remoteSaveTimer;
 function notify(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2600)}
 function readProjects(){try{const v=JSON.parse(localStorage.getItem(STORE)||"[]");return Array.isArray(v)?v:[]}catch{return []}}
 function writeProjects(list){localStorage.setItem(STORE,JSON.stringify(list))}
@@ -144,7 +144,7 @@ async function importPackage(file){
 function renderSavedProjects(){
   const all=readProjects();$("savedProjectCount").textContent=all.length+" PROJECTS";const host=$("savedProjectList");host.replaceChildren();
   if(!all.length){host.append(safeText("div","No saved projects on this device.","empty-state"));return}
-  all.slice().reverse().forEach(p=>{const row=safeText("div","","recent-item"),info=safeText("div","");info.append(safeText("strong",p.name),safeText("small",(p.shots?.length||0)+" shots · Updated "+new Date(p.updatedAt||p.createdAt).toLocaleString()));const actions=safeText("div","","shot-actions"),open=safeText("button","Open","mini-btn"),del=safeText("button","Delete","mini-btn delete");open.addEventListener("click",()=>loadProject(p));del.addEventListener("click",()=>{if(!confirm("Delete saved project "+p.name+"?"))return;writeProjects(readProjects().filter(x=>x.id!==p.id));if(project.id===p.id)loadProject(blankProject());renderSavedProjects();renderOverview()});actions.append(open,del);row.append(info,actions);host.append(row)});
+  all.slice().reverse().forEach(p=>{const row=safeText("div","","recent-item"),info=safeText("div","");info.append(safeText("strong",p.name),safeText("small",(p.shots?.length||0)+" shots · Updated "+new Date(p.updatedAt||p.createdAt).toLocaleString()));const actions=safeText("div","","shot-actions"),open=safeText("button","Open","mini-btn"),del=safeText("button","Delete","mini-btn delete");open.addEventListener("click",()=>loadProject(p));del.addEventListener("click",()=>{if(!confirm("Delete saved project "+p.name+"?"))return;writeProjects(readProjects().filter(x=>x.id!==p.id));window.CFAPI?.deleteProject(p.id).catch(()=>{});if(project.id===p.id)loadProject(blankProject());renderSavedProjects();renderOverview()});actions.append(open,del);row.append(info,actions);host.append(row)});
 }
 function renderAll(){renderOverview();renderContinuity();renderShots();renderCharacters();renderAssets();renderJobs();renderSavedProjects()}
 function showView(name){
