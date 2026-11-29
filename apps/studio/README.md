@@ -4,20 +4,21 @@ This is the integrated, browser-based production workspace under active developm
 
 ## Run locally
 
-From the repository root, serve the files over HTTP (rather than opening the HTML as a `file://` URL):
+From the repository root, start the included dependency-free Node server:
 
 ```bash
-python -m http.server 8000
+npm start
 ```
 
-Open [http://localhost:8000/apps/studio/](http://localhost:8000/apps/studio/).
+Open [http://127.0.0.1:8787/apps/studio/](http://127.0.0.1:8787/apps/studio/). The API persists project JSON under the ignored local data/projects/ folder. The server binds to 127.0.0.1 by default and does not expose itself to the network. For a static preview without the API, use `python -m http.server 8000`; the app falls back to browser local storage.
 
 The app uses the existing root-level `knowledge-base.js` and `director-engine.js` for deterministic brief analysis. No package installation or GPU is required for the planning workspace.
 
 ## Implemented in this build
 
 - Single production workspace with overview, story direction, shot list, cast/assets, production queue, and delivery/backup views.
-- Project creation, local browser persistence, open/delete, and JSON export/import.
+- Project creation, browser-local persistence, optional local API persistence, open/delete, and JSON export/import.
+- A dependency-free Node server with versioned health, model registry, and project CRUD endpoints; local JSON project storage is excluded from Git.
 - Director Core integration to create a continuity bible and editable shot breakdown.
 - Editable shot beats, durations, camera coverage and generation briefs; shot reordering.
 - Character records for appearance, wardrobe and performance notes.
@@ -29,7 +30,7 @@ The app uses the existing root-level `knowledge-base.js` and `director-engine.js
 
 This is a functioning production-planning application, not yet the completed CINEMAFORGE generation platform. The production queue currently prepares and tracks requests but deliberately does not fabricate rendered outputs. No AI video model, GPU worker, audio generation, timeline editor, media rendering service, authentication or cloud storage is connected in this build.
 
-Project metadata is saved in the current browser's local storage. Export project packages regularly. Reference asset entries store file metadata only; copy the original files separately. Do not clear browser data before exporting projects.
+Project metadata is saved in the current browser's local storage and, when launched through npm start, mirrored to the local Node API in data/projects/. Export project packages regularly. Reference asset entries store file metadata only; copy the original files separately. Do not clear browser data before exporting projects.
 
 ## Next integration work
 
