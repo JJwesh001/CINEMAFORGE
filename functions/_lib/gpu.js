@@ -8,7 +8,7 @@ export function engineConfig(env) {
   if (!origin || !token) throw new GpuGatewayError("CINEMAFORGE GPU engine is not configured.", 503);
   let parsed;
   try { parsed = new URL(origin); } catch { throw new GpuGatewayError("GPU engine URL is invalid.", 503); }
-  if (parsed.protocol !== "https:" || parsed.username || parsed.password) throw new GpuGatewayError("GPU engine must use a secure HTTPS origin.", 503);
+  if (parsed.protocol !== "https:" || parsed.username || parsed.password || parsed.pathname !== "/" || parsed.search || parsed.hash) throw new GpuGatewayError("GPU engine must use a secure HTTPS origin without a path.", 503);
   return { origin, token };
 }
 
