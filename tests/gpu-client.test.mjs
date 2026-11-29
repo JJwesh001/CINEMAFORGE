@@ -49,6 +49,7 @@ test("submit sends a versioned project and requests MP4", async () => {
   });
   assert.equal(accepted.job_id, "job-1");
   assert.equal(captured.url, "/api/gpu/v1/jobs");
+  assert.match(captured.options.headers["Idempotency-Key"], /^([A-Za-z0-9_-]{8,}|cf-job-\\d+)$/);
   const body = JSON.parse(captured.options.body);
   assert.equal(body.schema_version, "cinemaforge.job.v1");
   assert.deepEqual(body.requested_outputs, ["video/mp4"]);
