@@ -1,0 +1,38 @@
+name: CINEMAFORGE Studio Checks
+
+on:
+  push:
+    paths:
+      - "apps/studio/**"
+      - "knowledge-base.js"
+      - "director-engine.js"
+      - ".github/workflows/cinemaforge-studio-check.yml"
+  pull_request:
+    paths:
+      - "apps/studio/**"
+      - "knowledge-base.js"
+      - "director-engine.js"
+      - ".github/workflows/cinemaforge-studio-check.yml"
+  workflow_dispatch:
+
+jobs:
+  studio-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check studio JavaScript syntax
+        run: node --check apps/studio/studio.js
+      - name: Check core JavaScript syntax
+        run: |
+          node --check knowledge-base.js
+          node --check director-engine.js
+      - name: Verify studio integration files
+        run: |
+          test -s apps/studio/index.html
+          test -s apps/studio/studio.css
+          test -s apps/studio/studio.js
+          grep -q 'knowledge-base.js' apps/studio/index.html
+          grep -q 'director-engine.js' apps/studio/index.html
