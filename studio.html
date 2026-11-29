@@ -61,7 +61,7 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
 <aside class="panel">
 <h2>My projects</h2><p class="note">Projects are saved in this browser on this device. Use Export to keep a backup or move a project to another device.</p>
 <div id="projects"><div class="empty">No saved projects yet.</div></div>
-<div class="actions"><button id="exportAll">Export all projects</button><button id="importBtn">Import project</button><input id="importFile" type="file" accept="application/json" hidden></div>
+<div class="actions"><button id="exportAll">Export all projects</button><button id="importBtn">Import project</button><input id="importFile" type="file" accept="application/json" hidden></div><div class="actions"><button id="cfCloudSyncBtn">Connect &amp; sync account</button></div><p class="note" id="cfCloudSyncStatus" role="status" aria-live="polite">Projects are stored locally by default. Sign in through the CINEMAFORGE secure access page to sync them across devices.</p>
 </aside>
 </div>
 
@@ -97,6 +97,7 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
   <div class="actions"><a id="cfGpuDownload" hidden download="cinemaforge-output.mp4" style="color:#f8d48e">Download generated MP4</a></div>
 </section>
 
+<script src="project-sync.js" defer></script>
 <script src="gpu-client.js" defer></script>
 <script src="gpu-studio.js" defer></script>
 <script src="knowledge-base.js" defer></script>
@@ -119,7 +120,7 @@ const STORE='cinemaforge_projects_v03';
 let scenes=[];
 function getProjects(){try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch{return []}}
 function setProjects(p){localStorage.setItem(STORE,JSON.stringify(p));renderProjects()}
-function readForm(){return {id:Date.now(),name:$('projectName').value.trim()||'Untitled project',prompt:$('mainPrompt').value.trim(),ratio:$('ratio').value,length:$('length').value,direction:$('direction').value.trim(),scenes:scenes.map(s=>({...s})),productionPlan:window.CFProductionPlan||null,updated:new Date().toLocaleString()}}
+function readForm(){return {id:Date.now(),name:$('projectName').value.trim()||'Untitled project',prompt:$('mainPrompt').value.trim(),ratio:$('ratio').value,length:$('length').value,direction:$('direction').value.trim(),scenes:scenes.map(s=>({...s})),productionPlan:window.CFProductionPlan||null,updated:new Date().toISOString()}}
 function loadForm(p){$('projectName').value=p.name||'';$('mainPrompt').value=p.prompt||'';$('ratio').value=p.ratio||'16:9 Landscape';$('length').value=p.length||'5 seconds';$('direction').value=p.direction||'';scenes=p.scenes||[];renderScenes();if(window.CFDirector&&p.prompt)window.CFDirector.analyse()}
 function renderProjects(){let p=getProjects();$('projects').innerHTML=p.length?'':'<div class="empty">No saved projects yet.</div>';p.slice().reverse().forEach(x=>{let d=document.createElement('div');d.className='project';let t=document.createElement('strong');t.textContent=x.name;let sm=document.createElement('small');sm.textContent=(x.length||'')+' • '+(x.ratio||'')+' • '+(x.updated||'');let row=document.createElement('div');row.className='actions';let o=document.createElement('button');o.textContent='Open';o.onclick=()=>loadForm(x);let del=document.createElement('button');del.textContent='Delete';del.className='danger';del.onclick=()=>{if(confirm('Delete this project?'))setProjects(getProjects().filter(y=>y.id!==x.id))};row.append(o,del);d.append(t,sm,row);$('projects').append(d)})}
 function renderScenes(){let host=$('scenes');host.innerHTML='';if(!scenes.length){host.innerHTML='<div class="empty">No scenes yet. Add your first shot.</div>';return}scenes.forEach((s,i)=>{let d=document.createElement('div');d.className='scene';let top=document.createElement('div');top.className='scene-top';let h=document.createElement('h3');h.textContent='Scene '+(i+1);let rm=document.createElement('button');rm.textContent='Remove';rm.className='danger';rm.onclick=()=>{scenes.splice(i,1);renderScenes()};top.append(h,rm);let ta=document.createElement('textarea');ta.placeholder='What happens in this scene? Include location, action, camera and sound.';ta.value=s.text||'';ta.oninput=()=>s.text=ta.value;d.append(top,ta);host.append(d)})}
@@ -131,7 +132,7 @@ $('copyScenes').onclick=async()=>{let t=scenes.map((s,i)=>`Scene ${i+1}: ${s.tex
 $('exportAll').onclick=()=>download('cinemaforge-projects.json',JSON.stringify(getProjects(),null,2));
 function download(name,data){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
 $('importBtn').onclick=()=>$('importFile').click();
-$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());let incoming=Array.isArray(data)?data:[data];setProjects([...getProjects(),...incoming.map(x=>({...x,id:Date.now()+Math.random()}))]);alert('Import complete.')}catch{alert('That file could not be read.')}e.target.value=''};
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());let incoming=Array.isArray(data)?data:[data];setProjects([...getProjects(),...incoming.map(x=>({...x,id:(crypto.randomUUID?crypto.randomUUID():String(Date.now()))}))]);alert('Import complete.')}catch{alert('That file could not be read.')}e.target.value=''};
 $('length').addEventListener('change',()=>{$('cfEngineDuration').value=String(parseInt($('length').value,10)||5)});
 $('cfEngineDuration').addEventListener('change',()=>{$('length').value=$('cfEngineDuration').value+' seconds'});
 renderProjects();renderScenes();
