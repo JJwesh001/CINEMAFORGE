@@ -3,7 +3,7 @@ export class GpuGatewayError extends Error {
 }
 
 export function engineConfig(env) {
-  const origin = String(env.GPU_ENGINE_URL || "").replace(/\\/+$/, "");
+  let origin = String(env.GPU_ENGINE_URL || ""); while (origin.endsWith("/")) origin = origin.slice(0, -1);
   const token = String(env.GPU_ENGINE_TOKEN || "");
   if (!origin || !token) throw new GpuGatewayError("CINEMAFORGE GPU engine is not configured.", 503);
   let parsed;
