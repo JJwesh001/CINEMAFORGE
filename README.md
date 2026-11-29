@@ -101,3 +101,16 @@ Do not put Access tokens, signing keys, database credentials or GPU credentials 
 ### Local checks
 
 Run `npm test` and `npm run check` with Node.js 22. These tests validate application contracts and syntax; they do not replace live Cloudflare/Android acceptance testing.
+
+## Zero-cost hosting path (no card, no paid services)
+
+The zero-cost release path uses **GitHub Pages** for the static homepage and studio. It does not require Cloudflare Zero Trust, a Cloudflare API token, a payment card, a paid subscription, or a usage-based hosting service.
+
+- `.github/workflows/deploy-github-pages.yml` builds a small static site from the homepage, studio and required browser modules, then deploys it using GitHub's Pages Actions.
+- Before the first deployment, the repository owner must open **Repository Settings → Pages** and set the build/deployment source to **GitHub Actions**. This is a one-time repository setting and does not require a payment method for a public repository.
+- The workflow deploys automatically after changes reach `main`, or can be run manually from the Actions tab once Pages is enabled.
+- The studio remains offline-first: projects, characters and Motion Studio data are stored in the browser on that device. Use the built-in project export/import to move backups between devices.
+- Cross-device account sync is deliberately disabled in this static zero-cost release. It requires a secure identity and server-side database; do not turn it on or claim it works until a no-card provider and its limits/security have been verified.
+- GPU generation remains disabled until the separately rented GPU engine and secure API are actually provisioned. The local 3D/procedural renderer is a preview tool, not photorealistic generative video.
+
+Cloudflare Pages Functions, D1 and Access code remain an optional future backend implementation, not a prerequisite for the free static site. Do not activate a paid Cloudflare plan or enter a payment method to follow this deployment path.
