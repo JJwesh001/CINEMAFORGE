@@ -33,7 +33,7 @@
   }
   async function submit(project) {
     if (!project || !String(project.prompt || "").trim()) throw new Error("Add a production prompt before sending a GPU job.");
-    return request("/jobs", {method:"POST", body:JSON.stringify({
+    return request("/jobs", {method:"POST", headers:{"Idempotency-Key":(crypto.randomUUID?crypto.randomUUID():"cf-job-"+Date.now())}, body:JSON.stringify({
       schema_version:"cinemaforge.job.v1",
       project:{
         name:String(project.name || "Untitled project"),
