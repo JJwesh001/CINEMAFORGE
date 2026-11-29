@@ -16,3 +16,22 @@ CREATE TABLE IF NOT EXISTS project_tombstones (
   deleted_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (user_id, project_id)
 );
+
+CREATE TABLE IF NOT EXISTS characters (
+  user_id TEXT NOT NULL,
+  character_id TEXT NOT NULL,
+  payload TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, character_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_characters_user_updated
+  ON characters (user_id, updated_at DESC);
+
+CREATE TABLE IF NOT EXISTS character_tombstones (
+  user_id TEXT NOT NULL,
+  character_id TEXT NOT NULL,
+  deleted_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, character_id)
+);
