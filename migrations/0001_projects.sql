@@ -9,3 +9,10 @@ CREATE TABLE IF NOT EXISTS projects (
 
 CREATE INDEX IF NOT EXISTS idx_projects_user_updated
   ON projects (user_id, updated_at DESC);
+
+CREATE TABLE IF NOT EXISTS project_tombstones (
+  user_id TEXT NOT NULL,
+  project_id TEXT NOT NULL,
+  deleted_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, project_id)
+);
