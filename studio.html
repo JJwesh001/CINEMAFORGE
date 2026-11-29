@@ -114,6 +114,16 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
     <div><label for="cfMotionImage">Add background image (max 2 MB)</label><input id="cfMotionImage" type="file" accept="image/*"></div>
     <div><label for="cfMotionExport">Export video</label><button class="primary" id="cfMotionExport" style="width:100%">Render Motion Studio video</button></div>
   </div>
+  <div class="panel" style="margin-top:14px;background:#101827">
+    <h3>Audio tracks</h3>
+    <p class="note">Add your own licensed voiceover, music and sound effects. Audio is mixed into the exported WebM; choose the files again after refreshing the page.</p>
+    <div class="grid2">
+      <div><label for="cfMotionVoiceover">Voiceover</label><input id="cfMotionVoiceover" type="file" accept="audio/*"><label for="cfMotionVoiceVolume">Voiceover volume</label><input id="cfMotionVoiceVolume" type="range" min="0" max="1" step="0.05" value="1"></div>
+      <div><label for="cfMotionMusic">Background music</label><input id="cfMotionMusic" type="file" accept="audio/*"><label for="cfMotionMusicVolume">Music volume</label><input id="cfMotionMusicVolume" type="range" min="0" max="1" step="0.05" value="0.35"></div>
+      <div><label for="cfMotionSfx">Sound effects</label><input id="cfMotionSfx" type="file" accept="audio/*"><label for="cfMotionSfxVolume">Sound effects volume</label><input id="cfMotionSfxVolume" type="range" min="0" max="1" step="0.05" value="0.8"></div>
+    </div>
+    <p class="note" id="cfMotionAudioStatus" role="status" aria-live="polite">No audio tracks selected.</p>
+  </div>
   <p class="note" id="cfMotionStatus" role="status" aria-live="polite">Motion Studio is starting…</p>
 </section>
 
