@@ -67,3 +67,6 @@ The browser studio now includes a provider-neutral CINEMAFORGE GPU bridge:
 The studio intentionally reports GPU generation as unavailable until `/api/gpu/v1/health` confirms that the authenticated CINEMAFORGE engine and model are actually loaded. The gateway and GPU inference service are not deployed by these browser-side changes. Android device testing and a live deployed-page inspection also remain manual acceptance checks; they are not represented as completed.
 
 See [GPU integration hand-off](GPU_INTEGRATION.md) for the exact contract.
+
+- The browser rejects generated download links unless the output is an MP4 served over HTTPS. Gateway-side storage-host allowlisting remains mandatory.
+- CI also checks that the studio contains the GPU hand-off controls, that generation starts disabled, and that the existing local renderer remains present.
