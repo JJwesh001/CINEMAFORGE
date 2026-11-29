@@ -168,7 +168,7 @@ $("importProjectFile").addEventListener("change",async e=>{if(e.target.files[0])
 $("storyBrief").addEventListener("input",()=>{$("directorFeedback").textContent="Brief changed. Re-run Director analysis to refresh the shot plan."});
 async function boot(){
   let all=readProjects();
-  if(window.CFAPI){try{const remote=await window.CFAPI.listProjects();const map=new Map(all.map(p=>[p.id,p]));remote.forEach(p=>map.set(p.id,p));all=[...map.values()];writeProjects(all);$("saveState").textContent="Local + server storage connected";}catch{$("saveState").textContent="Local storage · server offline";}}
+  if(window.CFAPI){try{const remote=await window.CFAPI.listProjects();const map=new Map(all.map(p=>[p.id,p]));remote.forEach(p=>{const local=map.get(p.id);if(!local||Date.parse(p.updatedAt||0)>=Date.parse(local.updatedAt||0))map.set(p.id,p);else window.CFAPI.saveProject(local).catch(()=>{});});all=[...map.values()];writeProjects(all);$("saveState").textContent="Local + server storage connected";}catch{$("saveState").textContent="Local storage · server offline";}}
   const active=localStorage.getItem(ACTIVE),saved=all.find(p=>p.id===active);
   if(saved)loadProject(saved);else{project=blankProject();$("projectName").value=project.name;renderAll()}
   $("statStatus").textContent="In development";
