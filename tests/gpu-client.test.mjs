@@ -7,7 +7,7 @@ const source = await readFile(new URL("../gpu-client.js", import.meta.url), "utf
 async function loadClient(fetchImpl) {
   const window = {};
   vm.runInNewContext(source, {
-    window, fetch: fetchImpl, AbortController, setTimeout, clearTimeout,
+    window, fetch: fetchImpl, AbortController, setTimeout, clearTimeout, crypto: { randomUUID: () => "test-idempotency-1234" },
     encodeURIComponent, URL, Date, Promise, Error, String, Number, Math
   });
   return window.CFGPUClient;
