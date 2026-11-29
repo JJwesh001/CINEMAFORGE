@@ -53,7 +53,7 @@ export function filterGpuOutputs(outputs, allowlist) {
     if (!output || output.mime_type !== "video/mp4" || typeof output.url !== "string") return [];
     let url;
     try { url = new URL(output.url); } catch { return []; }
-    if (url.protocol !== "https:" || url.username || url.password || !hosts.has(url.hostname.toLowerCase())) return [];
+    if (url.protocol !== "https:" || url.username || url.password || url.port || !hosts.has(url.hostname.toLowerCase())) return [];
     return [{
       url: url.href,
       mime_type: "video/mp4",
