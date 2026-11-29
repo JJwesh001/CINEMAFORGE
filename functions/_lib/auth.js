@@ -21,7 +21,7 @@ async function getJwks(teamDomain) {
 }
 
 export async function verifyAccessJwt(token, env, now = Math.floor(Date.now() / 1000)) {
-  const domain = String(env.ACCESS_TEAM_DOMAIN || "").replace(/^https?:\\/\\//, "").replace(/\\/$/, "");
+  const domain = String(env.ACCESS_TEAM_DOMAIN || "").replace(/^https?:\\/\\//i, "").replace(/\\/+$/, "");
   const audience = String(env.ACCESS_AUD || "");
   if (!domain || !audience) throw new Error("Access authentication is not configured.");
   const parts = String(token || "").split(".");
@@ -40,7 +40,8 @@ export async function verifyAccessJwt(token, env, now = Math.floor(Date.now() / 
   const publicKey = await crypto.subtle.importKey(
     "jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]
   );
-  const signature = Uint8Array.from(atob(parts[2].replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+  const signaturePart = parts[2].replace(/-/g, "+").replace(/_/g, "/");
+  const signature = Uint8Array.from(atob(signaturePart), c => c.charCodeAt(0));
   const signed = new TextEncoder().encode(parts[0] + "." + parts[1]);
   const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", publicKey, signature, signed);
   if (!valid) throw new Error("Access token signature is invalid.");
