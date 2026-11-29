@@ -18,6 +18,7 @@ main{max-width:1250px;margin:auto;padding:75px clamp(22px,6vw,80px) 100px}.intro
 .product-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:25px}.product{padding:20px;border-radius:14px;border:1px solid var(--line);background:#11131f}.product b{display:block;margin-bottom:8px}.product span{font-size:13px;line-height:1.65;color:var(--muted)}
 .direction{margin-top:55px;padding:30px;border-radius:18px;border:1px solid #a77aff55;background:radial-gradient(ellipse at top right,#4d2d7744,transparent 55%),#111321}.direction h2{margin:0 0 12px;font-size:25px}.direction p{color:var(--muted);line-height:1.8;margin:0}
 .disclaimer{font-size:12px;color:#9995a9;line-height:1.7;margin-top:25px}
+.genre-explorer{margin:58px 0 35px;padding-top:34px;border-top:1px solid var(--line)}.genre-explorer-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px}.genre-explorer-card{display:block;position:relative;min-height:135px;overflow:hidden;border:1px solid var(--line);border-radius:13px;background:#151522}.genre-explorer-card img{width:100%;height:135px;display:block;object-fit:cover;transition:transform .5s}.genre-explorer-card:hover img{transform:scale(1.07)}.genre-explorer-card span{position:absolute;inset:auto 0 0;padding:24px 10px 10px;background:linear-gradient(0deg,#050610ed,transparent);font-size:11px;font-weight:800}.genre-explorer-card[aria-current="page"]{border-color:#b99aff;box-shadow:0 0 0 1px #b99aff55}@media(max-width:900px){.genre-explorer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.genre-explorer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer{padding:25px clamp(22px,6vw,80px);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#9290a1;font-size:11px;letter-spacing:.08em}
 @media(max-width:900px){.visual-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.grid,.product-list{grid-template-columns:1fr}.hero{min-height:78vh;padding-bottom:65px}.brand{font-size:15px}}
 </style>
@@ -32,6 +33,7 @@ footer{padding:25px clamp(22px,6vw,80px);border-top:1px solid var(--line);displa
 <h2 class="section-title">Possible products and projects</h2><p class="sub">Illustrative creative briefs — examples of the kinds of finished work this genre could inspire.</p>
 <div class="product-list" id="products"></div>
 <section class="direction"><h2>Your idea, taken further.</h2><p id="closing"></p></section>
+<section class="genre-explorer" aria-labelledby="genre-explorer-title"><h2 class="section-title" id="genre-explorer-title">Explore all 15 creative worlds</h2><p class="sub">Move directly to another genre without leaving CINEMAFORGE.</p><div class="genre-explorer-grid" id="genreExplorer"></div></section>
 <p class="disclaimer">CINEMAFORGE is an independent cinematic technology venture in development. The concepts on this page are illustrative creative directions, not a catalogue of currently available production services. Photorealistic AI video generation is not yet enabled in this preview.</p>
 </main>
 <footer><span class="brand">CINEMA<span>FORGE</span></span><span>YOUR IMAGINATION. OUR CINEMA.</span><span>IN DEVELOPMENT · COMING SOON</span></footer>
@@ -70,5 +72,7 @@ document.getElementById("intro").textContent=data.intro;
 document.getElementById("closing").textContent=data.closing;
 document.getElementById("ideas").innerHTML=data.ideas.map((v,i)=>'<article class="idea"><div class="num">CREATIVE DIRECTION / '+String(i+1).padStart(2,"0")+'</div><h3>'+v[0]+'</h3><p>'+v[1]+'</p></article>').join("");
 document.getElementById("products").innerHTML=data.products.map(v=>'<article class="product"><b>'+v[0]+'</b><span>'+v[1]+'</span></article>').join("");
+const explorer=document.getElementById("genreExplorer");
+explorer.innerHTML=Object.keys(worlds).map(key=>{const item=worlds[key],photo=(galleryImages[key]||[])[0]?.[0];return '<a class="genre-explorer-card" href="genre.html?genre='+encodeURIComponent(key)+'" '+(key===slug?'aria-current="page" aria-label="Current genre: '+item.name+'"':'aria-label="Explore '+item.name+'"')+'><img loading="lazy" src="https://images.unsplash.com/'+photo+'?auto=format&fit=crop&w=600&q=80" alt=""><span>'+item.name+'</span></a>';}).join("");
 </script>
 </body></html>
