@@ -1,6 +1,6 @@
 # CINEMAFORGE GPU integration
 
-**Status: gateway code implemented; deployment and GPU inference are pending.** The same-origin API is implemented as authenticated Cloudflare Pages Functions under `functions/api/gpu/v1/`. It will not report ready until a real CINEMAFORGE-compatible engine confirms that its model is loaded.
+**Status: optional backend prototype implemented; not required for the zero-cost static release.** The active no-card deployment path is GitHub Pages. Cloudflare Pages Functions, D1 and Zero Trust are deferred until a secure configuration can be used without paid activation or card verification. GPU inference is also pending. The same-origin API is implemented as authenticated Cloudflare Pages Functions under `functions/api/gpu/v1/`. It will not report ready until a real CINEMAFORGE-compatible engine confirms that its model is loaded.
 
 ## Architecture
 
@@ -32,7 +32,11 @@ Job requests use schema `cinemaforge.job.v1`, support the studio's four aspect r
 - Only MP4 outputs with HTTPS URLs on the exact `GPU_OUTPUT_HOSTS` allowlist are exposed.
 - The browser performs an additional HTTPS/MIME validation. This does not replace server-side allowlisting.
 
-## Cloudflare Pages configuration
+## Optional Cloudflare Pages configuration (deferred)
+
+This section documents a future backend option only. Do not activate Zero Trust, enter payment details, or enable any paid Cloudflare service for the current zero-cost release.
+
+
 
 Required Pages Functions bindings and environment variables:
 
