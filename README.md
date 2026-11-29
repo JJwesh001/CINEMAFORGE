@@ -87,8 +87,8 @@ The studio remains offline-first: projects, character continuity records and Mot
 
 The implementation is committed, but the account infrastructure must be provisioned before account sync or the gateway can run:
 1. Create a Cloudflare D1 database named `cinemaforge-prod`.
-2. Replace the placeholder `database_id` in `wrangler.toml` with the real D1 database ID.
-3. Apply `migrations/0001_projects.sql` to the remote database and bind it as `DB` in the Cloudflare Pages project.
+2. Replace the placeholder `database_id` in `wrangler.d1.toml` with the real D1 database ID. Keep `wrangler.toml` as the Pages deployment configuration.
+3. Apply `migrations/0001_projects.sql` with `wrangler d1 migrations apply cinemaforge-prod --remote --config wrangler.d1.toml`, then bind that database as `DB` in the Cloudflare Pages project.
 4. Configure a Cloudflare Access application. Protect `studio.html` and `/api/*` with an allow policy for the intended account.
 5. Set `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD` as Pages Functions environment variables.
 6. Deploy the Pages project with the `functions/` directory included.
