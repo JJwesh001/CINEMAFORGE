@@ -80,6 +80,8 @@ The studio remains offline-first: projects, character continuity records and Mot
 - `functions/api/v1/_middleware.js` and `functions/_lib/auth.js`: verify Cloudflare Access JWT signatures, issuer, audience and expiry against the Access JWKS.
 - `migrations/0001_projects.sql`: D1 schema for per-user projects, reusable characters and deletion tombstones.
 - `project-sync.js`: merges local and account projects and character records, including deletion tombstones, while preserving browser-only work if the account API is unavailable.
+- `character-library.js`: stores reusable character identity, appearance, wardrobe, voice and continuity notes; saved characters can be inserted into the production brief.
+- `motion-studio.js`: integrated local motion-graphics editor with multiple scenes, title treatments, image pan/zoom, timeline preview and WebM export.
 
 ### Cloudflare setup still required
 
