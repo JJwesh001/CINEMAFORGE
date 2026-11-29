@@ -117,3 +117,16 @@ The current renderer remains procedural. The detailed Three.js character rig is 
 The trainer writes a versioned resumable checkpoint containing model state, optimizer state, precision-scaler state, RNG state, training arguments and optional EMA weights. `sample.py` can load this format and prefers EMA denoiser weights when present. For diffusion training, the autoencoder checkpoint must have been produced with the same `--ae-channels` setting.
 
 The Director Core exposes editable shot descriptions, durations and camera framing, and exports the complete production plan as JSON. The studio can store this plan with the local project. The local renderers remain preview renderers; shot-by-shot GPU generation is a later inference-service integration milestone.
+
+
+## Training preflight (before renting a GPU)
+
+Run the rights-aware preflight before starting a paid training job:
+
+```bash
+python -m research.preflight --manifest data/manifest.jsonl --data-root data --json
+```
+
+The preflight checks that every manifest record has verified training rights, that source files exist inside the selected data root, and that both `train` and `validation` splits are populated. It reports detected CUDA GPUs and VRAM. It does not rent compute, download footage, or start training.
+
+Only proceed when the dataset is rights-cleared, train/validation records are present, and GPU memory has been checked against the selected training configuration. Keep the validation split separate from training data.
