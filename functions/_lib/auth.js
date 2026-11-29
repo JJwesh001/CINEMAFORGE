@@ -9,7 +9,7 @@ let jwksExpiresAt = 0;
 
 async function getJwks(teamDomain) {
   if (jwksCache && Date.now() < jwksExpiresAt) return jwksCache;
-  const response = await fetch(`https://${teamDomain}/cdn-cgi/access/certs`, {
+  const response = await fetch(\`https://\${teamDomain}/cdn-cgi/access/certs\`, {
     headers: { Accept: "application/json" }
   });
   if (!response.ok) throw new Error("Unable to retrieve Access signing keys.");
@@ -21,7 +21,7 @@ async function getJwks(teamDomain) {
 }
 
 export async function verifyAccessJwt(token, env, now = Math.floor(Date.now() / 1000)) {
-  const domain = String(env.ACCESS_TEAM_DOMAIN || "").replace(/^https?:\\/\\//i, "").replace(/\\/+$/, "");
+  const domain = String(env.ACCESS_TEAM_DOMAIN || "").replace(/^https?:\/\//i, "").replace(/\/+$/, "");
   const audience = String(env.ACCESS_AUD || "");
   if (!domain || !audience) throw new Error("Access authentication is not configured.");
   const parts = String(token || "").split(".");
@@ -29,7 +29,7 @@ export async function verifyAccessJwt(token, env, now = Math.floor(Date.now() / 
   const header = decode(parts[0]);
   const claims = decode(parts[1]);
   if (header.alg !== "RS256" || !header.kid) throw new Error("Unsupported Access token.");
-  if (claims.iss !== `https://${domain}`) throw new Error("Invalid Access token issuer.");
+  if (claims.iss !== \`https://\${domain}\`) throw new Error("Invalid Access token issuer.");
   const audiences = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
   if (!audiences.includes(audience)) throw new Error("Access token audience mismatch.");
   if (!claims.sub || !Number.isFinite(claims.exp) || claims.exp <= now) throw new Error("Access token has expired or lacks a subject.");
@@ -41,7 +41,8 @@ export async function verifyAccessJwt(token, env, now = Math.floor(Date.now() / 
     "jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]
   );
   const signaturePart = parts[2].replace(/-/g, "+").replace(/_/g, "/");
-  const signature = Uint8Array.from(atob(signaturePart), c => c.charCodeAt(0));
+  const signaturePadded = signaturePart + "=".repeat((4 - signaturePart.length % 4) % 4);
+  const signature = Uint8Array.from(atob(signaturePadded), c => c.charCodeAt(0));
   const signed = new TextEncoder().encode(parts[0] + "." + parts[1]);
   const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", publicKey, signature, signed);
   if (!valid) throw new Error("Access token signature is invalid.");
