@@ -61,7 +61,7 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
 <aside class="panel">
 <h2>My projects</h2><p class="note">Projects are saved in this browser on this device. Use Export to keep a backup or move a project to another device.</p>
 <div id="projects"><div class="empty">No saved projects yet.</div></div>
-<div class="actions"><button id="exportAll">Export all projects</button><button id="importBtn">Import project</button><input id="importFile" type="file" accept="application/json" hidden></div><div class="actions"><button id="cfCloudSyncBtn">Connect &amp; sync account</button></div><p class="note" id="cfCloudSyncStatus" role="status" aria-live="polite">Projects are stored locally by default. Sign in through the CINEMAFORGE secure access page to sync them across devices.</p>
+<div class="actions"><button id="exportAll">Export all projects</button><button id="importBtn">Import project</button><input id="importFile" type="file" accept="application/json" hidden></div><div class="actions"><button id="cfCloudSyncBtn" disabled aria-disabled="true" title="Account sync is not enabled in the zero-cost static release">Cloud sync not enabled</button></div><p class="note" id="cfCloudSyncStatus" role="status" aria-live="polite">Zero-cost mode: projects and characters stay on this device. Use Export / Import to move backups between devices. No paid identity, database or account service is required.</p>
 </aside>
 </div>
 
