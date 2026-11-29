@@ -37,6 +37,6 @@
     ["cfCharacterName","cfCharacterAppearance","cfCharacterWardrobe","cfCharacterVoice","cfCharacterNotes"].forEach(id=>$(id).value="");
     $("cfCharacterStatus").textContent="Character saved to your local continuity library. Use account sync to back it up across devices.";
   });
-  window.CFCharacterLibrary=Object.freeze({all:read,add:item=>write([item,...read().filter(x=>x.id!==item.id)]),remove:id=>write(read().filter(x=>x.id!==id)),insert});
+  window.CFCharacterLibrary=Object.freeze({all:read,add:item=>write([item,...read().filter(x=>x.id!==item.id)]),remove:id=>write(read().filter(x=>x.id!==id)),insert,refresh:render});
   render();
 })();
