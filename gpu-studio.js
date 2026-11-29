@@ -33,9 +33,10 @@
       const result = await window.CFGPUClient.waitForJob(activeJob, showJob);
       const output = (result.outputs || []).find(item => item.mime_type === "video/mp4" && item.url);
       if (!output) throw new Error("The job completed but did not return a downloadable MP4 output.");
+      const safeUrl = window.CFGPUClient.validateOutput(output);
       const preview = $("cfGpuPreview"), download = $("cfGpuDownload");
-      preview.src = output.url; preview.hidden = false; preview.load();
-      download.href = output.url; download.hidden = false;
+      preview.src = safeUrl; preview.hidden = false; preview.load();
+      download.href = safeUrl; download.hidden = false;
       say("Generation complete. Preview and download are ready.");
       activeJob = null; cancel.hidden = true; setReady(true);
     } catch (error) {
