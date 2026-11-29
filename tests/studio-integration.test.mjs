@@ -38,3 +38,11 @@ test("studio exposes account sync controls and loads the offline-first sync clie
   assert.match(html, /id="cfCloudSyncStatus"/);
   assert.ok(html.includes('<script src="project-sync.js" defer></script>'));
 });
+
+test("studio integrates Motion Studio and Character Continuity Library", () => {
+  for (const id of ["cfCharacterLibrary","cfCharacterName","cfCharacterAppearance","cfCharacterSave","cfCharacterList","cfMotionStudio","cfMotionCanvas","cfMotionExport","cfMotionScrub"]) {
+    assert.ok(html.includes('id="' + id + '"'), id + " should be present");
+  }
+  assert.ok(html.includes('<script src="character-library.js" defer></script>'));
+  assert.ok(html.includes('<script src="motion-studio.js" defer></script>'));
+});
