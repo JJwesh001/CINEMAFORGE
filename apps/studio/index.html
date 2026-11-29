@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0d14">
+  <meta name="description" content="CINEMAFORGE production workspace">
+  <title>CINEMAFORGE — Production Studio</title>
+  <link rel="stylesheet" href="./studio.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="../../index.html" aria-label="CINEMAFORGE home"><span class="brand-mark">CF</span><span>CINEMA<span class="accent">FORGE</span><small>PRODUCTION STUDIO</small></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav id="mainNav" class="main-nav" aria-label="Studio navigation">
+        <button class="nav-item active" data-view="overview"><span>▦</span> Overview</button>
+        <button class="nav-item" data-view="story"><span>✎</span> Story & direction</button>
+        <button class="nav-item" data-view="shots"><span>▤</span> Shot list</button>
+        <button class="nav-item" data-view="assets"><span>◈</span> Cast & assets</button>
+        <button class="nav-item" data-view="production"><span>◉</span> Production queue</button>
+        <button class="nav-item" data-view="delivery"><span>⇧</span> Delivery & backup</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="storage-indicator"><span class="status-dot"></span><div><strong>Local workspace</strong><small>Saved in this browser</small></div></div>
+        <a class="back-link" href="../../index.html">← Back to CINEMAFORGE</a>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <div><div class="crumb">CINEMAFORGE <span>/</span> STUDIO</div><div class="top-title" id="viewTitle">Production overview</div></div>
+        <div class="top-actions"><span class="save-state" id="saveState">All changes saved locally</span><button class="btn btn-quiet" id="newProjectBtn">＋ New project</button><button class="btn btn-primary" id="saveProjectBtn">Save project</button></div>
+      </header>
+      <div class="content">
+        <section class="view active" id="view-overview">
+          <div class="welcome-row"><div><div class="eyebrow">YOUR PRODUCTION DESK</div><h1>Make the next frame count.</h1><p class="muted">Build a film from its first idea to a production-ready shot package.</p></div><div class="project-chip"><span class="status-dot"></span><span id="activeProjectLabel">Untitled project</span></div></div>
+          <div class="stats-grid">
+            <article class="stat-card"><span>PROJECT SHOTS</span><strong id="statShots">0</strong><small>Planned in this project</small></article>
+            <article class="stat-card"><span>CAST & CHARACTERS</span><strong id="statCast">0</strong><small>Continuity records</small></article>
+            <article class="stat-card"><span>PRODUCTION JOBS</span><strong id="statJobs">0</strong><small>Tracked requests</small></article>
+            <article class="stat-card"><span>PROJECT STATUS</span><strong class="status-text" id="statStatus">In development</strong><small>Local project workspace</small></article>
+          </div>
+          <div class="overview-grid">
+            <article class="panel feature-panel"><div class="panel-head"><div><div class="eyebrow">CURRENT PROJECT</div><h2 id="overviewProjectName">Untitled project</h2></div><span class="pill">WORK IN PROGRESS</span></div><p id="overviewBrief" class="muted">Add a story brief to begin planning your production.</p><div class="progress-track"><span id="completionBar"></span></div><div class="progress-foot"><span>Production planning</span><strong id="completionText">0% complete</strong></div><div class="button-row"><button class="btn btn-primary" data-go="story">Continue story development</button><button class="btn btn-quiet" data-go="shots">Review shot list</button></div></article>
+            <article class="panel"><div class="panel-head"><div><div class="eyebrow">RECENT PROJECTS</div><h2>Your workspace</h2></div><button class="text-button" data-go="delivery">Manage files →</button></div><div id="recentProjects" class="recent-list"><div class="empty-state">Your saved projects will appear here.</div></div></article>
+          </div>
+          <div class="panel roadmap-panel"><div class="panel-head"><div><div class="eyebrow">PRODUCTION PIPELINE</div><h2>One connected workflow</h2></div><span class="muted tiny">Planning tools are available offline</span></div><div class="pipeline"><div class="pipe-step done"><span>01</span><strong>Develop story</strong><small>Brief & direction</small></div><i>→</i><div class="pipe-step"><span>02</span><strong>Plan shots</strong><small>Scenes & continuity</small></div><i>→</i><div class="pipe-step"><span>03</span><strong>Prepare assets</strong><small>Cast & references</small></div><i>→</i><div class="pipe-step"><span>04</span><strong>Generate</strong><small>Model connection required</small></div><i>→</i><div class="pipe-step"><span>05</span><strong>Deliver</strong><small>Export & archive</small></div></div></div>
+        </section>
+        <section class="view" id="view-story">
+          <div class="page-heading"><div><div class="eyebrow">PRE-PRODUCTION / 01</div><h1>Story & direction</h1><p class="muted">Define the film's creative intent. The Director turns your brief into an editable production plan.</p></div><button class="btn btn-primary" id="analyseBtn">✦ Analyse with Director</button></div>
+          <div class="two-col">
+            <article class="panel"><div class="panel-head"><h2>Project brief</h2><span class="pill">CREATIVE INPUT</span></div><label for="projectName">Project title</label><input id="projectName" placeholder="e.g. The Last Light" maxlength="100"><label for="projectGenre">Genre</label><select id="projectGenre"><option value="">Choose a genre</option><option>Action</option><option>Adventure</option><option>Animation</option><option>Comedy</option><option>Documentary</option><option>Drama</option><option>Fantasy</option><option>Horror</option><option>Science fiction</option><option>Thriller</option><option>Commercial / advertisement</option><option>Other</option></select><label for="storyBrief">Story / video brief</label><textarea id="storyBrief" class="large-textarea" placeholder="Describe the story in sequence. Include characters, setting, actions, atmosphere and how it ends."></textarea><div class="form-grid"><div><label for="targetDuration">Target duration</label><select id="targetDuration"><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="60" selected>60 seconds</option><option value="120">2 minutes</option><option value="300">5 minutes</option><option value="600">10 minutes</option></select></div><div><label for="aspectRatio">Aspect ratio</label><select id="aspectRatio"><option>16:9</option><option>9:16</option><option>1:1</option><option>2.39:1</option><option>4:3</option></select></div></div><label for="directorNotes">Director's notes / creative constraints</label><textarea id="directorNotes" placeholder="Visual references, tone, must-keep details, things the film must not invent…"></textarea></article>
+            <article class="panel"><div class="panel-head"><h2>Creative direction</h2><span class="pill pill-muted">PROJECT SETTINGS</span></div><label for="visualStyle">Visual treatment</label><select id="visualStyle"><option value="Photorealistic live action">Photorealistic live action</option><option value="Cinematic 3D animation">Cinematic 3D animation</option><option value="Stylised 3D animation">Stylised 3D animation</option><option value="2D animation">2D animation</option><option value="Anime">Anime</option><option value="Documentary realism">Documentary realism</option><option value="Stop motion">Stop motion</option><option value="Mixed media">Mixed media</option></select><label for="lighting">Lighting direction</label><select id="lighting"><option value="Cinematic natural lighting">Cinematic natural lighting</option><option>Low-key dramatic lighting</option><option>Soft diffused lighting</option><option>High contrast lighting</option><option>Golden hour</option><option>Neon / practical lights</option></select><label for="cameraStyle">Camera language</label><select id="cameraStyle"><option>Intentional cinematic coverage</option><option>Handheld documentary</option><option>Slow dolly and tracking shots</option><option>Dynamic action camera</option><option>Locked-off compositions</option><option>Fluid aerial and orbit shots</option></select><label for="soundDirection">Sound & music direction</label><textarea id="soundDirection" placeholder="Dialogue, ambience, sound effects, score and narration direction…"></textarea><div class="callout"><strong>Continuity rule</strong><p>Keep character identity, wardrobe, props, location, lighting and screen direction consistent from shot to shot. Record changes deliberately.</p></div><div id="directorFeedback" class="feedback" role="status">The Director is ready when you add a story brief.</div></article>
+          </div>
+          <article class="panel director-output"><div class="panel-head"><div><div class="eyebrow">DIRECTOR CORE</div><h2>Continuity bible</h2></div><span class="pill">EDITABLE PLAN</span></div><div id="continuitySummary" class="continuity-grid"><div class="empty-state">Analyse your story to build the first continuity bible and shot sequence.</div></div></article>
+        </section>
+        <section class="view" id="view-shots">
+          <div class="page-heading"><div><div class="eyebrow">PRE-PRODUCTION / 02</div><h1>Shot list</h1><p class="muted">Review, reorder and refine every planned shot before production.</p></div><div class="button-row"><button class="btn btn-quiet" id="addShotBtn">＋ Add shot</button><button class="btn btn-primary" id="rebuildShotsBtn">Rebuild from brief</button></div></div>
+          <div class="panel"><div class="panel-head"><div><h2>Sequence & coverage</h2><p class="muted tiny" id="shotCountLabel">No shots planned yet</p></div><span class="pill">EDITABLE</span></div><div id="shotList" class="shot-list"><div class="empty-state">Analyse a story brief to create your shot sequence.</div></div></div>
+        </section>
+        <section class="view" id="view-assets">
+          <div class="page-heading"><div><div class="eyebrow">PRE-PRODUCTION / 03</div><h1>Cast & assets</h1><p class="muted">Create reusable identity and reference records for production continuity.</p></div><button class="btn btn-primary" id="addCharacterBtn">＋ Add character</button></div>
+          <div class="two-col"><article class="panel"><div class="panel-head"><h2>Character bible</h2><span class="pill" id="characterCount">0 RECORDS</span></div><div id="characterList" class="asset-list"><div class="empty-state">No characters added. Define the cast to track appearance and continuity.</div></div></article><article class="panel"><div class="panel-head"><h2>Project reference assets</h2><span class="pill pill-muted">LOCAL FILES</span></div><p class="muted tiny">Add reference images, audio, documents or video. This first workspace records file metadata; it does not upload files to a cloud service.</p><label class="upload-zone" for="assetFiles"><span>＋</span><strong>Select reference files</strong><small>Images, audio, video and documents</small></label><input id="assetFiles" type="file" multiple hidden><div id="assetList" class="asset-list"></div></article></div>
+        </section>
+        <section class="view" id="view-production">
+          <div class="page-heading"><div><div class="eyebrow">PRODUCTION / 04</div><h1>Production queue</h1><p class="muted">Prepare generation requests and track their lifecycle without pretending a clip exists before a model renders it.</p></div><button class="btn btn-primary" id="prepareJobsBtn">Prepare shot requests</button></div>
+          <div class="notice notice-warning"><strong>Generation provider not connected</strong><p>This workspace currently supports planning and production-package preparation. No video model, GPU worker or rendering provider is connected, so it cannot yet generate AI footage. No paid service will be started automatically.</p></div>
+          <div class="panel"><div class="panel-head"><h2>Production requests</h2><span class="pill" id="jobCount">0 REQUESTS</span></div><div id="jobList" class="job-list"><div class="empty-state">Prepare shot requests after reviewing your shot list.</div></div></div>
+        </section>
+        <section class="view" id="view-delivery">
+          <div class="page-heading"><div><div class="eyebrow">DELIVERY / 05</div><h1>Delivery & backup</h1><p class="muted">Export your project package so your work is portable and recoverable.</p></div><button class="btn btn-primary" id="exportProjectBtn">⇩ Export project package</button></div>
+          <div class="two-col"><article class="panel"><h2>Project archive</h2><p class="muted">Download the project as a JSON package containing its brief, direction, continuity bible, shot plan, character records, asset metadata and production request history.</p><button class="btn btn-primary" id="downloadPackageBtn">Download project JSON</button><div class="divider"></div><h2>Restore a project</h2><p class="muted tiny">Import a previously exported CINEMAFORGE project package.</p><label class="upload-zone compact" for="importProjectFile"><span>＋</span><strong>Choose project package (.json)</strong></label><input id="importProjectFile" type="file" accept="application/json,.json" hidden></article><article class="panel"><h2>Backup checklist</h2><ul class="check-list"><li>Export the project package regularly.</li><li>Keep source footage and reference files in a separate folder.</li><li>Back up generated outputs and model checkpoints independently.</li><li>Do not treat a rented GPU's temporary disk as permanent storage.</li><li>Test that an exported project can be imported again.</li></ul><div class="callout"><strong>Ownership principle</strong><p>Your project files should remain portable. A cloud GPU or model provider must never be the only place your work exists.</p></div></article></div>
+          <article class="panel"><div class="panel-head"><h2>Saved projects on this device</h2><span class="pill" id="savedProjectCount">0 PROJECTS</span></div><div id="savedProjectList" class="recent-list"></div></article>
+        </section>
+      </div>
+      <footer class="app-footer"><span>CINEMAFORGE STUDIO</span><span>Independent project workspace · Provider-neutral foundation</span></footer>
+    </main>
+  </div>
+  <dialog id="characterDialog" class="modal"><form method="dialog" id="characterForm"><div class="panel-head"><h2 id="characterDialogTitle">Add character</h2><button class="icon-button" value="cancel" aria-label="Close">×</button></div><input id="characterId" type="hidden"><label for="characterName">Character name</label><input id="characterName" required maxlength="80" placeholder="Name or identifier"><label for="characterAppearance">Appearance & identity anchors</label><textarea id="characterAppearance" placeholder="Face, age range, build, skin/fur, hair, distinguishing details…"></textarea><label for="characterWardrobe">Wardrobe</label><textarea id="characterWardrobe" placeholder="Clothing, colours, accessories…"></textarea><label for="characterVoice">Voice / performance notes</label><textarea id="characterVoice" placeholder="Voice, accent, mannerisms, movement…"></textarea><div class="button-row end"><button class="btn btn-quiet" value="cancel">Cancel</button><button class="btn btn-primary" id="saveCharacterBtn" value="save">Save character</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../../knowledge-base.js"></script>
+  <script src="../../director-engine.js"></script>
+  <script src="./studio.js"></script>
+</body>
+</html>
