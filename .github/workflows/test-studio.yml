@@ -1,31 +1,22 @@
-name: CINEMAFORGE studio checks
+name: CINEMAFORGE non-GPU checks
 
 on:
   push:
     branches: [main, non-gpu-completion-2026-11-29]
-    paths:
-      - "gpu-client.js"
-      - "gpu-studio.js"
-      - "tests/**"
-      - ".github/workflows/test-studio.yml"
   pull_request:
-    paths:
-      - "gpu-client.js"
-      - "gpu-studio.js"
-      - "tests/**"
-      - ".github/workflows/test-studio.yml"
+
+permissions:
+  contents: read
 
 jobs:
-  browser-bridge:
+  application:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run GPU bridge contract tests
-        run: node --test tests/*.test.mjs
-      - name: Check JavaScript syntax
-        run: |
-          node --check gpu-client.js
-          node --check gpu-studio.js
+      - name: Run application and API contract tests
+        run: npm test
+      - name: Check browser and Cloudflare Pages Functions syntax
+        run: npm run check
