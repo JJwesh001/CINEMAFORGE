@@ -106,7 +106,7 @@ $("cfMotionExport").onclick=async()=>{
   const startTime=performance.now();let elapsed=0;
   while(elapsed<total){elapsed=(performance.now()-startTime)/1000;let remain=elapsed,idx=0;while(idx<scenes.length-1&&remain>=scenes[idx].duration){remain-=scenes[idx].duration;idx++}active=idx;playhead=Math.min(scenes[idx].duration,remain);drawSceneNow();$("cfMotionSceneCount").textContent="RENDERING "+(idx+1)+"/"+scenes.length;say("Rendering video and audio • "+Math.min(100,Math.round(elapsed/total*100))+"%");await new Promise(r=>setTimeout(r,33))}
   rec.stop();await stopped;const blob=new Blob(chunks,{type:"video/webm"});if(!blob.size)throw new Error("The browser returned an empty video.");if(downloadUrl)URL.revokeObjectURL(downloadUrl);downloadUrl=URL.createObjectURL(blob);const a=document.createElement("a");a.href=downloadUrl;a.download="cinemaforge-motion-"+Date.now()+".webm";a.click();say("Video exported successfully • "+total.toFixed(1)+" seconds • "+Math.round(blob.size/1024)+" KB, including selected audio tracks.");
- }catch(e){say("Export failed: "+e.message)}
+ }catch(e){if(rec&&rec.state!=="inactive"){try{rec.stop()}catch{}}say("Export failed: "+e.message)}
  finally{recording=false;audioElements.forEach(element=>{element.pause();element.currentTime=0});if(audioContext)await audioContext.close().catch(()=>{});stream.getTracks().forEach(t=>t.stop());active=0;playhead=0;setControls();drawSceneNow()}
 };
 try{const v=JSON.parse(localStorage.getItem("cf_motion_scenes_v1")||"null");if(Array.isArray(v)&&v.length){scenes=v.map(s=>({...fresh(),...s,imageObj:null}));scenes.forEach(s=>{if(s.image){const img=new Image();img.onload=()=>drawSceneNow();img.src=s.image;s.imageObj=img}})}}catch{}
