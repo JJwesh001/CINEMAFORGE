@@ -51,8 +51,8 @@ Never put `GPU_ENGINE_TOKEN`, Access credentials or storage signing keys in brow
 ### Deployment steps
 
 1. Create the Cloudflare D1 database named `cinemaforge-prod`.
-2. Replace `REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID` in `wrangler.toml` with the ID returned by Cloudflare.
-3. Apply `migrations/0001_projects.sql` to the remote D1 database.
+2. Replace `REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID` in `wrangler.d1.toml` with the ID returned by Cloudflare. The normal `wrangler.toml` remains dedicated to Pages deployment.
+3. Apply `migrations/0001_projects.sql` with `wrangler d1 migrations apply cinemaforge-prod --remote --config wrangler.d1.toml`.
 4. Bind that database as `DB` in the CINEMAFORGE Pages project.
 5. Configure `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD`; protect `studio.html` and `/api/*` with a Cloudflare Access application and an allow policy for the intended users.
 6. Deploy the Pages project with the repository's `functions/` directory included.
