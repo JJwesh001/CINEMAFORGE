@@ -2,11 +2,10 @@ import http from "node:http";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { randomUUID } from "node:crypto";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(ROOT, "data", "projects");
-const HOST = process.env.CF_HOST || "127.0.0.1";
+const HOST = "127.0.0.1";
 const PORT = Number(process.env.PORT || 8787);
 const MAX_BODY = 2 * 1024 * 1024;
 const MIME = {".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".json":"application/json; charset=utf-8",".svg":"image/svg+xml",".png":"image/png",".jpg":"image/jpeg",".webp":"image/webp",".ico":"image/x-icon",".md":"text/markdown; charset=utf-8"};
