@@ -1,75 +1,76 @@
-# CINEMAFORGE GPU integration contract
+# CINEMAFORGE GPU integration
 
-Status: **gateway code implemented; infrastructure not deployed**. The same-origin API is implemented as authenticated Cloudflare Pages Functions under `functions/api/gpu/v1/`. It is deliberately not marked ready until a real authenticated GPU engine and model checkpoint respond healthy.
+**Status: gateway code implemented; deployment and GPU inference are pending.** The same-origin API is implemented as authenticated Cloudflare Pages Functions under `functions/api/gpu/v1/`. It will not report ready until a real CINEMAFORGE-compatible engine confirms that its model is loaded.
 
 ## Architecture
 
-- The browser remains a single CINEMAFORGE studio. It sends project briefs and production plans to the same-origin `/api/gpu/v1` API.
-- Cloudflare Pages Functions provide the public API gateway, Cloudflare Access authentication boundary, D1 job registry, per-account daily quota, idempotency and status proxy.
-- A separately rented GPU machine runs the CINEMAFORGE-owned inference runtime and model checkpoint.
-- Large input media and generated outputs should move through object storage using short-lived signed URLs; do not proxy multi-gigabyte files through a Worker.
-- GPU credentials and provider secrets are server-side only. Never put a GPU token in browser JavaScript, localStorage, project JSON, or Git.
+- The browser studio calls the same-origin `/api/gpu/v1` API.
+- Cloudflare Pages Functions provide the authenticated API gateway, D1 job registry, per-account daily limit, idempotency handling and status proxy.
+- Cloudflare Access authenticates users. The gateway verifies the signed Access JWT before handling requests.
+- A separately rented GPU machine runs the inference runtime and model checkpoint.
+- GPU credentials remain server-side. Large media and outputs should use private object storage and short-lived signed URLs, not pass through the Pages Function.
 
-## Required API
+## API routes
 
-### `GET /api/gpu/v1/health`
+| Route | Purpose |
+|---|---|
+| `GET /api/gpu/v1/health` | Reports ready only if the upstream engine and model are ready |
+| `POST /api/gpu/v1/jobs` | Validates and submits a project; supports idempotency and a per-account daily limit |
+| `GET /api/gpu/v1/jobs/{id}` | Reads only the signed-in user's job and returns normalized status |
+| `POST /api/gpu/v1/jobs/{id}/cancel` | Cancels only the signed-in user's job |
 
-Returns HTTP 200 only when the gateway can reach a compatible engine.
+The engine's health response must include `service: "cinemaforge-gpu"`, `api_version: "v1"`, `status: "ready"`, and `engine.status: "ready"`. A running gateway without loaded model weights is not considered ready.
 
-```json
-{"service":"cinemaforge-gpu","api_version":"v1","status":"ready","engine":{"status":"ready","model_id":"forge-video","checkpoint":"<version-or-null>"}}
-```
+Job requests use schema `cinemaforge.job.v1`, support the studio's four aspect ratios, durations from 1 to 120 seconds, up to 100 scenes, and request MP4 output. The default daily limit is 10 jobs per account; `GPU_DAILY_JOB_LIMIT` can change it (bounded from 1 to 1000).
 
-If the model is not loaded, return a non-200 status with a useful `error`. Do not report ready merely because the Worker is running.
+## Implemented security boundaries
 
-### `POST /api/gpu/v1/jobs`
+- `functions/api/gpu/v1/_middleware.js` verifies Cloudflare Access identity.
+- `functions/_lib/gpu.js` validates the HTTPS engine origin, keeps the bearer token server-side, bounds upstream requests and filters output URLs.
+- D1 job records are scoped by the verified Access subject; opaque job IDs are not sufficient to read another user's jobs.
+- Idempotency keys are unique per user and are also forwarded to the GPU engine.
+- Only MP4 outputs with HTTPS URLs on the exact `GPU_OUTPUT_HOSTS` allowlist are exposed.
+- The browser performs an additional HTTPS/MIME validation. This does not replace server-side allowlisting.
 
-Accepts `schema_version`, `project` (name, prompt, direction, aspect_ratio, duration, scenes, production_plan), and `requested_outputs`. Validate size, duration, supported ratios, verified user ownership and a configurable per-account daily job limit (10 by default) before queueing.
+## Cloudflare Pages configuration
 
-Returns HTTP 202:
+Required Pages Functions bindings and environment variables:
 
-```json
-{"job_id":"opaque-id","status":"queued","created_at":"ISO-8601"}
-```
+| Name | Type | Purpose |
+|---|---|---|
+| `DB` | D1 binding | Project, character and GPU job records |
+| `ACCESS_TEAM_DOMAIN` | Environment variable | Cloudflare Access team domain |
+| `ACCESS_AUD` | Environment variable | Access application's audience tag |
+| `GPU_ENGINE_URL` | Environment variable | HTTPS origin of the rented engine; no path |
+| `GPU_ENGINE_TOKEN` | Secret | Server-to-server bearer token |
+| `GPU_OUTPUT_HOSTS` | Environment variable | Comma-separated exact output-storage hostnames |
+| `GPU_DAILY_JOB_LIMIT` | Optional variable | Per-account daily jobs; defaults to 10 |
 
-### `GET /api/gpu/v1/jobs/{job_id}`
+Never put `GPU_ENGINE_TOKEN`, Access credentials or storage signing keys in browser code, project JSON or Git.
 
-Returns `job_id`, `status` (`queued|validating|running|succeeded|failed|cancelled`), optional `progress` (0..1), `stage`, and optional `error`. On success, include `outputs` with a short-lived `url`, `mime_type`, `size_bytes`, and `expires_at`.
+### Deployment steps
 
-### `POST /api/gpu/v1/jobs/{job_id}/cancel`
+1. Create the Cloudflare D1 database named `cinemaforge-prod`.
+2. Replace `REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID` in `wrangler.toml` with the ID returned by Cloudflare.
+3. Apply `migrations/0001_projects.sql` to the remote D1 database.
+4. Bind that database as `DB` in the CINEMAFORGE Pages project.
+5. Configure `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD`; protect `studio.html` and `/api/*` with a Cloudflare Access application and an allow policy for the intended users.
+6. Deploy the Pages project with the repository's `functions/` directory included.
+7. Verify project and character sync without GPU. When the GPU is provisioned, set `GPU_ENGINE_URL`, `GPU_ENGINE_TOKEN`, and `GPU_OUTPUT_HOSTS`, then verify health, submit, status, cancel and output filtering.
 
-Cancels a queued/running job where supported and returns its new state.
+The repository does not contain the user's Cloudflare account credentials, so D1 creation, Access policy configuration, secret creation and deployment have not been performed from this code change.
 
-## Security and operational requirements
+## GPU engine contract
 
-1. Put the Worker route behind Cloudflare Access (or equivalent authenticated identity). The Worker must validate identity server-side and enforce per-user authorization on every job read/cancel.
-2. Store GPU origin, access token, storage credentials, and signing keys as Worker secrets/bindings. Never return them to clients.
-3. Use opaque, unguessable job IDs; rate-limit submissions; enforce prompt/media limits; log request IDs without logging private prompts or tokens.
-4. Restrict GPU origin egress and require authenticated Worker-to-GPU requests. Verify webhook signatures if callbacks are used.
-5. Keep source uploads and outputs in private object storage. Issue short-lived signed download URLs; define retention and deletion.
-6. Validate model/checkpoint version, output MIME type, and output URL host before exposing a download.
-7. Support idempotency keys so a retry does not launch duplicate expensive GPU work.
-8. Before returning an output, verify its object-storage host against a server-side allowlist owned by the deployment, not a host supplied by the client.
-9. The browser accepts only `video/mp4` outputs with HTTPS URLs and rejects malformed URLs or embedded URL credentials. This is defense in depth; it does not replace gateway-side host allowlisting.
+The rented engine must expose authenticated `/health`, `/v1/jobs`, `/v1/jobs/{id}` and `/v1/jobs/{id}/cancel` routes. It owns model loading, VRAM scheduling, inference, output encoding and checkpoint versioning. The Pages gateway owns product authentication, job ownership, idempotency and per-account quota.
 
+## Acceptance checks after deployment
 
-## GPU engine internal contract
-
-The GPU service should expose authenticated `/health`, `/v1/jobs`, `/v1/jobs/{id}`, and `/v1/jobs/{id}/cancel` routes with the same normalized schema. It owns model loading, VRAM scheduling, generation, safety checks, output encoding, and checkpoint versioning. The Cloudflare gateway owns product-facing auth, quota, project ownership, and job records.
-
-## Gateway implementation and deployment bindings\n\n- `functions/api/gpu/v1/_middleware.js` verifies the Cloudflare Access identity before any gateway operation.\n- `functions/api/gpu/v1/health.js` only reports ready when the upstream engine and model report ready.\n- `functions/api/gpu/v1/jobs.js` validates and submits jobs, applies per-user daily limits and idempotency.\n- `functions/api/gpu/v1/jobs/[id].js` enforces per-user job ownership for status and cancellation.\n- `functions/_lib/gpu.js` keeps the upstream token server-side and only releases HTTPS MP4 outputs from the configured host allowlist.\n- The D1 migration creates the GPU job registry and unique per-user idempotency key.\n\nRequired Pages Functions bindings/secrets: `DB`, `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`, `GPU_ENGINE_URL`, `GPU_ENGINE_TOKEN`, and `GPU_OUTPUT_HOSTS`. Optional `GPU_DAILY_JOB_LIMIT` defaults to 10. `GPU_ENGINE_URL` must be an HTTPS origin without a path. `GPU_OUTPUT_HOSTS` is a comma-separated exact hostname allowlist. Never expose `GPU_ENGINE_TOKEN` to the browser.\n\n## What is ready without GPU
-
-- Browser transport, request validation, job polling/backoff, cancellation, and same-origin API boundary are implemented in `gpu-client.js`.
-- The studio has a GPU hand-off panel; it stays unavailable until the real health endpoint confirms a compatible loaded engine.
-- Existing local procedural renderers, Director Core, knowledge library, project save/import, and ForgeVideo research/training code remain separate and usable.
-- The ForgeVideo model still needs rights-cleared captioned video, GPU training/evaluation, a checkpoint, and inference deployment. None is fabricated by this integration scaffold.
-
-## Acceptance tests when infrastructure is provisioned
-
-- Health is green only after model weights load and a small inference warm-up succeeds.
-- Submit a valid project; receive one job ID; poll through queued/running to succeeded.
-- Retry with the same idempotency key; confirm no duplicate GPU job.
-- Cancel a queued job and verify terminal state.
-- Verify unauthorized users cannot read or cancel another user's job.
-- Confirm signed output download expires and no private GPU secret appears in browser network responses.
-- Run one short generation and verify MP4 metadata, audio policy, frame rate, dimensions, duration, and project association.
+- Unauthenticated API requests are rejected.
+- A user cannot read or cancel another user's job.
+- Health remains unavailable until the model checkpoint is loaded and a warm-up succeeds.
+- Repeating an idempotency key does not launch duplicate work.
+- The per-account daily limit is enforced.
+- Cancellation reaches the engine and the terminal state is reported.
+- Only approved HTTPS MP4 storage URLs are returned.
+- A short end-to-end generation produces a playable MP4 with verified duration, frame rate, dimensions and audio policy.
