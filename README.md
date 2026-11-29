@@ -64,7 +64,7 @@ The browser studio now includes a provider-neutral CINEMAFORGE GPU bridge:
 - `GPU_INTEGRATION.md`: Cloudflare gateway, rented-engine API contract, security requirements and acceptance checklist.
 - `tests/gpu-client.test.mjs` and `.github/workflows/test-studio.yml`: CPU-only bridge contract tests and JavaScript syntax checks.
 
-The studio intentionally reports GPU generation as unavailable until `/api/gpu/v1/health` confirms that the authenticated CINEMAFORGE engine and model are actually loaded. The gateway and GPU inference service are not deployed by these browser-side changes. Android device testing and a live deployed-page inspection also remain manual acceptance checks; they are not represented as completed.
+The studio intentionally reports GPU generation as unavailable until `/api/gpu/v1/health` confirms that the authenticated CINEMAFORGE engine and model are actually loaded. The authenticated GPU gateway is implemented in Cloudflare Pages Functions but is not deployed or connected to an inference service yet. Android device testing and a live deployed-page inspection also remain manual acceptance checks; they are not represented as completed.
 
 See [GPU integration hand-off](GPU_INTEGRATION.md) for the exact contract.
 
@@ -89,7 +89,7 @@ The repository contains the implementation and migration, but account infrastruc
 1. Create a Cloudflare D1 database named `cinemaforge-prod`, replace the placeholder `database_id` in `wrangler.toml`, and apply `wrangler d1 migrations apply cinemaforge-prod --remote`.
 2. Configure a Cloudflare Access application for the CINEMAFORGE site and protect the studio/API with an allow policy for the intended account.
 3. Set the Pages Functions environment variables `ACCESS_TEAM_DOMAIN` (for example, `your-team.cloudflareaccess.com`) and `ACCESS_AUD` (the Access application's audience tag).
-4. Deploy the Pages project with the `functions/` directory and D1 binding included, then verify `/api/v1/session`, project create/list/delete flows, and character create/list/delete flows.
+4. Apply `migrations/0001_projects.sql` to the D1 database, and bind it as `DB` in the Pages project.\n5. Set `GPU_ENGINE_URL` (HTTPS origin), `GPU_ENGINE_TOKEN` (secret), `GPU_OUTPUT_HOSTS` (comma-separated exact storage hostnames), and optionally `GPU_DAILY_JOB_LIMIT` (default 10). These are required only when the rented engine is provisioned.\n6. Set `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD` as Pages Functions environment variables, protect the studio and `/api/*` routes with a Cloudflare Access allow policy, and deploy the Pages project with the `functions/` directory.\n7. Verify `/api/v1/session`, project and character create/list/delete flows. With a GPU endpoint connected, verify `/api/gpu/v1/health`, job submit/status/cancel, ownership isolation and output-host filtering.
 
 Do not put Access tokens, signing keys, database credentials or GPU credentials in browser code or Git. The API returns 401 when a request is not authenticated and scopes every project query by the verified Access subject. A production deployment is not claimed until the Cloudflare account setup and live smoke tests are completed.
 
