@@ -49,6 +49,9 @@ Cancels a queued/running job where supported and returns its new state.
 5. Keep source uploads and outputs in private object storage. Issue short-lived signed download URLs; define retention and deletion.
 6. Validate model/checkpoint version, output MIME type, and output URL host before exposing a download.
 7. Support idempotency keys so a retry does not launch duplicate expensive GPU work.
+8. Before returning an output, verify its object-storage host against a server-side allowlist owned by the deployment, not a host supplied by the client.
+9. The browser accepts only `video/mp4` outputs with HTTPS URLs and rejects malformed URLs or embedded URL credentials. This is defense in depth; it does not replace gateway-side host allowlisting.
+
 
 ## GPU engine internal contract
 
