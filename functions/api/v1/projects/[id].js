@@ -13,10 +13,12 @@ export async function onRequest({ request, env, data, params }) {
     catch { return jsonError("Stored project data is unreadable.", 500); }
   }
   if (request.method === "DELETE") {
-    const result = await env.DB.prepare(
-      "DELETE FROM projects WHERE user_id = ? AND project_id = ?"
-    ).bind(data.user.id, id).run();
-    if (!result.meta?.changes) return jsonError("Project not found.", 404);
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM projects WHERE user_id = ? AND project_id = ?").bind(data.user.id, id),
+      env.DB.prepare(
+        "INSERT INTO project_tombstones (user_id, project_id, deleted_at) VALUES (?, ?, CURRENT_TIMESTAMP) ON CONFLICT(user_id, project_id) DO UPDATE SET deleted_at = CURRENT_TIMESTAMP"
+      ).bind(data.user.id, id)
+    ]);
     return Response.json({ deleted: true, id });
   }
   return jsonError("Method not allowed.", 405);
