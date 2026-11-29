@@ -73,7 +73,7 @@ See [GPU integration hand-off](GPU_INTEGRATION.md) for the exact contract.
 
 ## Account-backed project storage (non-GPU)
 
-The studio remains offline-first: projects, character continuity records and Motion Studio storyboards continue to save in the current browser. The new Cloudflare Pages Functions API adds authenticated account storage and cross-device sync:
+The studio remains offline-first: projects, character continuity records and Motion Studio storyboards continue to save in the current browser. The GPU gateway API code is also implemented, but remains unavailable until Cloudflare bindings and an actual engine are configured. The new Cloudflare Pages Functions API adds authenticated account storage and cross-device sync:
 - `functions/api/v1/session.js`: returns the authenticated Access identity.
 - `functions/api/v1/projects.js`: lists and saves the signed-in user's projects.
 - `functions/api/v1/projects/[id].js`: reads and deletes only projects owned by that user.
@@ -85,13 +85,18 @@ The studio remains offline-first: projects, character continuity records and Mot
 
 ### Cloudflare setup still required
 
-The repository contains the implementation and migration, but account infrastructure must be provisioned in the Cloudflare account before the API can run:
-1. Create a Cloudflare D1 database named `cinemaforge-prod`, replace the placeholder `database_id` in `wrangler.toml`, and apply `wrangler d1 migrations apply cinemaforge-prod --remote`.
-2. Configure a Cloudflare Access application for the CINEMAFORGE site and protect the studio/API with an allow policy for the intended account.
-3. Set the Pages Functions environment variables `ACCESS_TEAM_DOMAIN` (for example, `your-team.cloudflareaccess.com`) and `ACCESS_AUD` (the Access application's audience tag).
-4. Apply `migrations/0001_projects.sql` to the D1 database, and bind it as `DB` in the Pages project.\n5. Set `GPU_ENGINE_URL` (HTTPS origin), `GPU_ENGINE_TOKEN` (secret), `GPU_OUTPUT_HOSTS` (comma-separated exact storage hostnames), and optionally `GPU_DAILY_JOB_LIMIT` (default 10). These are required only when the rented engine is provisioned.\n6. Set `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD` as Pages Functions environment variables, protect the studio and `/api/*` routes with a Cloudflare Access allow policy, and deploy the Pages project with the `functions/` directory.\n7. Verify `/api/v1/session`, project and character create/list/delete flows. With a GPU endpoint connected, verify `/api/gpu/v1/health`, job submit/status/cancel, ownership isolation and output-host filtering.
+The implementation is committed, but the account infrastructure must be provisioned before account sync or the gateway can run:
+1. Create a Cloudflare D1 database named `cinemaforge-prod`.
+2. Replace the placeholder `database_id` in `wrangler.toml` with the real D1 database ID.
+3. Apply `migrations/0001_projects.sql` to the remote database and bind it as `DB` in the Cloudflare Pages project.
+4. Configure a Cloudflare Access application. Protect `studio.html` and `/api/*` with an allow policy for the intended account.
+5. Set `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD` as Pages Functions environment variables.
+6. Deploy the Pages project with the `functions/` directory included.
+7. Verify project and character create/list/delete and cross-device sync. When GPU infrastructure is available, also set `GPU_ENGINE_URL`, the `GPU_ENGINE_TOKEN` secret, `GPU_OUTPUT_HOSTS`, and optionally `GPU_DAILY_JOB_LIMIT` (default 10), then test the GPU API.
 
-Do not put Access tokens, signing keys, database credentials or GPU credentials in browser code or Git. The API returns 401 when a request is not authenticated and scopes every project query by the verified Access subject. A production deployment is not claimed until the Cloudflare account setup and live smoke tests are completed.
+The gateway code is present, but Cloudflare D1 creation, Access policy configuration, secret creation and deployment have not been performed because this repository connection does not provide access to the user's Cloudflare account. The GPU inference service and model are also not deployed.
+
+Do not put Access tokens, signing keys, database credentials or GPU credentials in browser code or Git. Project and job queries are scoped by the verified Access subject. A production deployment is not claimed until account setup and live smoke tests are complete.
 
 ### Local checks
 
