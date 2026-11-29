@@ -11,7 +11,8 @@ const blankProject = () => ({
   continuity:null, shots:[], characters:[], assets:[], jobs:[], createdAt:new Date().toISOString(), updatedAt:new Date().toISOString()
 });
 let project = blankProject();
-let toastTimer;\nlet remoteSaveTimer;
+let toastTimer;
+let remoteSaveTimer;
 function notify(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2600)}
 function readProjects(){try{const v=JSON.parse(localStorage.getItem(STORE)||"[]");return Array.isArray(v)?v:[]}catch{return []}}
 function writeProjects(list){localStorage.setItem(STORE,JSON.stringify(list))}
@@ -23,7 +24,9 @@ function saveProject(silent=false){
   const all=readProjects(),i=all.findIndex(x=>x.id===project.id);
   if(i<0)all.push(clone(project));else all[i]=clone(project);
   writeProjects(all);localStorage.setItem(ACTIVE,project.id);
-  $("saveState").textContent="Saved "+new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+  $("saveState").textContent="Saved locally · syncing";
+  clearTimeout(remoteSaveTimer);
+  if(window.CFAPI) remoteSaveTimer=setTimeout(()=>window.CFAPI.saveProject(clone(project)).then(()=>$("saveState").textContent="Saved locally + server").catch(()=>$("saveState").textContent="Saved locally · server offline"),450);
   renderOverview();renderSavedProjects();
   if(!silent)notify("Project saved on this device.");
   return project;
@@ -163,8 +166,10 @@ $("exportProjectBtn").addEventListener("click",exportPackage);$("downloadPackage
 $("importProjectFile").addEventListener("change",async e=>{if(e.target.files[0])await importPackage(e.target.files[0]);e.target.value=""});
 ["projectName","projectGenre","storyBrief","targetDuration","aspectRatio","visualStyle","lighting","cameraStyle","directorNotes","soundDirection"].forEach(id=>$(id).addEventListener("change",()=>{saveProject(true);renderOverview()}));
 $("storyBrief").addEventListener("input",()=>{$("directorFeedback").textContent="Brief changed. Re-run Director analysis to refresh the shot plan."});
-function boot(){
-  const all=readProjects(),active=localStorage.getItem(ACTIVE),saved=all.find(p=>p.id===active);
+async function boot(){
+  let all=readProjects();
+  if(window.CFAPI){try{const remote=await window.CFAPI.listProjects();const map=new Map(all.map(p=>[p.id,p]));remote.forEach(p=>map.set(p.id,p));all=[...map.values()];writeProjects(all);$("saveState").textContent="Local + server storage connected";}catch{$("saveState").textContent="Local storage · server offline";}}
+  const active=localStorage.getItem(ACTIVE),saved=all.find(p=>p.id===active);
   if(saved)loadProject(saved);else{project=blankProject();$("projectName").value=project.name;renderAll()}
   $("statStatus").textContent="In development";
 }
