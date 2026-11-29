@@ -56,3 +56,15 @@ test("Motion Studio exposes voiceover music and sound-effect mixing inputs", asy
   assert.match(script, /createMediaStreamDestination/);
   assert.match(script, /MediaRecorder/);
 });
+
+test("zero-cost static deployment uses GitHub Pages without Cloudflare secrets", async () => {
+  const workflow = await readFile(new URL("../.github/workflows/deploy-github-pages.yml", import.meta.url), "utf8");
+  assert.match(workflow, /actions\/upload-pages-artifact@v3/);
+  assert.match(workflow, /actions\/deploy-pages@v4/);
+  assert.match(workflow, /pages: write/);
+  assert.match(workflow, /id-token: write/);
+  assert.doesNotMatch(workflow, /CLOUDFLARE_|wrangler|cloudflare\/wrangler-action/);
+  for (const file of ["index.html", "studio.html", "character-library.js", "motion-studio.js", "gpu-client.js", "gpu-studio.js", "knowledge-base.js", "prompt-brain.js", "director-engine.js", "engine.js", "three-engine.js"]) {
+    assert.ok(workflow.includes(file), file + " must be included in the published static site");
+  }
+});
