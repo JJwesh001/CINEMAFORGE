@@ -1,0 +1,34 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const html = await readFile(new URL("../studio.html", import.meta.url), "utf8");
+
+test("studio exposes all GPU hand-off controls exactly once", () => {
+  const ids = ["cfGpuPanel","cfGpuCheckBtn","cfGpuGenerateBtn","cfGpuCancelBtn","cfGpuStatus","cfGpuPreview","cfGpuDownload"];
+  for (const id of ids) {
+    const matches = html.match(new RegExp('id="' + id + '"', "g")) || [];
+    assert.equal(matches.length, 1, id + " should exist exactly once");
+  }
+});
+
+test("GPU generation starts disabled and output media starts hidden", () => {
+  assert.match(html, /id="cfGpuGenerateBtn" disabled/);
+  assert.match(html, /id="cfGpuPreview" controls playsinline hidden/);
+  assert.match(html, /id="cfGpuDownload" hidden/);
+});
+
+test("studio loads the client before its controls and keeps the existing local engine", () => {
+  const client = html.indexOf('<script src="gpu-client.js" defer></script>');
+  const controls = html.indexOf('<script src="gpu-studio.js" defer></script>');
+  const localEngine = html.indexOf('<script src="engine.js" defer></script>');
+  assert.ok(client >= 0 && controls > client);
+  assert.ok(localEngine >= 0);
+  assert.match(html, /id="cfGenerateBtn"/);
+  assert.match(html, /id="cfAnalyseBtn"/);
+});
+
+test("GPU panel clearly distinguishes a provisioned model from the local renderer", () => {
+  assert.match(html, /authenticated Cloudflare gateway/);
+  assert.match(html, /local 3D renderer/);
+});
