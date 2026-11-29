@@ -10,7 +10,8 @@ if(!canvas||!ctx)return;
 const W=1280,H=720;canvas.width=W;canvas.height=H;
 const presets={cinematic:{bg1:"#081426",bg2:"#263d59",accent:"#e6bd78",label:"CINEMATIC"},travel:{bg1:"#183d55",bg2:"#7eb2bd",accent:"#f5d28b",label:"TRAVEL"},promo:{bg1:"#171426",bg2:"#49305c",accent:"#f1bb73",label:"PROMO"},explainer:{bg1:"#0e2730",bg2:"#225c60",accent:"#8de0c0",label:"EXPLAINER"},logo:{bg1:"#090d19",bg2:"#25324b",accent:"#eac477",label:"LOGO REVEAL"}};
 const fresh=()=>({title:"A story worth telling",body:"Bring your idea to life.",duration:5,style:"cinematic",image:null,imageObj:null});
-let scenes=[fresh()],active=0,playing=true,playhead=0,last=0,recording=false,downloadUrl=null;\nconst audioTracks={voiceover:null,music:null,sfx:null};
+let scenes=[fresh()],active=0,playing=true,playhead=0,last=0,recording=false,downloadUrl=null;
+const audioTracks={voiceover:null,music:null,sfx:null};
 const status=$("cfMotionStatus");function say(s){if(status)status.textContent=s}
 function current(){return scenes[active]}
 function save(){try{localStorage.setItem("cf_motion_scenes_v1",JSON.stringify(scenes.map(({imageObj,...s})=>s)))}catch{say("Scene text saved, but browser storage is full. Remove an image or export your video before continuing.")}}
