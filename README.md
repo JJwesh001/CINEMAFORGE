@@ -55,3 +55,15 @@ The preview studio now includes an original Director Core (`director-engine.js`)
 The `research/` package now includes the original ForgeVideo denoiser, trainable video autoencoder, byte-level text encoder, rights-verified dataset loader, mixed-precision/resumable trainer, EMA checkpointing, activation checkpointing, optional compilation, held-out evaluation and MP4 sampling. Setup, data-rights rules and commands are in [research/README.md](research/README.md).
 
 The preview has automated Python unit tests and browser JavaScript syntax checks. A passing test suite confirms code-path correctness only; it does not mean the model has been trained or that generated clips are photorealistic. No trained checkpoint, lawful training corpus or GPU inference service is included yet.
+
+## GPU hand-off readiness (non-GPU work)
+
+The browser studio now includes a provider-neutral CINEMAFORGE GPU bridge:
+- `gpu-client.js`: versioned same-origin API transport, health validation, job submission, status polling with backoff, and cancellation.
+- `gpu-studio.js`: integrated GPU hand-off controls and MP4 preview/download handling.
+- `GPU_INTEGRATION.md`: Cloudflare gateway, rented-engine API contract, security requirements and acceptance checklist.
+- `tests/gpu-client.test.mjs` and `.github/workflows/test-studio.yml`: CPU-only bridge contract tests and JavaScript syntax checks.
+
+The studio intentionally reports GPU generation as unavailable until `/api/gpu/v1/health` confirms that the authenticated CINEMAFORGE engine and model are actually loaded. The gateway and GPU inference service are not deployed by these browser-side changes. Android device testing and a live deployed-page inspection also remain manual acceptance checks; they are not represented as completed.
+
+See [GPU integration hand-off](GPU_INTEGRATION.md) for the exact contract.
