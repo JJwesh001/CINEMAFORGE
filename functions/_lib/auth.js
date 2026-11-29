@@ -9,7 +9,7 @@ let jwksExpiresAt = 0;
 
 async function getJwks(teamDomain) {
   if (jwksCache && Date.now() < jwksExpiresAt) return jwksCache;
-  const response = await fetch(\`https://\${teamDomain}/cdn-cgi/access/certs\`, {
+  const response = await fetch("https://" + teamDomain + "/cdn-cgi/access/certs", {
     headers: { Accept: "application/json" }
   });
   if (!response.ok) throw new Error("Unable to retrieve Access signing keys.");
@@ -29,7 +29,7 @@ export async function verifyAccessJwt(token, env, now = Math.floor(Date.now() / 
   const header = decode(parts[0]);
   const claims = decode(parts[1]);
   if (header.alg !== "RS256" || !header.kid) throw new Error("Unsupported Access token.");
-  if (claims.iss !== \`https://\${domain}\`) throw new Error("Invalid Access token issuer.");
+  if (claims.iss !== "https://" + domain) throw new Error("Invalid Access token issuer.");
   const audiences = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
   if (!audiences.includes(audience)) throw new Error("Access token audience mismatch.");
   if (!claims.sub || !Number.isFinite(claims.exp) || claims.exp <= now) throw new Error("Access token has expired or lacks a subject.");
