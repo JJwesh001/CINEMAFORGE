@@ -46,3 +46,12 @@ test("studio integrates Motion Studio and Character Continuity Library", () => {
   assert.ok(html.includes('<script src="character-library.js" defer></script>'));
   assert.ok(html.includes('<script src="motion-studio.js" defer></script>'));
 });
+
+test("Motion Studio exposes voiceover music and sound-effect mixing inputs", async () => {
+  const script = await readFile(new URL("../motion-studio.js", import.meta.url), "utf8");
+  for (const id of ["cfMotionVoiceover","cfMotionMusic","cfMotionSfx","cfMotionVoiceVolume","cfMotionMusicVolume","cfMotionSfxVolume","cfMotionAudioStatus"]) {
+    assert.ok(html.includes('id="' + id + '"'), id + " should be present in the studio");
+  }
+  assert.match(script, /createMediaStreamDestination/);
+  assert.match(script, /MediaRecorder/);
+});
