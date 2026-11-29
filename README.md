@@ -81,7 +81,7 @@ The studio remains offline-first: projects, character continuity records and Mot
 - `migrations/0001_projects.sql`: D1 schema for per-user projects, reusable characters and deletion tombstones.
 - `project-sync.js`: merges local and account projects and character records, including deletion tombstones, while preserving browser-only work if the account API is unavailable.
 - `character-library.js`: stores reusable character identity, appearance, wardrobe, voice and continuity notes; saved characters can be inserted into the production brief.
-- `motion-studio.js`: integrated local motion-graphics editor with multiple scenes, title treatments, image pan/zoom, timeline preview and WebM export.
+- `motion-studio.js`: integrated local motion-graphics editor with multiple scenes, title treatments, image pan/zoom, timeline preview, voiceover/music/sound-effect mixing and WebM export. Audio files are user-supplied and must be reselected after a browser refresh.
 
 ### Cloudflare setup still required
 
