@@ -23,8 +23,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Check studio JavaScript syntax
-        run: node --check apps/studio/studio.js
+      - name: Check application JavaScript syntax
+        run: |
+          node --check server.mjs
+          node --check apps/studio/api.js
+          node --check apps/studio/studio.js
       - name: Check core JavaScript syntax
         run: |
           node --check knowledge-base.js
@@ -34,5 +37,7 @@ jobs:
           test -s apps/studio/index.html
           test -s apps/studio/studio.css
           test -s apps/studio/studio.js
+          test -s server.mjs
+          test -s package.json
           grep -q 'knowledge-base.js' apps/studio/index.html
           grep -q 'director-engine.js' apps/studio/index.html
