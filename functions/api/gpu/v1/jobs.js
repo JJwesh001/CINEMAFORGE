@@ -10,8 +10,8 @@ export async function onRequestPost({ request, env, data }) {
   } catch { return Response.json({ error: "Request body must contain valid JSON." }, { status: 400 }); }
   let job;
   try { job = validateGpuJob(input); } catch (error) { return gatewayError(error); }
-  const idempotencyKey = String(request.headers.get("Idempotency-Key") || crypto.randomUUID()).slice(0, 128);
-  if (!/^[A-Za-z0-9._:-]{8,128}$/.test(idempotencyKey)) {
+  const idempotencyKey = String(request.headers.get("Idempotency-Key") || crypto.randomUUID());
+  if (idempotencyKey.length > 128 || !/^[A-Za-z0-9._:-]{8,128}$/.test(idempotencyKey)) {
     return Response.json({ error: "Invalid idempotency key." }, { status: 400 });
   }
   try {
