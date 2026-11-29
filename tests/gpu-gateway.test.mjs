@@ -21,6 +21,7 @@ test("GPU output allowlist rejects untrusted hosts and unsafe URLs", () => {
   const result=filterGpuOutputs([
     {mime_type:"video/mp4",url:"https://media.example.test/a.mp4"},
     {mime_type:"video/mp4",url:"https://evil.example.test/a.mp4"},
+    {mime_type:"video/mp4",url:"https://media.example.test:8443/a.mp4"},
     {mime_type:"video/mp4",url:"http://media.example.test/a.mp4"},
     {mime_type:"text/html",url:"https://media.example.test/a.html"}
   ],"media.example.test");
