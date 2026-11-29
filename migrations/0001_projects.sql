@@ -35,3 +35,18 @@ CREATE TABLE IF NOT EXISTS character_tombstones (
   deleted_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (user_id, character_id)
 );
+
+CREATE TABLE IF NOT EXISTS gpu_jobs (
+  user_id TEXT NOT NULL,
+  job_id TEXT NOT NULL,
+  provider_job_id TEXT NOT NULL,
+  idempotency_key TEXT NOT NULL,
+  status TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, job_id),
+  UNIQUE (user_id, idempotency_key)
+);
+
+CREATE INDEX IF NOT EXISTS idx_gpu_jobs_user_updated
+  ON gpu_jobs (user_id, updated_at DESC);
