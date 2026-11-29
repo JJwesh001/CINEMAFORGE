@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: 22
       - name: Run GPU bridge contract tests
-        run: node --test tests/gpu-client.test.mjs
+        run: node --test tests/*.test.mjs
       - name: Check JavaScript syntax
         run: |
           node --check gpu-client.js
