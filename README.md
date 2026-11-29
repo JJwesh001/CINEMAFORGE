@@ -70,3 +70,27 @@ See [GPU integration hand-off](GPU_INTEGRATION.md) for the exact contract.
 
 - The browser rejects generated download links unless the output is an MP4 served over HTTPS. Gateway-side storage-host allowlisting remains mandatory.
 - CI also checks that the studio contains the GPU hand-off controls, that generation starts disabled, and that the existing local renderer remains present.
+
+## Account-backed project storage (non-GPU)
+
+The studio remains offline-first: projects continue to save in the current browser. The new Cloudflare Pages Functions API adds authenticated account storage and cross-device sync:
+- `functions/api/v1/session.js`: returns the authenticated Access identity.
+- `functions/api/v1/projects.js`: lists and saves the signed-in user's projects.
+- `functions/api/v1/projects/[id].js`: reads and deletes only projects owned by that user.
+- `functions/api/v1/_middleware.js` and `functions/_lib/auth.js`: verify Cloudflare Access JWT signatures, issuer, audience and expiry against the Access JWKS.
+- `migrations/0001_projects.sql`: D1 schema with a per-user project key.
+- `project-sync.js`: merges local and account projects while preserving browser-only work if the account API is unavailable.
+
+### Cloudflare setup still required
+
+The repository contains the implementation and migration, but account infrastructure must be provisioned in the Cloudflare account before the API can run:
+1. Create a Cloudflare D1 database named `cinemaforge-prod`, replace the placeholder `database_id` in `wrangler.toml`, and apply `wrangler d1 migrations apply cinemaforge-prod --remote`.
+2. Configure a Cloudflare Access application for the CINEMAFORGE site and protect the studio/API with an allow policy for the intended account.
+3. Set the Pages Functions environment variables `ACCESS_TEAM_DOMAIN` (for example, `your-team.cloudflareaccess.com`) and `ACCESS_AUD` (the Access application's audience tag).
+4. Deploy the Pages project with the `functions/` directory and D1 binding included, then verify `/api/v1/session` and project create/list/delete flows.
+
+Do not put Access tokens, signing keys, database credentials or GPU credentials in browser code or Git. The API returns 401 when a request is not authenticated and scopes every project query by the verified Access subject. A production deployment is not claimed until the Cloudflare account setup and live smoke tests are completed.
+
+### Local checks
+
+Run `npm test` and `npm run check` with Node.js 22. These tests validate application contracts and syntax; they do not replace live Cloudflare/Android acceptance testing.
