@@ -61,7 +61,7 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
 <aside class="panel">
 <h2>My projects</h2><p class="note">Projects are saved in this browser on this device. Use Export to keep a backup or move a project to another device.</p>
 <div id="projects"><div class="empty">No saved projects yet.</div></div>
-<div class="actions"><button id="exportAll">Export all projects</button><button id="importBtn">Import project</button><input id="importFile" type="file" accept="application/json" hidden></div>
+<div class="actions"><button id="exportAll">Export all projects</button><button id="importBtn">Import project</button><input id="importFile" type="file" accept="application/json" hidden></div><div class="actions"><button id="cfCloudSyncBtn" disabled aria-disabled="true" title="Account sync is not enabled in the zero-cost static release">Cloud sync not enabled</button></div><p class="note" id="cfCloudSyncStatus" role="status" aria-live="polite">Zero-cost mode: projects and characters stay on this device. Use Export / Import to move backups between devices. No paid identity, database or account service is required.</p>
 </aside>
 </div>
 
@@ -71,6 +71,60 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
   <div class="actions"><button class="primary" id="cfAnalyseBtn">Analyse my brief</button></div>
   <p class="note" id="cfDirectorStatus" role="status" aria-live="polite">Enter a prompt above, then analyse it to build your production plan.</p>
   <div id="cfDirectorOutput"><div class="empty">Your continuity bible and shot list will appear here.</div></div>
+</section>
+
+<section class="panel" style="margin-top:18px" id="cfCharacterLibrary">
+  <div class="scene-top"><h2 style="margin:0">Character continuity library</h2><span class="pill">REUSABLE CHARACTER BIBLE</span></div>
+  <p class="note">Create reusable character identities. Keep appearance, wardrobe, voice and continuity notes consistent across scenes and projects. These are production references, not generated character models.</p>
+  <div class="grid2">
+    <div><label for="cfCharacterName">Character name</label><input id="cfCharacterName" placeholder="e.g. Mara"></div>
+    <div><label for="cfCharacterWardrobe">Wardrobe / appearance details</label><input id="cfCharacterWardrobe" placeholder="Clothing, colours, accessories"></div>
+  </div>
+  <label for="cfCharacterAppearance">Physical appearance</label><textarea id="cfCharacterAppearance" placeholder="Describe the character's face, hair, build, age range, distinguishing features and other visual details."></textarea>
+  <div class="grid2">
+    <div><label for="cfCharacterVoice">Voice / performance</label><input id="cfCharacterVoice" placeholder="Tone, accent, pace, mannerisms"></div>
+    <div><label for="cfCharacterNotes">Continuity notes</label><input id="cfCharacterNotes" placeholder="Features that must never change"></div>
+  </div>
+  <div class="actions"><button class="primary" id="cfCharacterSave">Save character</button></div>
+  <p class="note" id="cfCharacterStatus" role="status" aria-live="polite">Characters are saved locally and included in account sync.</p>
+  <div id="cfCharacterList"><div class="empty">No saved characters yet.</div></div>
+</section>
+
+<section class="panel" style="margin-top:18px" id="cfMotionStudio">
+  <div class="scene-top"><h2 style="margin:0">Motion Studio</h2><span class="pill">2D MOTION GRAPHICS</span></div>
+  <p class="note">Create animated title sequences, explainers, promos and image-led motion pieces. This is a local motion-graphics editor, separate from the learned photorealistic video engine.</p>
+  <div class="grid2">
+    <div><label for="cfMotionTemplate">Template</label><select id="cfMotionTemplate"><option value="cinematic">Cinematic</option><option value="travel">Travel</option><option value="promo">Promo</option><option value="explainer">Explainer</option><option value="logo">Logo reveal</option></select></div>
+    <div><label for="cfMotionStyle">Scene style</label><select id="cfMotionStyle"><option value="cinematic">Cinematic</option><option value="travel">Travel</option><option value="promo">Promo</option><option value="explainer">Explainer</option><option value="logo">Logo reveal</option></select></div>
+  </div>
+  <div class="grid2">
+    <div><label for="cfMotionTitle">Title</label><input id="cfMotionTitle" value="A story worth telling"></div>
+    <div><label for="cfMotionDuration">Scene duration (seconds)</label><select id="cfMotionDuration"><option value="5">5</option><option value="8">8</option><option value="10">10</option><option value="15">15</option><option value="20">20</option></select></div>
+  </div>
+  <label for="cfMotionBody">Supporting text</label><textarea id="cfMotionBody" rows="2">Bring your idea to life.</textarea>
+  <div class="actions">
+    <button id="cfMotionAdd">Add scene</button><button id="cfMotionRemove" class="danger">Remove scene</button>
+    <button id="cfMotionPrev">Previous</button><button id="cfMotionNext">Next</button>
+    <button id="cfMotionPlay">Pause preview</button>
+  </div>
+  <canvas id="cfMotionCanvas" width="1280" height="720" style="display:block;width:100%;height:auto;background:#081426;border:1px solid var(--line);border-radius:12px;margin-top:12px"></canvas>
+  <div class="scene-top" style="margin-top:10px"><span class="note" id="cfMotionSceneCount">SCENE 1 / 1</span><span class="note" id="cfMotionTime">0.0s / 5.0s</span></div>
+  <input id="cfMotionScrub" type="range" min="0" max="5" step="0.1" value="0" aria-label="Motion Studio timeline position">
+  <div class="grid2">
+    <div><label for="cfMotionImage">Add background image (max 2 MB)</label><input id="cfMotionImage" type="file" accept="image/*"></div>
+    <div><label for="cfMotionExport">Export video</label><button class="primary" id="cfMotionExport" style="width:100%">Render Motion Studio video</button></div>
+  </div>
+  <div class="panel" style="margin-top:14px;background:#101827">
+    <h3>Audio tracks</h3>
+    <p class="note">Add your own licensed voiceover, music and sound effects. Audio is mixed into the exported WebM; choose the files again after refreshing the page.</p>
+    <div class="grid2">
+      <div><label for="cfMotionVoiceover">Voiceover</label><input id="cfMotionVoiceover" type="file" accept="audio/*"><label for="cfMotionVoiceVolume">Voiceover volume</label><input id="cfMotionVoiceVolume" type="range" min="0" max="1" step="0.05" value="1"></div>
+      <div><label for="cfMotionMusic">Background music</label><input id="cfMotionMusic" type="file" accept="audio/*"><label for="cfMotionMusicVolume">Music volume</label><input id="cfMotionMusicVolume" type="range" min="0" max="1" step="0.05" value="0.35"></div>
+      <div><label for="cfMotionSfx">Sound effects</label><input id="cfMotionSfx" type="file" accept="audio/*"><label for="cfMotionSfxVolume">Sound effects volume</label><input id="cfMotionSfxVolume" type="range" min="0" max="1" step="0.05" value="0.8"></div>
+    </div>
+    <p class="note" id="cfMotionAudioStatus" role="status" aria-live="polite">No audio tracks selected.</p>
+  </div>
+  <p class="note" id="cfMotionStatus" role="status" aria-live="polite">Motion Studio is starting…</p>
 </section>
 
 <section class="panel" style="margin-top:18px">
@@ -83,6 +137,25 @@ button.primary{background:var(--gold);color:#211707}button.danger{color:#ffd1cd;
   <div class="actions"><button class="primary" id="cfGenerateBtn">Generate video</button><a id="cfDownloadBtn" href="#" style="display:inline-block;text-decoration:none;padding:11px 15px;border-radius:10px;background:#20293a;color:#f4f5f8;opacity:.55;pointer-events:none" aria-disabled="true">Download video</a></div>
   <p id="cfEngineStatus" class="note" role="status" aria-live="polite">Ready. Describe a scene above, then generate a short clip.</p>
 </section>
+
+<section class="panel" style="margin-top:18px" id="cfGpuPanel">
+  <div class="scene-top"><h2 style="margin:0">CINEMAFORGE AI generation</h2><span class="pill">GPU ENGINE CONNECTION</span></div>
+  <p class="note">This is the reserved production hand-off to CINEMAFORGE's rented GPU engine. It does not use an outside video-generation platform. Generation activates only after the authenticated Cloudflare gateway reports that the CINEMAFORGE model is loaded and ready.</p>
+  <div class="actions">
+    <button id="cfGpuCheckBtn">Check GPU engine</button>
+    <button class="primary" id="cfGpuGenerateBtn" disabled>Generate with CINEMAFORGE AI</button>
+    <button id="cfGpuCancelBtn" hidden>Cancel job</button>
+  </div>
+  <p class="note" id="cfGpuStatus" role="status" aria-live="polite">GPU connection not configured. The local 3D renderer and production-planning tools remain available above.</p>
+  <video id="cfGpuPreview" controls playsinline hidden style="width:100%;max-height:520px;background:#050914;border:1px solid var(--line);border-radius:12px;margin-top:12px"></video>
+  <div class="actions"><a id="cfGpuDownload" hidden download="cinemaforge-output.mp4" style="color:#f8d48e">Download generated MP4</a></div>
+</section>
+
+<script src="character-library.js" defer></script>
+<script src="motion-studio.js" defer></script>
+<script src="project-sync.js" defer></script>
+<script src="gpu-client.js" defer></script>
+<script src="gpu-studio.js" defer></script>
 <script src="knowledge-base.js" defer></script>
 <script src="prompt-brain.js" defer></script>
 <script src="director-engine.js" defer></script>
@@ -103,9 +176,9 @@ const STORE='cinemaforge_projects_v03';
 let scenes=[];
 function getProjects(){try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch{return []}}
 function setProjects(p){localStorage.setItem(STORE,JSON.stringify(p));renderProjects()}
-function readForm(){return {id:Date.now(),name:$('projectName').value.trim()||'Untitled project',prompt:$('mainPrompt').value.trim(),ratio:$('ratio').value,length:$('length').value,direction:$('direction').value.trim(),scenes:scenes.map(s=>({...s})),productionPlan:window.CFProductionPlan||null,updated:new Date().toLocaleString()}}
+function readForm(){return {id:Date.now(),name:$('projectName').value.trim()||'Untitled project',prompt:$('mainPrompt').value.trim(),ratio:$('ratio').value,length:$('length').value,direction:$('direction').value.trim(),scenes:scenes.map(s=>({...s})),productionPlan:window.CFProductionPlan||null,updated:new Date().toISOString()}}
 function loadForm(p){$('projectName').value=p.name||'';$('mainPrompt').value=p.prompt||'';$('ratio').value=p.ratio||'16:9 Landscape';$('length').value=p.length||'5 seconds';$('direction').value=p.direction||'';scenes=p.scenes||[];renderScenes();if(window.CFDirector&&p.prompt)window.CFDirector.analyse()}
-function renderProjects(){let p=getProjects();$('projects').innerHTML=p.length?'':'<div class="empty">No saved projects yet.</div>';p.slice().reverse().forEach(x=>{let d=document.createElement('div');d.className='project';let t=document.createElement('strong');t.textContent=x.name;let sm=document.createElement('small');sm.textContent=(x.length||'')+' • '+(x.ratio||'')+' • '+(x.updated||'');let row=document.createElement('div');row.className='actions';let o=document.createElement('button');o.textContent='Open';o.onclick=()=>loadForm(x);let del=document.createElement('button');del.textContent='Delete';del.className='danger';del.onclick=()=>{if(confirm('Delete this project?'))setProjects(getProjects().filter(y=>y.id!==x.id))};row.append(o,del);d.append(t,sm,row);$('projects').append(d)})}
+function renderProjects(){let p=getProjects();$('projects').innerHTML=p.length?'':'<div class="empty">No saved projects yet.</div>';p.slice().reverse().forEach(x=>{let d=document.createElement('div');d.className='project';let t=document.createElement('strong');t.textContent=x.name;let sm=document.createElement('small');sm.textContent=(x.length||'')+' • '+(x.ratio||'')+' • '+(x.updated||'');let row=document.createElement('div');row.className='actions';let o=document.createElement('button');o.textContent='Open';o.onclick=()=>loadForm(x);let del=document.createElement('button');del.textContent='Delete';del.className='danger';del.onclick=()=>{if(confirm('Delete this project?')){try{let ids=JSON.parse(localStorage.getItem('cinemaforge_deleted_project_ids_v1')||'[]');ids=[...new Set([...ids,String(x.id)])];localStorage.setItem('cinemaforge_deleted_project_ids_v1',JSON.stringify(ids))}catch{}setProjects(getProjects().filter(y=>y.id!==x.id))}};row.append(o,del);d.append(t,sm,row);$('projects').append(d)})}
 function renderScenes(){let host=$('scenes');host.innerHTML='';if(!scenes.length){host.innerHTML='<div class="empty">No scenes yet. Add your first shot.</div>';return}scenes.forEach((s,i)=>{let d=document.createElement('div');d.className='scene';let top=document.createElement('div');top.className='scene-top';let h=document.createElement('h3');h.textContent='Scene '+(i+1);let rm=document.createElement('button');rm.textContent='Remove';rm.className='danger';rm.onclick=()=>{scenes.splice(i,1);renderScenes()};top.append(h,rm);let ta=document.createElement('textarea');ta.placeholder='What happens in this scene? Include location, action, camera and sound.';ta.value=s.text||'';ta.oninput=()=>s.text=ta.value;d.append(top,ta);host.append(d)})}
 $('saveBtn').onclick=()=>{let p=readForm(),all=getProjects(),idx=all.findIndex(x=>x.name===p.name);if(idx>=0){p.id=all[idx].id;all[idx]=p}else all.push(p);setProjects(all);alert('Project saved in this browser.')};
 $('copyBtn').onclick=async()=>{let p=readForm();let text=`PROJECT: ${p.name}\nFORMAT: ${p.ratio} • ${p.length}\nPROMPT:\n${p.prompt}\nEXTRA DIRECTION:\n${p.direction}`;try{await navigator.clipboard.writeText(text);alert('Project prompt copied.')}catch{alert(text)}};
@@ -115,7 +188,7 @@ $('copyScenes').onclick=async()=>{let t=scenes.map((s,i)=>`Scene ${i+1}: ${s.tex
 $('exportAll').onclick=()=>download('cinemaforge-projects.json',JSON.stringify(getProjects(),null,2));
 function download(name,data){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
 $('importBtn').onclick=()=>$('importFile').click();
-$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());let incoming=Array.isArray(data)?data:[data];setProjects([...getProjects(),...incoming.map(x=>({...x,id:Date.now()+Math.random()}))]);alert('Import complete.')}catch{alert('That file could not be read.')}e.target.value=''};
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());let incoming=Array.isArray(data)?data:[data];setProjects([...getProjects(),...incoming.map(x=>({...x,id:(crypto.randomUUID?crypto.randomUUID():String(Date.now()))}))]);alert('Import complete.')}catch{alert('That file could not be read.')}e.target.value=''};
 $('length').addEventListener('change',()=>{$('cfEngineDuration').value=String(parseInt($('length').value,10)||5)});
 $('cfEngineDuration').addEventListener('change',()=>{$('length').value=$('cfEngineDuration').value+' seconds'});
 renderProjects();renderScenes();
