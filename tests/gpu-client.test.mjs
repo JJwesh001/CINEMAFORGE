@@ -8,7 +8,7 @@ async function loadClient(fetchImpl) {
   const window = {};
   vm.runInNewContext(source, {
     window, fetch: fetchImpl, AbortController, setTimeout, clearTimeout,
-    encodeURIComponent, Date, Promise, Error, String, Number, Math
+    encodeURIComponent, URL, Date, Promise, Error, String, Number, Math
   });
   return window.CFGPUClient;
 }
