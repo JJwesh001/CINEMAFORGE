@@ -1,233 +1,68 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080911">
-<meta name="description" content="CINEMAFORGE — Turn your imagination into cinema.">
-<title>CINEMAFORGE — Your Imagination. Our Cinema.</title>
+<meta name="description" content="CINEMAFORGE — Explore cinematic worlds, production concepts and AI-powered visual storytelling.">
+<title>CINEMAFORGE — Enter the World of Visual Storytelling</title>
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="preconnect" href="https://images.pexels.com">
 <style>
-:root{color-scheme:dark;--ink:#f7f5ff;--muted:#c3c1d2;--violet:#9a6bff;--cyan:#73d9ff;--line:#ffffff25}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#080911;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-button{font:inherit}
-.site{min-height:100vh;position:relative;isolation:isolate}
-.hero{min-height:100svh;position:relative;display:flex;flex-direction:column;overflow:hidden;background:#090b16}
-.scene-stack,.scene,.scene-shade{position:absolute;inset:0}
-.scene{opacity:0;background-size:cover;background-position:center;transform:scale(1.045);transition:opacity 1.6s ease-in-out,transform 8s ease-out;will-change:opacity,transform}
-.scene{background-repeat:no-repeat;filter:saturate(1.06) contrast(1.04);will-change:opacity,transform,background-position}
-.scene.is-active{opacity:1;animation:scene-drift 8.2s cubic-bezier(.16,.7,.2,1) both}
-@keyframes scene-drift{0%{transform:scale(1.13);background-position:50% 46%}100%{transform:scale(1.015);background-position:54% 52%}}
-.hero:after{content:"";position:absolute;z-index:2;inset:-20%;pointer-events:none;background:linear-gradient(112deg,transparent 34%,#c7a5ff0b 46%,#9ddfff17 50%,transparent 61%);transform:translateX(-55%);animation:light-sweep 12s ease-in-out infinite}
-@keyframes light-sweep{0%,18%{transform:translateX(-55%)}68%,100%{transform:translateX(55%)}}
-.ambient{background:radial-gradient(ellipse at 72% 48%,transparent 0%,rgba(7,8,18,.12) 45%,rgba(7,8,18,.55) 100%),radial-gradient(ellipse at 76% 22%,#a67bff18,transparent 38%);animation:ambient-breathe 9s ease-in-out infinite alternate}
-@keyframes ambient-breathe{from{opacity:.7}to{opacity:1}}
-.hero-content{animation:hero-arrive 1.1s .15s both}
-@keyframes hero-arrive{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
-h1 em{background-size:200% auto;animation:title-glint 8s linear infinite}
-@keyframes title-glint{0%,30%{background-position:0% center}70%,100%{background-position:200% center}}
-.world-card:before{animation:card-drift 18s ease-in-out infinite alternate}
-.world-card:nth-child(2n):before{animation-delay:-7s}
-.world-card:nth-child(3n):before{animation-delay:-12s}
-@keyframes card-drift{from{transform:scale(1.02) translate3d(-.4%,0,0)}to{transform:scale(1.09) translate3d(.7%,-.5%,0)}}
-.world-card:hover:before{animation-play-state:paused;transform:scale(1.13)}
-.btn-primary{position:relative;overflow:hidden}
-.btn-primary:after{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(105deg,transparent 30%,#ffffff35 50%,transparent 70%);transition:transform .7s}
-.btn-primary:hover:after{transform:translateX(120%)}
-
-.scene:nth-child(1){background-image:url("https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=2400&q=88")}
-.scene:nth-child(2){background-image:url("https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=2400&q=88")}
-.scene:nth-child(3){background-image:url("https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=2400&q=88")}
-.scene:nth-child(4){background-image:url("https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=2400&q=88")}
-.scene:nth-child(5){background-image:url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2400&q=88")}
-.scene:nth-child(6){background-image:radial-gradient(circle at 68% 45%,#ffb35a99 0 5%,#ef4b2677 12%,transparent 35%),linear-gradient(0deg,#120b12aa,#120b1288),url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=2400&q=88")}
-.scene:nth-child(7){background-image:linear-gradient(90deg,#080911d9 0%,#08091155 62%,#08091122 100%),url("./apps/studio/assets/cinemaforge-portal.svg");background-position:center;background-size:cover}
-.scene-shade{z-index:1;background:linear-gradient(90deg,rgba(5,6,14,.82) 0%,rgba(5,6,14,.46) 49%,rgba(5,6,14,.12) 100%),linear-gradient(0deg,#080911 0%,transparent 40%,rgba(5,6,14,.38) 100%)}
-.ambient{position:absolute;z-index:2;inset:0;pointer-events:none;background:radial-gradient(ellipse at 72% 48%,transparent 0%,rgba(7,8,18,.12) 45%,rgba(7,8,18,.55) 100%)}
-.topbar{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:27px clamp(20px,5vw,76px);gap:24px;border-bottom:1px solid #ffffff16}
-.brand{font-weight:900;font-size:20px;letter-spacing:.19em;white-space:nowrap;text-shadow:0 0 25px #9a6bff55}
-.brand span{color:#b995ff}
-.nav{display:flex;align-items:center;gap:clamp(16px,2.6vw,38px);font-size:13px;color:#e3e0ef}
-.nav a{transition:color .2s}.nav a:hover{color:#c2a5ff}
-.nav-cta{padding:11px 18px;border:1px solid #c4a7ff88;border-radius:999px;background:#8e5dff22;box-shadow:0 0 28px #8e5dff22}
-.hero-content{position:relative;z-index:3;width:min(820px,90vw);margin:auto 0;padding:clamp(72px,12vh,130px) clamp(22px,9vw,140px) 110px}
-.eyebrow{display:flex;align-items:center;gap:11px;color:#d8c9ff;font-size:11px;font-weight:750;letter-spacing:.24em;text-transform:uppercase}
-.eyebrow:before{content:"";width:34px;height:1px;background:linear-gradient(90deg,var(--violet),var(--cyan));box-shadow:0 0 15px var(--violet)}
-h1{font-size:clamp(48px,8vw,100px);line-height:.96;letter-spacing:-.065em;margin:25px 0 23px;max-width:850px;text-wrap:balance}
-h1 em{font-style:normal;background:linear-gradient(100deg,#fff 4%,#c8adff 48%,#83ddff 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:clamp(16px,1.6vw,19px);line-height:1.75;color:#e1dfeb;max-width:580px;margin:0}
-.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:34px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 23px;border-radius:999px;font-weight:750;font-size:13px;letter-spacing:.02em;transition:transform .25s,box-shadow .25s,border-color .25s}
-.btn:hover{transform:translateY(-3px)}
-.btn-primary{background:linear-gradient(110deg,#9664ff,#5f8fff);box-shadow:0 10px 35px #7854ff55;color:white}
-.btn-secondary{border:1px solid #ffffff55;background:#ffffff0d;backdrop-filter:blur(12px)}
-.btn-secondary:hover{border-color:#c8adff}
-.arrow{font-size:18px;line-height:10px}
-.hero-film-link{position:absolute;z-index:5;right:clamp(22px,6vw,85px);bottom:112px;display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border:1px solid #9a6bff77;border-radius:999px;background:#090b16b8;backdrop-filter:blur(14px);color:#e9ddff;font-size:11px;font-weight:750;letter-spacing:.04em;box-shadow:0 8px 30px #9a6bff22;transition:transform .2s,border-color .2s}.hero-film-link:hover{transform:translateY(-2px);border-color:#73d9ff}@media(max-width:600px){.hero-film-link{right:22px;bottom:112px;padding:9px 12px;font-size:10px}}
-.world-indicator{position:absolute;z-index:4;right:clamp(22px,6vw,85px);bottom:62px;display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid #ffffff33;border-radius:999px;background:#090b16a8;backdrop-filter:blur(16px);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#e8e3f6}
-.pulse{width:7px;height:7px;border-radius:50%;background:#a98aff;box-shadow:0 0 14px #a98aff;animation:pulse 1.8s infinite}
-@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
-.progress{height:2px;width:86px;background:#ffffff30;overflow:hidden}
-.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#a875ff,#79dcff);transition:width .12s linear}
-.controls{position:absolute;z-index:6;right:clamp(22px,6vw,85px);bottom:20px;display:flex;gap:8px}
-.icon-btn{width:36px;height:36px;border-radius:50%;border:1px solid #ffffff44;color:white;background:#0a0b15a8;backdrop-filter:blur(12px);cursor:pointer}
-.icon-btn:hover{background:#8b5cff55}
-.scroll-cue{position:absolute;z-index:4;left:clamp(22px,5vw,76px);bottom:31px;color:#c6c2d5;font-size:10px;letter-spacing:.22em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
-.scroll-cue:before{content:"";height:1px;width:38px;background:#b99aff}
-.section{padding:110px clamp(22px,7vw,100px);max-width:1500px;margin:auto}
-.section-kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#b99aff;font-weight:800}
-.section h2{font-size:clamp(34px,5vw,58px);letter-spacing:-.05em;line-height:1.05;margin:17px 0}
-.section-intro{color:var(--muted);max-width:640px;line-height:1.8}
-.world-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:42px}
-.world-card{min-height:330px;border:1px solid var(--line);border-radius:17px;position:relative;overflow:hidden;background:#141523;isolation:isolate;box-shadow:0 16px 50px #0005}
-.world-card:before{content:"";position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .8s;z-index:0}
-.world-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#070812 0%,#07081266 48%,#07081208 100%);z-index:1;pointer-events:none}
-.world-card .world-copy{position:absolute;z-index:2;left:22px;right:20px;bottom:22px;display:flex;flex-direction:column;align-items:flex-start;gap:0}
-.world-card strong{display:block;position:static;font-size:19px;line-height:1.2;letter-spacing:-.02em;margin:0 0 7px}
-.world-card small{display:block;position:static;color:#e0ddeb;font-size:12px;line-height:1.55;max-width:320px}
-.world-card .tag{display:block;position:static;color:#d9c7ff;font-size:9px;line-height:1.4;letter-spacing:.16em;text-transform:uppercase;margin:0 0 9px}
-.world-card:hover:before{transform:scale(1.1)}
-.world-card .world-copy *{max-width:100%;overflow-wrap:anywhere}
-.world-card:nth-child(1):before{background-image:url("https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1000&q=85")}
-.world-card:nth-child(2):before{background-image:url("https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1000&q=85")}
-.world-card:nth-child(3):before{background-image:url("https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=1000&q=85")}
-.world-card:nth-child(4):before{background-image:url("https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=1000&q=85")}
-.world-card:nth-child(5):before{background-image:url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=85")}
-.world-card:nth-child(6):before{background-image:radial-gradient(circle at 65% 40%,#ffbd6688 0 4%,#ef4b2688 12%,transparent 38%),url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=85")}
-.world-card:nth-child(7):before{background-image:url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85")}
-.world-card:nth-child(8):before{background-image:url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1000&q=85")}
-.world-card:nth-child(9):before{background-image:url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=85")}
-
-.feature-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(100deg,#171126,#101827 55%,#101d29);padding:26px clamp(22px,7vw,100px);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.feature{font-size:12px;color:#ded8ee;letter-spacing:.06em}.feature b{color:#b99aff;margin-right:8px}
-.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
-.product{padding:32px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#171528,#111824);min-height:250px}
-.product .num{color:#a98aff;font-size:11px;letter-spacing:.2em}
-.product h3{font-size:27px;margin:13px 0}.product p{color:var(--muted);line-height:1.8;max-width:500px}
-.product a{display:inline-block;margin-top:12px;color:#cbb5ff;font-size:13px;font-weight:750}
-.final-cta{text-align:center;padding:100px 20px 120px;background:radial-gradient(ellipse at 50% 100%,#34205c 0%,#080911 70%)}
-.final-cta h2{font-size:clamp(35px,6vw,66px);letter-spacing:-.05em;margin:14px auto;max-width:800px}
-.final-cta p{color:var(--muted);margin:0 auto;max-width:550px;line-height:1.8}
-footer{padding:25px clamp(22px,7vw,100px);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#8e8b9e;font-size:11px;letter-spacing:.08em}
-@media(max-width:900px){.world-grid{grid-template-columns:repeat(2,1fr)}.world-card{min-height:260px}.nav a:not(.nav-cta){display:none}}
-@media(max-width:600px){.world-grid{grid-template-columns:1fr 1fr}.world-card{min-height:220px}.world-card .world-copy{left:15px;right:14px;bottom:16px}.world-card strong{font-size:16px}.world-card small{font-size:11px}.topbar{padding:20px}.brand{font-size:16px}.nav-cta{padding:9px 13px;font-size:11px}.hero{min-height:92svh}.hero-content{padding:90px 23px 140px}.scene-shade{background:linear-gradient(90deg,#05060edb,#05060e77 80%),linear-gradient(0deg,#080911 0%,transparent 55%)}.world-indicator{left:23px;right:auto;bottom:64px;font-size:9px}.controls{right:22px;bottom:19px}.scroll-cue{display:none}.world-grid{grid-template-columns:1fr 1fr}.world-card{min-height:230px}.product-grid{grid-template-columns:1fr}.section{padding-top:75px;padding-bottom:75px}.feature-band{gap:14px}.feature{width:calc(50% - 10px)}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.scene{opacity:0;animation:none!important}.scene:first-child{opacity:1;transform:none}.hero-content{opacity:1;transform:none}}
+:root{color-scheme:dark;--bg:#080911;--panel:#111321;--ink:#f7f5ff;--muted:#b8b7c9;--violet:#9a6bff;--cyan:#73d9ff;--gold:#f4bd55;--line:#ffffff20}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}
+.hero{min-height:100svh;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;background:#080911}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#070811f2 0%,#080911b8 48%,#08091136 100%),url("https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=2200&q=90") center 42%/cover;transform:scale(1.035);animation:heroDrift 22s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 74% 42%,#9a6bff28,transparent 37%),linear-gradient(0deg,var(--bg),transparent 35%);pointer-events:none}
+@keyframes heroDrift{to{transform:scale(1.1);background-position:54% 46%}}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:26px clamp(22px,6vw,90px);border-bottom:1px solid #ffffff18}
+.logo{font-size:18px;font-weight:900;letter-spacing:.2em}.logo span{color:#b99aff}
+.navlinks{display:flex;align-items:center;gap:28px;color:#e4e0f0;font-size:13px}.navlinks a:hover{color:var(--cyan)}
+.navcta,.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:13px 20px;font-weight:750;font-size:13px}
+.navcta{border:1px solid #b99aff88;background:#8d5cff22}
+.hero-copy{width:min(820px,90vw);margin:auto 0;padding:clamp(85px,14vh,150px) clamp(22px,9vw,140px) 130px}
+.kicker{color:#c9b3ff;font-size:10px;font-weight:800;letter-spacing:.25em;text-transform:uppercase}
+h1{font-size:clamp(48px,8vw,104px);line-height:.94;letter-spacing:-.07em;margin:22px 0;max-width:850px}h1 em{font-style:normal;color:transparent;background:linear-gradient(100deg,#fff,#c6a9ff 55%,#73d9ff);background-clip:text}
+.hero-copy p{font-size:clamp(16px,1.5vw,19px);line-height:1.8;color:#e0deea;max-width:590px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.primary{background:linear-gradient(110deg,#9867ff,#558cff);box-shadow:0 12px 38px #7952ff55}.secondary{border:1px solid #ffffff55;background:#ffffff0c;backdrop-filter:blur(12px)}
+.hero-note{position:absolute;right:clamp(22px,6vw,88px);bottom:34px;color:#d6d1e5;font-size:10px;letter-spacing:.17em;text-transform:uppercase}
+.section{max-width:1500px;margin:auto;padding:105px clamp(22px,7vw,100px)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+h2{font-size:clamp(36px,5.5vw,66px);letter-spacing:-.06em;line-height:1.02;margin:14px 0}.intro{color:var(--muted);max-width:650px;line-height:1.8}
+.world-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:42px}
+.world-card{position:relative;min-height:350px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#141625;isolation:isolate;transition:transform .35s,border-color .35s}
+.world-card:hover{transform:translateY(-7px);border-color:#b99affaa}
+.world-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s}
+.world-card:hover img{transform:scale(1.08)}
+.world-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#070811f2 0%,#0708117a 48%,#07081108 100%)}
+.world-copy{position:absolute;left:23px;right:20px;bottom:24px}.world-copy small{display:block;color:#c8b5ff;font-size:9px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:9px}.world-copy h3{font-size:23px;margin:0 0 8px}.world-copy p{font-size:12px;color:#ddd9e8;line-height:1.6;margin:0;max-width:370px}.explore{display:inline-block;margin-top:14px;color:#9fe5ff;font-size:11px;font-weight:800;letter-spacing:.08em}
+.strip{border-block:1px solid var(--line);background:linear-gradient(100deg,#171126,#101827 55%,#101d29);padding:24px clamp(22px,7vw,100px);display:flex;gap:26px;justify-content:space-between;flex-wrap:wrap;color:#ddd7ed;font-size:12px}.strip b{color:#b99aff;margin-right:7px}
+.studio-band{margin:0 auto 100px;max-width:1300px;padding:clamp(28px,5vw,64px);border:1px solid #9a6bff44;border-radius:24px;background:radial-gradient(ellipse at 80% 20%,#4a2c7c55,transparent 42%),linear-gradient(120deg,#171326,#101824)}
+.studio-band h2{max-width:720px}.studio-band p{color:var(--muted);max-width:650px;line-height:1.8}
+footer{border-top:1px solid var(--line);padding:25px clamp(22px,7vw,100px);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#9290a2;font-size:10px;letter-spacing:.12em}
+@media(max-width:900px){.world-grid{grid-template-columns:repeat(2,1fr)}.navlinks a:not(.navcta){display:none}}
+@media(max-width:600px){.world-grid{grid-template-columns:1fr 1fr;gap:10px}.world-card{min-height:250px}.world-copy{left:14px;right:12px;bottom:15px}.world-copy h3{font-size:17px}.world-copy p{font-size:10px}.section{padding-block:75px}.nav{padding:19px 20px}.logo{font-size:14px}.navcta{font-size:10px;padding:10px 13px}.hero-copy{padding:90px 23px 145px}.hero-note{left:23px;right:auto;font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="site">
-<section class="hero" id="top" aria-label="CINEMAFORGE cinematic homepage">
-  <div class="scene-stack" aria-hidden="true">
-    <div class="scene"></div><div class="scene"></div><div class="scene"></div><div class="scene"></div><div class="scene"></div><div class="scene"></div>
-  </div>
-    <div class="scene"></div>
-  <div class="scene-shade"></div><div class="ambient"></div>
-  <header class="topbar">
-    <a class="brand" href="#top" aria-label="CINEMAFORGE home">CINEMA<span>FORGE</span></a>
-    <nav class="nav" aria-label="Main navigation">
-      <a href="#worlds">Explore</a><a href="#creator">Creator</a><a href="#studio">Studio</a><a href="#vision">Our vision</a>
-      <a class="nav-cta" href="studio.html">Open the studio <span class="arrow">↗</span></a>
-    </nav>
-  </header>
-  <div class="hero-content">
-    <div class="eyebrow">The future of visual storytelling</div>
-    <h1>YOUR IMAGINATION.<br><em>OUR CINEMA.</em></h1>
-    <p class="lead">Photorealistic performances. Animated worlds. Impossible product films. Wildlife, high-speed action and spectacular cinematic sequences. Your imagination sets the limits.</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="studio.html">Enter the studio <span class="arrow">↗</span></a>
-      <a class="btn btn-secondary" href="#worlds">Explore the worlds <span class="arrow">↓</span></a>
-    </div>
-  </div>
-  <a class="hero-film-link" href="https://www.canva.com/V/VAHca2RODSs?utm_source=OC-AaBlKrqBJJNF&utm_medium=referral&utm_campaign=agent_connector_create_video_asset_opened&utm_term=3c4225ea-1e69-446c-8a0e-ce3d3ac39a09" target="_blank" rel="noopener noreferrer" aria-label="Play the five-second CinemaForge cinematic reveal"><span aria-hidden="true">▶</span> Watch the 5-second reveal</a>
-  <div class="world-indicator"><i class="pulse"></i><span id="worldName">Alpine worlds</span><span class="progress"><span id="progressBar"></span></span><span id="worldCount">01 / 06</span></div>
-  <div class="scroll-cue">Scroll to explore</div>
-  <div class="controls"><button class="icon-btn" id="pause" aria-label="Pause scene transitions" title="Pause / play">Ⅱ</button><button class="icon-btn" id="next" aria-label="Next cinematic world" title="Next scene">→</button></div>
+<section class="hero" id="top">
+<header class="nav"><a class="logo" href="#top">CINEMA<span>FORGE</span></a><nav class="navlinks"><a href="#worlds">Explore worlds</a><a href="#vision">Our vision</a><a href="studio.html">Studio</a><a class="navcta" href="studio.html">Enter the studio ↗</a></nav></header>
+<div class="hero-copy"><div class="kicker">A universe of cinematic possibilities</div><h1>MAKE THE<br><em>IMPOSSIBLE</em><br>FEEL REAL.</h1><p>Explore extraordinary cinematic worlds, from photoreal characters and futuristic machines to product campaigns, animation and epic storytelling. Shape an idea. Discover its possibilities. Build the film.</p><div class="actions"><a class="btn primary" href="#worlds">Explore the worlds ↓</a><a class="btn secondary" href="studio.html">Enter CINEMAFORGE Studio ↗</a></div></div>
+<div class="hero-note">Futuristic imagination · cinematic craft · limitless worlds</div>
 </section>
-<div class="feature-band">
-  <div class="feature"><b>01</b> Text-to-video workflows</div><div class="feature"><b>02</b> Character continuity</div><div class="feature"><b>03</b> Multi-scene storytelling</div><div class="feature"><b>04</b> Director-led production</div>
-</div>
-<section class="section" id="worlds">
-  <div class="section-kicker">Six creative worlds. Infinite possibilities.</div>
-  <h2>What can you imagine<br>into existence?</h2>
-  <p class="section-intro">Explore a wider creative universe — from lifelike performances and playful cartoons to product campaigns, wildlife films, racing, science fiction, food stories and historical epics. These visuals are promotional examples of the creative directions CINEMAFORGE is being built to support.</p>
-  <div class="world-grid">
-    <article class="world-card"><div class="world-copy"><span class="tag">01 / Photorealism</span><strong>Human stories</strong><small>Expressive faces, natural movement and cinematic close-ups designed to feel real.</small></div></article>
-<article class="world-card"><div class="world-copy"><span class="tag">02 / Animation</span><strong>Little big worlds</strong><small>Playful food characters, imaginative children’s stories and colourful animated adventures.</small></div></article>
-<article class="world-card"><div class="world-copy"><span class="tag">03 / Commercial</span><strong>Make it irresistible</strong><small>Luxury-style soda, sparkling bottles and chocolate campaigns with rich, dramatic product shots.</small></div></article>
-<article class="world-card"><div class="world-copy"><span class="tag">04 / Wildlife</span><strong>Into the wild</strong><small>Bring animals and their natural worlds to life with atmosphere and cinematic detail.</small></div></article>
-<article class="world-card"><div class="world-copy"><span class="tag">05 / High action</span><strong>Full-throttle racing</strong><small>Supercars, speed, tire smoke and trackside camera moves built for adrenaline.</small></div></article>
-<article class="world-card"><div class="world-copy"><span class="tag">06 / Blockbuster</span><strong>Unleash the impossible</strong><small>Epic fictional destruction, explosive visual effects, flying debris and sweeping shots.</small></div></article>
-    <article class="world-card"><div class="world-copy"><span class="tag">07 / Sci-fi & fantasy</span><strong>Beyond the imaginable</strong><small>Futuristic cities, distant planets, magical realms and extraordinary adventures.</small></div></article>
-    <article class="world-card"><div class="world-copy"><span class="tag">08 / Food & lifestyle</span><strong>Stories worth tasting</strong><small>Restaurant films, gourmet food, desserts and lifestyle campaigns with appetite appeal.</small></div></article>
-    <article class="world-card"><div class="world-copy"><span class="tag">09 / Historical & epic</span><strong>Legends on screen</strong><small>Ancient worlds, period drama, grand architecture and epic cinematic storytelling.</small></div></article>
-  </div>
-</section>
-<section class="section" id="vision" style="padding-top:15px">
-  <div class="section-kicker">A creative platform, built in layers</div>
-  <h2>From first thought<br>to final frame.</h2>
-  <p class="section-intro">A connected creative workflow: develop the concept, build a continuity plan, organise the scenes and connect generation technology as the platform evolves.</p>
-</section>
-<section class="section" style="padding-top:0">
-  <div class="product-grid">
-    <article class="product" id="creator"><div class="num">01 / FOR EVERY CREATOR</div><h3>CINEMAFORGE Creator</h3><p>Turn prompts and visual references into ideas for short films, stories, social content and cinematic experiments.</p><a href="studio.html">Explore the creative workspace ↗</a></article>
-    <article class="product" id="studio"><div class="num">02 / FOR FILMMAKERS & TEAMS</div><h3>CINEMAFORGE Studio</h3><p>Plan multi-scene productions with a Director Core, continuity notes, shot structure and a growing toolkit for professional workflows.</p><a href="studio.html">Enter the studio workspace ↗</a></article>
-  </div>
-</section>
-<section class="final-cta">
-  <div class="section-kicker">Your next story starts here</div>
-  <h2>Don't just imagine the scene.<br>Direct the world.</h2>
-  <p>Step into the CINEMAFORGE workspace and start shaping your next cinematic idea.</p>
-  <div class="actions" style="justify-content:center"><a class="btn btn-primary" href="studio.html">Start creating <span class="arrow">↗</span></a></div>
-</section>
-<footer><span class="brand" style="font-size:13px">CINEMA<span>FORGE</span></span><span>YOUR IMAGINATION. OUR CINEMA.</span><span>EARLY PLATFORM PREVIEW</span></footer>
-</div>
-<script>
-(()=>{
- const names=["Human stories","Little big worlds","Make it irresistible","Into the wild","Full-throttle racing","Unleash the impossible","The CinemaForge portal"];
- const slides=[...document.querySelectorAll(".scene")];
- const name=document.getElementById("worldName"),count=document.getElementById("worldCount"),pause=document.getElementById("pause"),next=document.getElementById("next"),bar=document.getElementById("progressBar");
- const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- let current=0,paused=reduced,elapsed=0,last=performance.now(),raf=0;
- const duration=7500;
- function show(n){
-   current=(n+names.length)%names.length;
-   slides.forEach((slide,i)=>{
-     slide.classList.toggle("is-active",i===current);
-   });
-   name.textContent=names[current];
-   count.textContent=String(current+1).padStart(2,"0")+" / 07";
-   elapsed=0;
-   bar.style.width="0%";
- }
- function tick(now){
-   if(!paused){
-     elapsed+=Math.min(now-last,100);
-     if(elapsed>=duration){show(current+1)}
-     else{bar.style.width=(elapsed/duration*100)+"%"}
-   }
-   last=now;
-   raf=requestAnimationFrame(tick);
- }
- pause.addEventListener("click",()=>{
-   paused=!paused;
-   pause.textContent=paused?"▶":"Ⅱ";
-   pause.setAttribute("aria-label",paused?"Resume scene transitions":"Pause scene transitions");
-   last=performance.now();
- });
- next.addEventListener("click",()=>show(current+1));
- show(0);
- if(!reduced){paused=false;pause.textContent="Ⅱ";raf=requestAnimationFrame(tick)}
- else{pause.disabled=true;pause.textContent="▶"}
- document.addEventListener("visibilitychange",()=>{
-   last=performance.now();
-   if(document.hidden){cancelAnimationFrame(raf)}
-   else if(!paused){raf=requestAnimationFrame(tick)}
- });
-})();
-</script>
-</body>
-</html>
+<div class="strip"><span><b>01</b> Genre-led creative exploration</span><span><b>02</b> Multi-scene film concepts</span><span><b>03</b> Character & visual continuity</span><span><b>04</b> Director-led production workflow</span></div>
+<main>
+<section class="section" id="worlds"><div class="section-head"><div><div class="kicker">Explore the CINEMAFORGE universe</div><h2>Find your next<br>cinematic world.</h2></div><p class="intro">Every world opens into its own creative space, with inspiration, film concepts and visual directions to explore. Choose a genre and discover what you could create.</p></div>
+<div class="world-grid">
+<a class="world-card" href="world.html?genre=human-stories"><img loading="lazy" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1100&q=85" alt="Cinematic portrait"><div class="world-copy"><small>01 / Photorealism</small><h3>Human Stories</h3><p>Characters, emotion, performance and lifelike worlds.</p><span class="explore">EXPLORE WORLD ↗</span></div></a>
+<a class="world-card" href="world.html?genre=animation"><img loading="lazy" src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1100&q=85" alt="Colourful imaginative scene"><div class="world-copy"><small>02 / Animation</small><h3>Animation & Family</h3><p>Playful characters, imaginative stories and vibrant adventures.</p><span class="explore">EXPLORE WORLD ↗</span></div></a>
+<a class="world-card" href="world.html?genre=commercial"><img loading="lazy" src="https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?auto=format&fit=crop&w=1100&q=85" alt="Luxury product campaign"><div class="world-copy"><small>03 / Advertising</small><h3>Commercial & Product Films</h3><p>Premium product films, brand campaigns and visual desire.</p><span class="explore">EXPLORE WORLD ↗</span></div></a>
+<a class="world-card" href="world.html?genre=wildlife"><img loading="lazy" src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=1100&q=85" alt="Wildlife in natural habitat"><div class="world-copy"><small>04 / Nature</small><h3>Wildlife & Nature</h3><p>Wild encounters, natural beauty and documentary-scale imagery.</p><span class="explore">EXPLORE WORLD ↗</span></div></a>
+<a class="world-card" href="world.html?genre=action"><img loading="lazy" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1100&q=85" alt="Performance car"><div class="world-copy"><small>05 / High action</small><h3>Action & Motorsport</h3><p>Speed, precision, adrenaline and spectacular camera work.</p><span class="explore">EXPLORE WORLD ↗</span></div></a>
+<a class="world-card" href="world.html?genre=blockbuster"><img loading="lazy" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1100&q=85" alt="Dramatic cinematic landscape"><div class="world-copy"><small>06 / Blockbuster</small><h3>Blockbuster & VFX</h3><p>Epic scale, imagined disasters, intense set pieces and spectacle.</p><span class="explore">EXPLORE WORLD ↗</span></div></a>
+<a class="world-card" href="world.html?genre=scifi"><img loading="lazy" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1100&q=85" alt="Futuristic planet earth from space"><div class="world-copy"><small>07 / Sci-fi & fantasy</small><h3>Future Worlds</h3><p>Robotics, distant planets, advanced cities and impossible technology.</p><span class="explore">EXPLORE WORLD ↗</span></div></a>
+<a class="world-card" href="world.html?genre=food"><img loading="lazy" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1100&q=85" alt="Food and lifestyle campaign"><div class="world-copy"><small>08 / Food & lifestyle</small><h3>Food & Lifestyle</h3><p>Appetising films, hospitality campaigns and everyday luxury.</p><span class="explore">EXPLORE WORLD ↗</span></div></a>
+<a class="world-card" href="world.html?genre=historical"><img loading="lazy" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1100&q=85" alt="Epic historical landscape"><div class="world-copy"><small>09 / Historical & epic</small><h3>Historical & Epic</h3><p>Ancient civilisations, period drama and legendary scale.</p><span class="explore">EXPLORE WORLD ↗</span></div></a>
+</div></section>
+<section class="section" id="vision"><div class="studio-band"><div class="kicker">From imagination to production</div><h2>More than a gallery.<br>A creative production universe.</h2><p>CINEMAFORGE brings creative direction, story development, character continuity and multi-scene production planning into one growing workspace. Explore the worlds, develop a concept and shape your next production.</p><a class="btn primary" href="studio.html">Discover the studio ↗</a></div></section>
+</main>
+<footer><span class="logo" style="font-size:12px">CINEMA<span>FORGE</span></span><span>YOUR IMAGINATION. OUR CINEMA.</span><span>EARLY PLATFORM PREVIEW</span></footer>
+</body></html>
