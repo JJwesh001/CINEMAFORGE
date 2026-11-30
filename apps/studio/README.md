@@ -2,6 +2,8 @@
 
 This is the integrated, browser-based production workspace under active development. It is intentionally separate from the marketing homepage and the earlier procedural renderer.
 
+See the [CINEMAFORGE Visual Design System](../../docs/VISUAL_DESIGN_SYSTEM.md) and its [editable Canva Design Bible](https://www.canva.com/d/tyunrx8UPknga7q) for the shared visual direction.
+
 ## Run locally
 
 From the repository root, start the included dependency-free Node server:
