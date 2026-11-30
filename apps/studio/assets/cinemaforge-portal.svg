@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 560" role="img" aria-labelledby="title desc">
+<title id="title">CinemaForge cinematic portal</title>
+<desc id="desc">An atmospheric cinematic landscape with a glowing violet portal, layered mountains, stars and a luminous horizon.</desc>
+<defs>
+ <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#111329"/><stop offset=".55" stop-color="#17112f"/><stop offset="1" stop-color="#07121e"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#b99aff" stop-opacity=".72"/><stop offset=".38" stop-color="#8b5cff" stop-opacity=".25"/><stop offset="1" stop-color="#8b5cff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="portal" x2="0" y2="1"><stop stop-color="#d8c8ff"/><stop offset=".45" stop-color="#9a6bff"/><stop offset="1" stop-color="#73d9ff"/></linearGradient>
+ <linearGradient id="mountain" x2="0" y2="1"><stop stop-color="#3b3260"/><stop offset="1" stop-color="#101525"/></linearGradient>
+ <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#11182a"/><stop offset="1" stop-color="#070b14"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="30"/></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<rect width="1600" height="560" fill="url(#sky)"/>
+<circle cx="1110" cy="250" r="260" fill="url(#glow)"/>
+<g fill="#fff" opacity=".72"><circle cx="140" cy="100" r="1.5"/><circle cx="290" cy="62" r="1"/><circle cx="510" cy="132" r="1.3"/><circle cx="720" cy="70" r="1"/><circle cx="900" cy="120" r="1.2"/><circle cx="1310" cy="78" r="1.5"/><circle cx="1480" cy="155" r="1"/></g>
+<path d="M0 365 180 240 300 320 470 185 630 345 790 225 930 330 1110 170 1290 330 1440 225 1600 350V560H0Z" fill="#17182d"/>
+<path d="m0 415 220-145 150 120 230-175 190 180 190-130 190 145 210-185 220 170v165H0Z" fill="url(#mountain)" opacity=".88"/>
+<ellipse cx="1100" cy="390" rx="320" ry="110" fill="#9a6bff" opacity=".13" filter="url(#blur)"/>
+<path d="M0 445Q240 400 430 450T830 435T1230 425T1600 450V560H0Z" fill="url(#ground)"/>
+<g transform="translate(1110 300)">
+ <ellipse cx="0" cy="0" rx="118" ry="165" fill="#a67bff" opacity=".18" filter="url(#blur)"/>
+ <path d="M-78 135V-12a78 78 0 0 1 156 0v147" fill="none" stroke="#a98aff" stroke-width="18" opacity=".35" filter="url(#soft)"/>
+ <path d="M-65 135V-10a65 65 0 0 1 130 0v145" fill="none" stroke="url(#portal)" stroke-width="5"/>
+ <path d="M-52 135V-8a52 52 0 0 1 104 0v143" fill="#a98aff" opacity=".08"/>
+ <path d="M-90 137H90" stroke="#73d9ff" stroke-width="2" opacity=".8"/>
+</g>
+<path d="M850 560 1060 390 1180 560M1180 560l140-135 180 135" fill="#0a1020" opacity=".72"/>
+<g fill="#73d9ff" opacity=".5"><circle cx="1000" cy="445" r="2"/><circle cx="1225" cy="470" r="1.5"/><circle cx="900" cy="500" r="1.2"/></g>
+<rect width="1600" height="560" fill="url(#sky)" opacity=".12"/>
+</svg>
