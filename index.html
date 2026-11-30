@@ -10,8 +10,9 @@
 :root{color-scheme:dark;--bg:#080911;--panel:#111321;--ink:#f7f5ff;--muted:#b8b7c9;--violet:#9a6bff;--cyan:#73d9ff;--gold:#f4bd55;--line:#ffffff20}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}
 .hero{min-height:100svh;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;background:#080911}
-.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#070811f2 0%,#080911b8 48%,#08091136 100%),url("https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=2200&q=90") center 42%/cover;transform:scale(1.035);animation:heroDrift 22s ease-in-out infinite alternate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-3;background:linear-gradient(90deg,#070811f2 0%,#080911b8 48%,#08091136 100%),url("https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=2200&q=90") center 42%/cover;transform:scale(1.035);animation:heroDrift 22s ease-in-out infinite alternate}
 .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 74% 42%,#9a6bff28,transparent 37%),linear-gradient(0deg,var(--bg),transparent 35%);pointer-events:none}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none;filter:brightness(.66) saturate(1.08)}
 @keyframes heroDrift{to{transform:scale(1.1);background-position:54% 46%}}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:26px clamp(22px,6vw,90px);border-bottom:1px solid #ffffff18}
 .logo{font-size:18px;font-weight:900;letter-spacing:.2em}.logo span{color:#b99aff}
@@ -44,12 +45,18 @@ footer{border-top:1px solid var(--line);padding:25px clamp(22px,7vw,100px);displ
 </head>
 <body>
 <section class="hero" id="top">
+<video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="uri_ifs___V_yxmMNjU3wlQOwC9EOyWNcYXJh0q75L-S21pPL5JtRS0.mp4" type="video/mp4"></video>
 <header class="nav"><a class="logo" href="#top">CINEMA<span>FORGE</span></a><nav class="navlinks"><a href="#worlds">Explore worlds</a><a href="#vision">Our vision</a><a href="studio.html">Studio</a><a class="navcta" href="studio.html">Enter the studio ↗</a></nav></header>
 <div class="hero-copy"><div class="kicker">A universe of cinematic possibilities</div><h1>MAKE THE<br><em>IMPOSSIBLE</em><br>FEEL REAL.</h1><p>Explore extraordinary cinematic worlds, from photoreal characters and futuristic machines to product campaigns, animation and epic storytelling. Shape an idea. Discover its possibilities. Build the film.</p><div class="actions"><a class="btn primary" href="#worlds">Explore the worlds ↓</a><a class="btn secondary" href="studio.html">Enter CINEMAFORGE Studio ↗</a></div></div>
 <div class="hero-note">Futuristic imagination · cinematic craft · limitless worlds</div>
 </section>
 <div class="strip"><span><b>01</b> Genre-led creative exploration</span><span><b>02</b> Multi-scene film concepts</span><span><b>03</b> Character & visual continuity</span><span><b>04</b> Director-led production workflow</span></div>
 <main>
+<section class="section" id="uploads"><div class="section-head"><div><div class="kicker">Fresh from the creative floor</div><h2>Your latest<br>visual uploads.</h2></div><p class="intro">Recently added CINEMAFORGE artwork, now featured directly on the homepage.</p></div>
+<div class="world-grid">
+<a class="world-card" href="AaIuGlLiYjzztfW1N8X3pQ-AaIuGlLi4zchhCcB2AQcuw.jpg" target="_blank" rel="noopener"><img loading="lazy" src="AaIuGlLiYjzztfW1N8X3pQ-AaIuGlLi4zchhCcB2AQcuw.jpg" alt="Recently uploaded CINEMAFORGE visual"><div class="world-copy"><small>NEW UPLOAD / VISUAL ASSET</small><h3>Creative Visual</h3><p>Open the full-resolution uploaded image.</p><span class="explore">VIEW IMAGE ↗</span></div></a>
+<a class="world-card" href="Cobalt%20blue%20fashion%20portrait%20%E2%80%93%201%20Dec%202026%2C%201.06%20am.png" target="_blank" rel="noopener"><img loading="lazy" src="Cobalt%20blue%20fashion%20portrait%20%E2%80%93%201%20Dec%202026%2C%201.06%20am.png" alt="Cobalt blue fashion portrait"><div class="world-copy"><small>NEW UPLOAD / FASHION</small><h3>Cobalt Blue Portrait</h3><p>Open the full-resolution uploaded image.</p><span class="explore">VIEW IMAGE ↗</span></div></a>
+</div></section>
 <section class="section" id="worlds"><div class="section-head"><div><div class="kicker">Explore the CINEMAFORGE universe</div><h2>Find your next<br>cinematic world.</h2></div><p class="intro">Every world opens into its own creative space, with inspiration, film concepts and visual directions to explore. Choose a genre and discover what you could create.</p></div>
 <div class="world-grid">
 <a class="world-card" href="world.html?genre=human-stories"><img loading="lazy" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1100&q=85" alt="Cinematic portrait"><div class="world-copy"><small>01 / Photorealism</small><h3>Human Stories</h3><p>Characters, emotion, performance and lifelike worlds.</p><span class="explore">EXPLORE WORLD ↗</span></div></a>
