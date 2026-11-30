@@ -45,6 +45,7 @@ h1 em{background-size:200% auto;animation:title-glint 8s linear infinite}
 .scene:nth-child(4){background-image:url("https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=2400&q=88")}
 .scene:nth-child(5){background-image:url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2400&q=88")}
 .scene:nth-child(6){background-image:radial-gradient(circle at 68% 45%,#ffb35a99 0 5%,#ef4b2677 12%,transparent 35%),linear-gradient(0deg,#120b12aa,#120b1288),url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=2400&q=88")}
+.scene:nth-child(7){background-image:linear-gradient(90deg,#080911d9 0%,#08091155 62%,#08091122 100%),url("./apps/studio/assets/cinemaforge-portal.svg");background-position:center;background-size:cover}
 .scene-shade{z-index:1;background:linear-gradient(90deg,rgba(5,6,14,.82) 0%,rgba(5,6,14,.46) 49%,rgba(5,6,14,.12) 100%),linear-gradient(0deg,#080911 0%,transparent 40%,rgba(5,6,14,.38) 100%)}
 .ambient{position:absolute;z-index:2;inset:0;pointer-events:none;background:radial-gradient(ellipse at 72% 48%,transparent 0%,rgba(7,8,18,.12) 45%,rgba(7,8,18,.55) 100%)}
 .topbar{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:27px clamp(20px,5vw,76px);gap:24px;border-bottom:1px solid #ffffff16}
@@ -66,6 +67,7 @@ h1 em{font-style:normal;background:linear-gradient(100deg,#fff 4%,#c8adff 48%,#8
 .btn-secondary{border:1px solid #ffffff55;background:#ffffff0d;backdrop-filter:blur(12px)}
 .btn-secondary:hover{border-color:#c8adff}
 .arrow{font-size:18px;line-height:10px}
+.hero-film-link{position:absolute;z-index:5;right:clamp(22px,6vw,85px);bottom:112px;display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border:1px solid #9a6bff77;border-radius:999px;background:#090b16b8;backdrop-filter:blur(14px);color:#e9ddff;font-size:11px;font-weight:750;letter-spacing:.04em;box-shadow:0 8px 30px #9a6bff22;transition:transform .2s,border-color .2s}.hero-film-link:hover{transform:translateY(-2px);border-color:#73d9ff}@media(max-width:600px){.hero-film-link{right:22px;bottom:112px;padding:9px 12px;font-size:10px}}
 .world-indicator{position:absolute;z-index:4;right:clamp(22px,6vw,85px);bottom:62px;display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid #ffffff33;border-radius:999px;background:#090b16a8;backdrop-filter:blur(16px);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#e8e3f6}
 .pulse{width:7px;height:7px;border-radius:50%;background:#a98aff;box-shadow:0 0 14px #a98aff;animation:pulse 1.8s infinite}
 @keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
@@ -122,6 +124,7 @@ footer{padding:25px clamp(22px,7vw,100px);border-top:1px solid var(--line);displ
   <div class="scene-stack" aria-hidden="true">
     <div class="scene"></div><div class="scene"></div><div class="scene"></div><div class="scene"></div><div class="scene"></div><div class="scene"></div>
   </div>
+    <div class="scene"></div>
   <div class="scene-shade"></div><div class="ambient"></div>
   <header class="topbar">
     <a class="brand" href="#top" aria-label="CINEMAFORGE home">CINEMA<span>FORGE</span></a>
@@ -139,6 +142,7 @@ footer{padding:25px clamp(22px,7vw,100px);border-top:1px solid var(--line);displ
       <a class="btn btn-secondary" href="#worlds">Explore the worlds <span class="arrow">↓</span></a>
     </div>
   </div>
+  <a class="hero-film-link" href="https://www.canva.com/V/VAHca2RODSs?utm_source=OC-AaBlKrqBJJNF&utm_medium=referral&utm_campaign=agent_connector_create_video_asset_opened&utm_term=3c4225ea-1e69-446c-8a0e-ce3d3ac39a09" target="_blank" rel="noopener noreferrer" aria-label="Play the five-second CinemaForge cinematic reveal"><span aria-hidden="true">▶</span> Watch the 5-second reveal</a>
   <div class="world-indicator"><i class="pulse"></i><span id="worldName">Alpine worlds</span><span class="progress"><span id="progressBar"></span></span><span id="worldCount">01 / 06</span></div>
   <div class="scroll-cue">Scroll to explore</div>
   <div class="controls"><button class="icon-btn" id="pause" aria-label="Pause scene transitions" title="Pause / play">Ⅱ</button><button class="icon-btn" id="next" aria-label="Next cinematic world" title="Next scene">→</button></div>
@@ -183,7 +187,7 @@ footer{padding:25px clamp(22px,7vw,100px);border-top:1px solid var(--line);displ
 </div>
 <script>
 (()=>{
- const names=["Human stories","Little big worlds","Make it irresistible","Into the wild","Full-throttle racing","Unleash the impossible"];
+ const names=["Human stories","Little big worlds","Make it irresistible","Into the wild","Full-throttle racing","Unleash the impossible","The CinemaForge portal"];
  const slides=[...document.querySelectorAll(".scene")];
  const name=document.getElementById("worldName"),count=document.getElementById("worldCount"),pause=document.getElementById("pause"),next=document.getElementById("next"),bar=document.getElementById("progressBar");
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -195,7 +199,7 @@ footer{padding:25px clamp(22px,7vw,100px);border-top:1px solid var(--line);displ
      slide.classList.toggle("is-active",i===current);
    });
    name.textContent=names[current];
-   count.textContent=String(current+1).padStart(2,"0")+" / 06";
+   count.textContent=String(current+1).padStart(2,"0")+" / 07";
    elapsed=0;
    bar.style.width="0%";
  }
