@@ -41,3 +41,6 @@ jobs:
           test -s package.json
           grep -q 'knowledge-base.js' apps/studio/index.html
           grep -q 'director-engine.js' apps/studio/index.html
+          test -s apps/studio/assets/cinemaforge-portal.svg
+          grep -q 'cinemaforge-portal.svg' apps/studio/index.html
+          grep -q 'prefers-reduced-motion:reduce' apps/studio/studio.css
