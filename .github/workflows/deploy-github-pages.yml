@@ -27,7 +27,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html genre.html studio.html character-library.js motion-studio.js project-sync.js gpu-client.js gpu-studio.js knowledge-base.js prompt-brain.js director-engine.js engine.js three-engine.js _site/
-          cp *.jpg *.jpeg *.png *.webp *.mp4 *.webm _site/
+          find . -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.mp4' -o -iname '*.webm' \) -exec cp -t _site/ {} +
           touch _site/.nojekyll
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
