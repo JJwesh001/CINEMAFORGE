@@ -82,7 +82,7 @@ h1 em{font-style:normal;background:linear-gradient(100deg,#fff 4%,#c8adff 48%,#8
 .section-kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#b99aff;font-weight:800}
 .section h2{font-size:clamp(34px,5vw,58px);letter-spacing:-.05em;line-height:1.05;margin:17px 0}
 .section-intro{color:var(--muted);max-width:640px;line-height:1.8}
-.world-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:42px}
+.world-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(300px,auto);gap:18px;margin-top:48px}
 .world-card{min-height:330px;border:1px solid var(--line);border-radius:17px;position:relative;overflow:hidden;background:#141523;isolation:isolate;box-shadow:0 16px 50px #0005}
 .world-card:before{content:"";position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .8s;z-index:0}
 .world-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#070812 0%,#07081266 48%,#07081208 100%);z-index:1;pointer-events:none}
@@ -92,15 +92,22 @@ h1 em{font-style:normal;background:linear-gradient(100deg,#fff 4%,#c8adff 48%,#8
 .world-card .tag{display:block;position:static;color:#d9c7ff;font-size:9px;line-height:1.4;letter-spacing:.16em;text-transform:uppercase;margin:0 0 9px}
 .world-card:hover:before{transform:scale(1.1)}
 .world-card .world-copy *{max-width:100%;overflow-wrap:anywhere}
-.world-card:nth-child(1):before{background-image:url("https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1000&q=85")}
-.world-card:nth-child(2):before{background-image:url("https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1000&q=85")}
-.world-card:nth-child(3):before{background-image:url("https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=1000&q=85")}
-.world-card:nth-child(4):before{background-image:url("https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=1000&q=85")}
-.world-card:nth-child(5):before{background-image:url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=85")}
-.world-card:nth-child(6):before{background-image:radial-gradient(circle at 65% 40%,#ffbd6688 0 4%,#ef4b2688 12%,transparent 38%),url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=85")}
-.world-card:nth-child(7):before{background-image:url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85")}
-.world-card:nth-child(8):before{background-image:url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1000&q=85")}
-.world-card:nth-child(9):before{background-image:url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=85")}
+.world-card:nth-child(1):before{background-image:url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1500&q=88")}
+.world-card:nth-child(2):before{background-image:url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=88")}
+.world-card:nth-child(3):before{background-image:url("https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=88")}
+.world-card:nth-child(4):before{background-image:url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=88")}
+.world-card:nth-child(5):before{background-image:url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=88")}
+.world-card:nth-child(6):before{background-image:url("https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&fit=crop&w=1200&q=88")}
+.world-card:nth-child(7):before{background-image:url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=88")}
+.world-card:nth-child(8):before{background-image:url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=88")}
+.world-card:nth-child(9):before{background-image:url("https://images.unsplash.com/photo-1461360228754-6e81c478b882?auto=format&fit=crop&w=1200&q=88")}
+.world-card:nth-child(10):before{background-image:url("https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1200&q=88")}
+.world-card:nth-child(11):before{background-image:url("https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1200&q=88")}
+.world-card:nth-child(12):before{background-image:url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=88")}
+.world-card:nth-child(1){grid-column:span 2;min-height:480px}
+.world-card:nth-child(6){grid-column:span 2;min-height:400px}
+.world-card:nth-child(9){min-height:400px}
+@media(max-width:600px){.world-card:nth-child(1),.world-card:nth-child(6){grid-column:span 2;min-height:300px}}
 
 .feature-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(100deg,#171126,#101827 55%,#101d29);padding:26px clamp(22px,7vw,100px);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .feature{font-size:12px;color:#ded8ee;letter-spacing:.06em}.feature b{color:#b99aff;margin-right:8px}
@@ -122,7 +129,8 @@ footer{padding:25px clamp(22px,7vw,100px);border-top:1px solid var(--line);displ
 <div class="site">
 <section class="hero" id="top" aria-label="CINEMAFORGE cinematic homepage">
   <div class="scene-stack" aria-hidden="true">
-    <div class="scene"></div><div class="scene"></div><div class="scene"></div><div class="scene"></div><div class="scene"></div><div class="scene"></div>
+    <div class="scene"></div><div class="scene"></div><div class="scene"></div><div class="scene"></div><div class="scene"></div><div class="scene"></div><div class="scene"></div>
+  </div><div class="scene"></div><div class="scene"></div><div class="scene"></div><div class="scene"></div>
   </div>
     <div class="scene"></div>
   <div class="scene-shade"></div><div class="ambient"></div>
@@ -155,15 +163,18 @@ footer{padding:25px clamp(22px,7vw,100px);border-top:1px solid var(--line);displ
   <h2>What can you imagine<br>into existence?</h2>
   <p class="section-intro">Explore a wider creative universe — from lifelike performances and playful cartoons to product campaigns, wildlife films, racing, science fiction, food stories and historical epics. These visuals are promotional examples of the creative directions CINEMAFORGE is being built to support.</p>
   <div class="world-grid">
-    <article class="world-card"><div class="world-copy"><span class="tag">01 / Photorealism</span><strong>Human stories</strong><small>Expressive faces, natural movement and cinematic close-ups designed to feel real.</small></div></article>
-<article class="world-card"><div class="world-copy"><span class="tag">02 / Animation</span><strong>Little big worlds</strong><small>Playful food characters, imaginative children’s stories and colourful animated adventures.</small></div></article>
-<article class="world-card"><div class="world-copy"><span class="tag">03 / Commercial</span><strong>Make it irresistible</strong><small>Luxury-style soda, sparkling bottles and chocolate campaigns with rich, dramatic product shots.</small></div></article>
-<article class="world-card"><div class="world-copy"><span class="tag">04 / Wildlife</span><strong>Into the wild</strong><small>Bring animals and their natural worlds to life with atmosphere and cinematic detail.</small></div></article>
-<article class="world-card"><div class="world-copy"><span class="tag">05 / High action</span><strong>Full-throttle racing</strong><small>Supercars, speed, tire smoke and trackside camera moves built for adrenaline.</small></div></article>
-<article class="world-card"><div class="world-copy"><span class="tag">06 / Blockbuster</span><strong>Unleash the impossible</strong><small>Epic fictional destruction, explosive visual effects, flying debris and sweeping shots.</small></div></article>
-    <article class="world-card"><div class="world-copy"><span class="tag">07 / Sci-fi & fantasy</span><strong>Beyond the imaginable</strong><small>Futuristic cities, distant planets, magical realms and extraordinary adventures.</small></div></article>
-    <article class="world-card"><div class="world-copy"><span class="tag">08 / Food & lifestyle</span><strong>Stories worth tasting</strong><small>Restaurant films, gourmet food, desserts and lifestyle campaigns with appetite appeal.</small></div></article>
-    <article class="world-card"><div class="world-copy"><span class="tag">09 / Historical & epic</span><strong>Legends on screen</strong><small>Ancient worlds, period drama, grand architecture and epic cinematic storytelling.</small></div></article>
+    <article class="world-card"><div class="world-copy"><span class="tag">01 / Science fiction</span><strong>Worlds beyond Earth</strong><small>Alien horizons, colossal cities and impossible futures</small></div></article>
+    <article class="world-card"><div class="world-copy"><span class="tag">02 / Fantasy</span><strong>Legends made real</strong><small>Mythic kingdoms, ancient magic and extraordinary creatures</small></div></article>
+    <article class="world-card"><div class="world-copy"><span class="tag">03 / Wildlife</span><strong>Planet Earth, closer</strong><small>Wild encounters and breathtaking natural worlds</small></div></article>
+    <article class="world-card"><div class="world-copy"><span class="tag">04 / Luxury campaigns</span><strong>Desire in every detail</strong><small>Automotive, fragrance, fashion and premium brand films</small></div></article>
+    <article class="world-card"><div class="world-copy"><span class="tag">05 / Action cinema</span><strong>Feel every second</strong><small>High-speed pursuits, scale, tension and kinetic spectacle</small></div></article>
+    <article class="world-card"><div class="world-copy"><span class="tag">06 / Underwater</span><strong>Into the blue</strong><small>Submerged kingdoms, deep-sea giants and luminous oceans</small></div></article>
+    <article class="world-card"><div class="world-copy"><span class="tag">07 / Horror & supernatural</span><strong>Fear has a frame</strong><small>Atmospheric suspense, strange places and supernatural stories</small></div></article>
+    <article class="world-card"><div class="world-copy"><span class="tag">08 / Animation</span><strong>Impossible, imagined</strong><small>Expressive worlds, imaginative characters and visual wonder</small></div></article>
+    <article class="world-card"><div class="world-copy"><span class="tag">09 / Historical epics</span><strong>History on a grand scale</strong><small>Lost civilizations, period worlds and legendary moments</small></div></article>
+    <article class="world-card"><div class="world-copy"><span class="tag">10 / Music & performance</span><strong>Sound becomes cinema</strong><small>Artist visuals, stage worlds and music-led storytelling</small></div></article>
+    <article class="world-card"><div class="world-copy"><span class="tag">11 / Architecture</span><strong>Spaces that inspire</strong><small>Futuristic structures, iconic interiors and visual environments</small></div></article>
+    <article class="world-card"><div class="world-copy"><span class="tag">12 / Food & lifestyle</span><strong>Stories worth tasting</strong><small>Food films, hospitality and lifestyle campaigns with appetite appeal</small></div></article>
   </div>
 </section>
 <section class="section" id="vision" style="padding-top:15px">
@@ -187,7 +198,7 @@ footer{padding:25px clamp(22px,7vw,100px);border-top:1px solid var(--line);displ
 </div>
 <script>
 (()=>{
- const names=["Human stories","Little big worlds","Make it irresistible","Into the wild","Full-throttle racing","Unleash the impossible","The CinemaForge portal"];
+ const names=["Beyond Earth","Legends made real","Into the blue","Planet Earth","Full-throttle cinema","Future worlds","The CinemaForge portal"];
  const slides=[...document.querySelectorAll(".scene")];
  const name=document.getElementById("worldName"),count=document.getElementById("worldCount"),pause=document.getElementById("pause"),next=document.getElementById("next"),bar=document.getElementById("progressBar");
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
