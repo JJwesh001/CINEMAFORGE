@@ -44,3 +44,7 @@ jobs:
           test -s apps/studio/assets/cinemaforge-portal.svg
           grep -q 'cinemaforge-portal.svg' apps/studio/index.html
           grep -q 'prefers-reduced-motion:reduce' apps/studio/studio.css
+      - name: Run repository tests and syntax checks
+        run: |
+          npm test
+          npm run check
