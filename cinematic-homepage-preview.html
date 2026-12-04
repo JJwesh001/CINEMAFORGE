@@ -7,6 +7,7 @@
 <meta name="description" content="CINEMAFORGE — Turn your imagination into cinema.">
 <title>CINEMAFORGE — Your Imagination. Our Cinema.</title>
 <link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://images.pexels.com">
 <style>
 :root{color-scheme:dark;--ink:#f7f5ff;--muted:#c3c1d2;--violet:#9a6bff;--cyan:#73d9ff;--line:#ffffff25}
 *{box-sizing:border-box}
@@ -17,24 +18,16 @@ button{font:inherit}
 .site{min-height:100vh;position:relative;isolation:isolate}
 .hero{min-height:100svh;position:relative;display:flex;flex-direction:column;overflow:hidden;background:#090b16}
 .scene-stack,.scene,.scene-shade{position:absolute;inset:0}
-.scene{opacity:0;background-size:cover;background-position:center;transform:scale(1.09);animation:worlds 37.5s infinite;will-change:opacity,transform}
-.scene:nth-child(1){background-image:url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2400&q=88");animation-delay:0s}
-.scene:nth-child(2){background-image:url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2400&q=88");animation-delay:7.5s}
-.scene:nth-child(3){background-image:url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2400&q=88");animation-delay:15s}
-.scene:nth-child(4){background-image:url("https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=2400&q=88");animation-delay:22.5s}
-.scene:nth-child(5){background-image:url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2400&q=88");animation-delay:30s}
-@keyframes worlds{0%{opacity:0;transform:scale(1.09)}5%{opacity:1}18%{opacity:1;transform:scale(1)}23%{opacity:0;transform:scale(1.035)}100%{opacity:0;transform:scale(1.09)}}
-.scene-shade{z-index:1;background:linear-gradient(90deg,rgba(5,6,14,.82) 0%,rgba(5,6,14,.46) 49%,rgba(5,6,14,.12) 100%),linear-gradient(0deg,#080911 0%,transparent 40%,rgba(5,6,14,.38) 100%)}
-.ambient{position:absolute;z-index:2;inset:0;pointer-events:none;background:radial-gradient(ellipse at 72% 48%,transparent 0%,rgba(7,8,18,.12) 45%,rgba(7,8,18,.55) 100%)}
-.topbar{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:27px clamp(20px,5vw,76px);gap:24px;border-bottom:1px solid #ffffff16}
-.brand{font-weight:900;font-size:20px;letter-spacing:.19em;white-space:nowrap;text-shadow:0 0 25px #9a6bff55}
-.brand span{color:#b995ff}
-.nav{display:flex;align-items:center;gap:clamp(16px,2.6vw,38px);font-size:13px;color:#e3e0ef}
-.nav a{transition:color .2s}.nav a:hover{color:#c2a5ff}
-.nav-cta{padding:11px 18px;border:1px solid #c4a7ff88;border-radius:999px;background:#8e5dff22;box-shadow:0 0 28px #8e5dff22}
-.hero-content{position:relative;z-index:3;width:min(820px,90vw);margin:auto 0;padding:clamp(72px,12vh,130px) clamp(22px,9vw,140px) 110px}
-.eyebrow{display:flex;align-items:center;gap:11px;color:#d8c9ff;font-size:11px;font-weight:750;letter-spacing:.24em;text-transform:uppercase}
-.eyebrow:before{content:"";width:34px;height:1px;background:linear-gradient(90deg,var(--violet),var(--cyan));box-shadow:0 0 15px var(--violet)}
+.scene{opacity:0;background-size:cover;background-position:center;transform:scale(1.045);transition:opacity 1.6s ease-in-out,transform 8s ease-out;will-change:opacity,transform}
+.scene:nth-child(1){background-image:url("https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=2400&q=88")}
+.scene:nth-child(2){background-image:url("https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=2400&q=88")}
+.scene:nth-child(3){background-image:url("https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=2400&q=88")}
+.scene:nth-child(4){background-image:url("https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=2400&q=88")}
+.scene:nth-child(5){background-image:url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2400&q=88")}
+.scene:nth-child(6){background-image:radial-gradient(circle at 68% 45%,#ffb35a99 0 5%,#ef4b2677 12%,transparent 35%),linear-gradient(0deg,#120b12aa,#120b1288),url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=2400&q=88")}
+.scene-shade{position:absolute;inset:0}
+.scene{opacity:0;background-size:cover;background-position:center;transform:scale(1.045);transition:opacity 1.6s ease-in-out,transform 8s ease-out;will-change:opacity,transform}
+.scene:nth-child(1){background-image:url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2400&q=88")"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2400&q=88")"https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2400&q=88")"https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=2400&q=88")"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2400&q=88")"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=2400&q=88")"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=2400&q=88")"https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=2400&q=88")"https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=2400&q=88")"https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=2400&q=88")"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2400&q=88")"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=2400&q=88")"";width:34px;height:1px;background:linear-gradient(90deg,var(--violet),var(--cyan));box-shadow:0 0 15px var(--violet)}
 h1{font-size:clamp(48px,8vw,100px);line-height:.96;letter-spacing:-.065em;margin:25px 0 23px;max-width:850px;text-wrap:balance}
 h1 em{font-style:normal;background:linear-gradient(100deg,#fff 4%,#c8adff 48%,#83ddff 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{font-size:clamp(16px,1.6vw,19px);line-height:1.75;color:#e1dfeb;max-width:580px;margin:0}
@@ -49,8 +42,7 @@ h1 em{font-style:normal;background:linear-gradient(100deg,#fff 4%,#c8adff 48%,#8
 .pulse{width:7px;height:7px;border-radius:50%;background:#a98aff;box-shadow:0 0 14px #a98aff;animation:pulse 1.8s infinite}
 @keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
 .progress{height:2px;width:86px;background:#ffffff30;overflow:hidden}
-.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#a875ff,#79dcff);animation:progress 7.5s linear infinite}
-@keyframes progress{to{width:100%}}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#a875ff,#79dcff);transition:width .12s linear}
 .controls{position:absolute;z-index:6;right:clamp(22px,6vw,85px);bottom:20px;display:flex;gap:8px}
 .icon-btn{width:36px;height:36px;border-radius:50%;border:1px solid #ffffff44;color:white;background:#0a0b15a8;backdrop-filter:blur(12px);cursor:pointer}
 .icon-btn:hover{background:#8b5cff55}
@@ -60,17 +52,23 @@ h1 em{font-style:normal;background:linear-gradient(100deg,#fff 4%,#c8adff 48%,#8
 .section-kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#b99aff;font-weight:800}
 .section h2{font-size:clamp(34px,5vw,58px);letter-spacing:-.05em;line-height:1.05;margin:17px 0}
 .section-intro{color:var(--muted);max-width:640px;line-height:1.8}
-.world-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin-top:42px}
-.world-card{min-height:260px;border:1px solid var(--line);border-radius:15px;position:relative;overflow:hidden;background:#141523}
-.world-card:before{content:"";position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .7s}
-.world-card:nth-child(1):before{background-image:url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=700&q=78")}
-.world-card:nth-child(2):before{background-image:url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=78")}
-.world-card:nth-child(3):before{background-image:url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=700&q=78")}
-.world-card:nth-child(4):before{background-image:url("https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=700&q=78")}
-.world-card:nth-child(5):before{background-image:url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=700&q=78")}
-.world-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#070812 0%,transparent 80%)}
-.world-card:hover:before{transform:scale(1.08)}
-.world-card span{position:absolute;z-index:1;bottom:18px;left:18px;font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+.world-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:42px}
+.world-card{min-height:330px;border:1px solid var(--line);border-radius:17px;position:relative;overflow:hidden;background:#141523;isolation:isolate;box-shadow:0 16px 50px #0005}
+.world-card:before{content:"";position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .8s;z-index:0}
+.world-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#070812 0%,#07081266 48%,#07081208 100%);z-index:1;pointer-events:none}
+.world-card .world-copy{position:absolute;z-index:2;left:22px;right:20px;bottom:22px;display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.world-card strong{display:block;position:static;font-size:19px;line-height:1.2;letter-spacing:-.02em;margin:0 0 7px}
+.world-card small{display:block;position:static;color:#e0ddeb;font-size:12px;line-height:1.55;max-width:320px}
+.world-card .tag{display:block;position:static;color:#d9c7ff;font-size:9px;line-height:1.4;letter-spacing:.16em;text-transform:uppercase;margin:0 0 9px}
+.world-card:hover:before{transform:scale(1.1)}
+.world-card .world-copy *{max-width:100%;overflow-wrap:anywhere}
+.world-card:nth-child(1):before{background-image:url("https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1000&q=85")}
+.world-card:nth-child(2):before{background-image:url("https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1000&q=85")}
+.world-card:nth-child(3):before{background-image:url("https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=1000&q=85")}
+.world-card:nth-child(4):before{background-image:url("https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=1000&q=85")}
+.world-card:nth-child(5):before{background-image:url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=85")}
+.world-card:nth-child(6):before{background-image:radial-gradient(circle at 65% 40%,#ffbd6688 0 4%,#ef4b2688 12%,transparent 38%),url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=85")}
+
 .feature-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(100deg,#171126,#101827 55%,#101d29);padding:26px clamp(22px,7vw,100px);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .feature{font-size:12px;color:#ded8ee;letter-spacing:.06em}.feature b{color:#b99aff;margin-right:8px}
 .product-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
@@ -82,8 +80,8 @@ h1 em{font-style:normal;background:linear-gradient(100deg,#fff 4%,#c8adff 48%,#8
 .final-cta h2{font-size:clamp(35px,6vw,66px);letter-spacing:-.05em;margin:14px auto;max-width:800px}
 .final-cta p{color:var(--muted);margin:0 auto;max-width:550px;line-height:1.8}
 footer{padding:25px clamp(22px,7vw,100px);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#8e8b9e;font-size:11px;letter-spacing:.08em}
-@media(max-width:900px){.world-grid{grid-template-columns:repeat(3,1fr)}.world-card{min-height:210px}.nav a:not(.nav-cta){display:none}}
-@media(max-width:600px){.topbar{padding:20px}.brand{font-size:16px}.nav-cta{padding:9px 13px;font-size:11px}.hero{min-height:92svh}.hero-content{padding:90px 23px 140px}.scene-shade{background:linear-gradient(90deg,#05060edb,#05060e77 80%),linear-gradient(0deg,#080911 0%,transparent 55%)}.world-indicator{left:23px;right:auto;bottom:64px;font-size:9px}.controls{right:22px;bottom:19px}.scroll-cue{display:none}.world-grid{grid-template-columns:1fr 1fr}.world-card{min-height:190px}.product-grid{grid-template-columns:1fr}.section{padding-top:75px;padding-bottom:75px}.feature-band{gap:14px}.feature{width:calc(50% - 10px)}}
+@media(max-width:900px){.world-grid{grid-template-columns:repeat(2,1fr)}.world-card{min-height:260px}.nav a:not(.nav-cta){display:none}}
+@media(max-width:600px){.world-grid{grid-template-columns:1fr 1fr}.world-card{min-height:220px}.world-card .world-copy{left:15px;right:14px;bottom:16px}.world-card strong{font-size:16px}.world-card small{font-size:11px}.topbar{padding:20px}.brand{font-size:16px}.nav-cta{padding:9px 13px;font-size:11px}.hero{min-height:92svh}.hero-content{padding:90px 23px 140px}.scene-shade{background:linear-gradient(90deg,#05060edb,#05060e77 80%),linear-gradient(0deg,#080911 0%,transparent 55%)}.world-indicator{left:23px;right:auto;bottom:64px;font-size:9px}.controls{right:22px;bottom:19px}.scroll-cue{display:none}.world-grid{grid-template-columns:1fr 1fr}.world-card{min-height:230px}.product-grid{grid-template-columns:1fr}.section{padding-top:75px;padding-bottom:75px}.feature-band{gap:14px}.feature{width:calc(50% - 10px)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.scene{opacity:0}.scene:first-child{opacity:1;transform:none}}
 </style>
 </head>
@@ -91,7 +89,7 @@ footer{padding:25px clamp(22px,7vw,100px);border-top:1px solid var(--line);displ
 <div class="site">
 <section class="hero" id="top" aria-label="CINEMAFORGE cinematic homepage">
   <div class="scene-stack" aria-hidden="true">
-    <div class="scene"></div><div class="scene"></div><div class="scene"></div><div class="scene"></div><div class="scene"></div>
+    <div class="scene"></div><div class="scene"></div><div class="scene"></div><div class="scene"></div><div class="scene"></div><div class="scene"></div>
   </div>
   <div class="scene-shade"></div><div class="ambient"></div>
   <header class="topbar">
@@ -104,13 +102,13 @@ footer{padding:25px clamp(22px,7vw,100px);border-top:1px solid var(--line);displ
   <div class="hero-content">
     <div class="eyebrow">The future of visual storytelling</div>
     <h1>YOUR IMAGINATION.<br><em>OUR CINEMA.</em></h1>
-    <p class="lead">From a single idea to an entire cinematic universe. Shape scenes, direct stories and bring your vision to life with CINEMAFORGE.</p>
+    <p class="lead">Photorealistic performances. Animated worlds. Impossible product films. Wildlife, high-speed action and spectacular cinematic sequences. Your imagination sets the limits.</p>
     <div class="actions">
       <a class="btn btn-primary" href="index.html">Enter the studio <span class="arrow">↗</span></a>
       <a class="btn btn-secondary" href="#worlds">Explore the worlds <span class="arrow">↓</span></a>
     </div>
   </div>
-  <div class="world-indicator"><i class="pulse"></i><span id="worldName">Alpine worlds</span><span class="progress"><span id="progressBar"></span></span><span id="worldCount">01 / 05</span></div>
+  <div class="world-indicator"><i class="pulse"></i><span id="worldName">Alpine worlds</span><span class="progress"><span id="progressBar"></span></span><span id="worldCount">01 / 06</span></div>
   <div class="scroll-cue">Scroll to explore</div>
   <div class="controls"><button class="icon-btn" id="pause" aria-label="Pause scene transitions" title="Pause / play">Ⅱ</button><button class="icon-btn" id="next" aria-label="Next cinematic world" title="Next scene">→</button></div>
 </section>
@@ -118,11 +116,16 @@ footer{padding:25px clamp(22px,7vw,100px);border-top:1px solid var(--line);displ
   <div class="feature"><b>01</b> Text-to-video workflows</div><div class="feature"><b>02</b> Character continuity</div><div class="feature"><b>03</b> Multi-scene storytelling</div><div class="feature"><b>04</b> Director-led production</div>
 </div>
 <section class="section" id="worlds">
-  <div class="section-kicker">One imagination. Infinite directions.</div>
-  <h2>Every story begins<br>with a world.</h2>
-  <p class="section-intro">Move from sweeping landscapes to otherworldly environments. CINEMAFORGE is being built to help creators plan, shape and produce stories with cinematic intent.</p>
+  <div class="section-kicker">Six creative worlds. Infinite possibilities.</div>
+  <h2>What can you imagine<br>into existence?</h2>
+  <p class="section-intro">Explore the range of stories and visual styles CINEMAFORGE is designed to help creators develop — from lifelike human scenes and playful animation to premium advertising and blockbuster action.</p>
   <div class="world-grid">
-    <div class="world-card"><span>01 — The wild</span></div><div class="world-card"><span>02 — Beyond earth</span></div><div class="world-card"><span>03 — Into the deep</span></div><div class="world-card"><span>04 — Untamed</span></div><div class="world-card"><span>05 — The unknown</span></div>
+    <article class="world-card"><div class="world-copy"><span class="tag">01 / Photorealism</span><strong>Human stories</strong><small>Expressive faces, natural movement and cinematic close-ups designed to feel real.</small></div></article>
+<article class="world-card"><div class="world-copy"><span class="tag">02 / Animation</span><strong>Little big worlds</strong><small>Playful food characters, imaginative children’s stories and colourful animated adventures.</small></div></article>
+<article class="world-card"><div class="world-copy"><span class="tag">03 / Commercial</span><strong>Make it irresistible</strong><small>Luxury-style soda, sparkling bottles and chocolate campaigns with rich, dramatic product shots.</small></div></article>
+<article class="world-card"><div class="world-copy"><span class="tag">04 / Wildlife</span><strong>Into the wild</strong><small>Bring animals and their natural worlds to life with atmosphere and cinematic detail.</small></div></article>
+<article class="world-card"><div class="world-copy"><span class="tag">05 / High action</span><strong>Full-throttle racing</strong><small>Supercars, speed, tire smoke and trackside camera moves built for adrenaline.</small></div></article>
+<article class="world-card"><div class="world-copy"><span class="tag">06 / Blockbuster</span><strong>Unleash the impossible</strong><small>Epic fictional destruction, explosive visual effects, flying debris and sweeping shots.</small></div></article>
   </div>
 </section>
 <section class="section" id="vision" style="padding-top:15px">
@@ -146,19 +149,47 @@ footer{padding:25px clamp(22px,7vw,100px);border-top:1px solid var(--line);displ
 </div>
 <script>
 (()=>{
- const names=["Alpine worlds","Desert horizons","Into the deep","The untamed","Beyond the known"];
+ const names=["Human stories","Little big worlds","Make it irresistible","Into the wild","Full-throttle racing","Unleash the impossible"];
  const slides=[...document.querySelectorAll(".scene")];
  const name=document.getElementById("worldName"),count=document.getElementById("worldCount"),pause=document.getElementById("pause"),next=document.getElementById("next"),bar=document.getElementById("progressBar");
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  let current=0,paused=reduced,elapsed=0,last=performance.now(),raf=0;
  const duration=7500;
- function show(n){current=(n+names.length)%names.length;slides.forEach((s,i)=>{s.style.animation="none";s.style.opacity=i===current?"1":"0";s.style.transform=i===current?"scale(1)":"scale(1.035)"});name.textContent=names[current];count.textContent=String(current+1).padStart(2,"0")+" / 05";elapsed=0;bar.style.width="0%";if(!paused)resumeAnimations()}
- function resumeAnimations(){slides.forEach((s,i)=>{s.style.animation="";s.style.animationDelay=(i*duration/1000)+"s"});bar.style.animation="progress 7.5s linear infinite";bar.style.animationPlayState="running"}
- function tick(now){if(!paused){elapsed+=(now-last);if(elapsed>=duration){show(current+1)}else{bar.style.width=(elapsed/duration*100)+"%"}}last=now;raf=requestAnimationFrame(tick)}
- pause.addEventListener("click",()=>{paused=!paused;pause.textContent=paused?"▶":"Ⅱ";pause.setAttribute("aria-label",paused?"Play scene transitions":"Pause scene transitions");if(paused){slides.forEach(s=>s.style.animationPlayState="paused");bar.style.animationPlayState="paused"}else{resumeAnimations()}});
+ function show(n){
+   current=(n+names.length)%names.length;
+   slides.forEach((slide,i)=>{
+     slide.style.opacity=i===current?"1":"0";
+     slide.style.transform=i===current?"scale(1)":"scale(1.045)";
+   });
+   name.textContent=names[current];
+   count.textContent=String(current+1).padStart(2,"0")+" / 06";
+   elapsed=0;
+   bar.style.width="0%";
+ }
+ function tick(now){
+   if(!paused){
+     elapsed+=Math.min(now-last,100);
+     if(elapsed>=duration){show(current+1)}
+     else{bar.style.width=(elapsed/duration*100)+"%"}
+   }
+   last=now;
+   raf=requestAnimationFrame(tick);
+ }
+ pause.addEventListener("click",()=>{
+   paused=!paused;
+   pause.textContent=paused?"▶":"Ⅱ";
+   pause.setAttribute("aria-label",paused?"Resume scene transitions":"Pause scene transitions");
+   last=performance.now();
+ });
  next.addEventListener("click",()=>show(current+1));
- show(0);if(!reduced){paused=false;pause.textContent="Ⅱ";resumeAnimations();raf=requestAnimationFrame(tick)}else{pause.disabled=true;pause.textContent="▶"}
- document.addEventListener("visibilitychange",()=>{if(document.hidden){slides.forEach(s=>s.style.animationPlayState="paused")}else if(!paused){slides.forEach(s=>s.style.animationPlayState="running")}});
+ show(0);
+ if(!reduced){paused=false;pause.textContent="Ⅱ";raf=requestAnimationFrame(tick)}
+ else{pause.disabled=true;pause.textContent="▶"}
+ document.addEventListener("visibilitychange",()=>{
+   last=performance.now();
+   if(document.hidden){cancelAnimationFrame(raf)}
+   else if(!paused){raf=requestAnimationFrame(tick)}
+ });
 })();
 </script>
 </body>
